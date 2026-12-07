@@ -17,9 +17,11 @@ The list sits on the left and the open message on the right. On a phone, the mes
 | --- | --- |
 | **Needs approval** | Messages waiting for your decision. Shown only while approval is required. |
 | **Next to send** | Approved messages. Called **Queued** when approval is off. The ones the next run sends come first; messages that wait for something sit below them. The count includes only messages the next run will send; a line under the tabs says how many listed messages are not going out on the next run. |
-| **Not going out** | Drafts that cannot be sent: the seat is switched off, LinkedIn is off for the seat, the seat is set to **LinkedIn only** (an email draft), the seat has no mailbox connected (an email draft), LinkedIn is closed for this contact, or there is no deliverable address. |
+| **Not going out** | Drafts that cannot be sent: the seat is switched off, LinkedIn is off for the seat, the seat is set to **LinkedIn only** (an email draft), the seat has no mailbox connected (an email draft), LinkedIn is closed for this contact, there is no deliverable address, or the contact is below your ICP minimum. |
 
 **Messages** opens on **Needs approval** when approval is required and a message waits for you. Otherwise it opens on **Next to send**, or on **Not going out** when every draft sits there.
+
+A draft whose contact scores below your **Pipeline ICP threshold** before you have reached out to them reads **below your ICP minimum** under **Not going out**. It is not sent and not rewritten, and it does not count under **Needs approval**, **Approve all**, **Next to send**, or the approval counts on the bell and **Activity**. It picks up again if the contact's score reaches the threshold.
 
 A badge on a row shows its state:
 
@@ -55,7 +57,7 @@ Discard the current draft and have the agent write a new one on the next message
 
 Before you confirm, describe what was wrong in **Optional: what was wrong with it?** Without a reason the agent still tries a different angle; a reason steers it. The agent also steers clear of the angles of the last drafts you replaced, so a later refresh does not bring one back.
 
-**Regenerate** is unavailable when nothing would rewrite the draft, for example when the contact has not been researched yet, the seat has no mailbox connected, or the LinkedIn invite has not gone out. The open message says why.
+**Regenerate** is unavailable when nothing would rewrite the draft, for example when the contact has not been researched yet, the seat has no mailbox connected, the contact is below your ICP minimum, or the LinkedIn invite has not gone out. The open message says why.
 
 ### Archive
 
@@ -74,6 +76,8 @@ To fix a bad draft without stopping the person, use **Regenerate** instead.
 ## Held-back messages
 
 When approval is required and **Hold back stale drafts** is on under **Settings → Schedule**, a message written from a LinkedIn post or another signal more than 30 days ago is held back instead of sent. A message whose signal has ended is held back whatever the approval setting. Messages written from someone's role and company, and messages you edited, are never held back for age.
+
+An edited message whose signal has ended is still sent, but it asks for a look at the wording first. Its row shows a warning icon, and the open message a warning box: **The event this message was written on is over. Check the wording before you approve.** On a seat without approval, once the message is approved, it reads **… before it goes out.** instead. The note never holds or changes the send, and with approval on it goes away when you approve.
 
 A banner at the top of **Messages** counts held-back messages. Each one is rewritten from current research on the next message run. To send the copy as it stands, select **Send anyway** in the open message. This approves the copy and restarts its 30-day window.
 

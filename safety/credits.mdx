@@ -7,7 +7,7 @@ icon: "credit-card"
 
 Credits pay for the search and enrichment work performed for your account. Each seat starts with 300 credits. Understanding when credits are spent — and why a found result may not become an active prospect — helps you plan your usage and avoid surprises.
 
-Admins see the **Credits** page and buy credits. Members see the balance on **Home** and ask an admin to top up.
+Admins see credits, their history, and the plan on **Settings → Billing**, and buy credits there. The **Credits** link in the sidebar opens the credits card. Members see the balance on **Home** and ask an admin to top up.
 
 ## What "found" means
 
@@ -48,18 +48,17 @@ Email and phone lookups only charge credits when a result is found. Buying-signa
   Uploading a CSV, importing from Sales Navigator, and typing in a phone number yourself do **not** consume credits. Optional enrichment you trigger during or after an import — such as email lookup or phone lookup — can consume credits.
 </Note>
 
-Before a search or lookup you start yourself, the dashboard shows **Estimated credits** and stops the run if your balance does not cover it. Every charge appears in **Transaction History** on the **Credits** page.
+Before a search or lookup you start yourself, the dashboard shows **Estimated credits** and stops the run if your balance does not cover it. Every charge appears in **History** on **Settings → Billing**.
 
 ## Monitor usage
 
-Open **Credits** at any time to see:
+Open **Settings → Billing** to see:
 
-| Field | What it shows |
+| Part | What it shows |
 | --- | --- |
-| **Current Balance** | Credits available for future work |
-| **Total Purchased** | All credits you have bought; starter credits are not included |
-| **Total Used** | Cumulative credits consumed |
-| **Transaction History** | Every top-up and charge, newest first, 50 per page |
+| **Credits** | Your balance in large figures, the credits available for future work. While a monthly plan runs, a line under it reads **+N credits on [date]**, the next renewal. |
+| **Credits used by category** | A ring chart of what your credits went to: **Searches** (company and contact searches), **Email lookups**, **Phone lookups**, **Signals** (buying-signal checks and companies found by a signal), and **Other**. Switch between **24 hours**, **7 days** (the default), and **30 days**. It counts charges only, not top-ups. |
+| **History** | Every top-up and charge, newest first, 50 per page. The columns are **Type**, **Amount**, **Balance** (after the entry), **Description**, and **Date**; **Older** and **Newer** page through it. Once you have bought something, **Invoices and receipts** in the header opens your billing portal. |
 
 Each entry has a type, such as **Top-up**, **Grant** (starter credits), **Monthly plan**, **Contact search**, **Company search**, **Market check**, **Email lookup**, **Phone lookup**, **Signal check**, **Company from a public list**, or **Company found by search**. For a contact search or a company from a public list or a search, **Description** shows the company's domain.
 
@@ -89,18 +88,59 @@ Follow these practices to get the most value from your credit balance:
 
 ## Buy credits
 
-Admins buy credits on **Credits → Buy Credits**:
+Admins buy credits on **Settings → Billing**, with **Buy Credits** on the **Credits** card:
 
 1. Choose **One-off** or **Monthly**.
 2. Pick an amount between 1,000 and 100,000 credits, in steps of 100.
 3. Check the price: 1 credit = €0.10 net, larger amounts get an automatic volume discount, and **Monthly** is cheaper per credit. VAT is added at checkout.
 4. Select **Pay** or **Subscribe** and complete the payment.
 
-Credits appear once the payment is confirmed, usually within seconds. With **Monthly**, the same amount is added every month, and the **Credits** page shows a **Monthly credit plan** card with the next date. You can have one monthly plan at a time. Change or cancel it under **Settings → Account → Billing** with **Manage billing**, which also holds your invoices and payment method.
+Credits appear once the payment is confirmed, usually within seconds. With **Monthly**, the same amount is added every month. You can have one monthly plan at a time.
+
+## Change or cancel the monthly credit plan
+
+While a monthly plan runs, the line under your balance on **Settings → Billing** reads **N credits a month · €X a month, plus VAT**. Admins change it there; no trip to the billing portal is needed.
+
+- **Change** opens **Change your monthly plan**. Pick an amount from the quick picks or type one, then select **Continue**.
+  - A **higher** amount starts at once. The dialog shows **Due now: €X**, and **Pay €X** charges it. The extra credits for the rest of the current month arrive with that payment, in proportion to the days left; the full new amount comes from the next renewal.
+  - A **lower** amount starts at the next renewal. The dialog reads **From [date]: N credits for €X a month, plus VAT**, and **Change plan** confirms it.
+  - If your card is declined, the dialog offers **Update card**. If your bank asks you to confirm the payment, it offers **Confirm payment**. A change is refused while the plan's last invoice is unpaid.
+- **Cancel plan** asks **Cancel your monthly plan?** and says when it ends and that your credits stay. Until then the line reads **Ends on [date].**, and **Keep it** takes the cancellation back.
+- When a monthly payment fails, the line shows **Payment failed** with **Update card**.
+- Without a plan, the line reads **No monthly plan**, with **Save with a monthly plan**: it opens **Buy credits** on **Monthly**.
+
+Only admins change or cancel the plan.
+
+## Your outreach plan
+
+The **Outreach** card on **Settings → Billing** shows the plan behind your seats: the seat count and how often it is billed, such as **Outreach seat · Monthly**, with a status chip. By state:
+
+- **Active**: the card shows **Renews on [date]** (**First charge on [date]** for a plan keinsaas agreed with you whose first charge is still ahead), with a bar for the day of the current period.
+- **Ends [date]**: the plan is set to end, and the card reads **Your outreach stops in N days**. **Keep outreach** opens the billing portal, where you renew the plan.
+- **Payment failed**: **Update card** opens the portal to enter a new card, and the open invoice is paid with it.
+- **Outreach stopped on [date]**: the plan has ended. **Talk to us** opens the support dialog with the question drafted.
+- **No outreach seat**: **Free Sales Navigator imports and signals**, with **Activate outreach**.
+
+**Manage billing** opens the billing portal for your payment method, invoices, and cancelling the outreach plan at the end of the period.
+
+### Change how often you pay
+
+On an **Active** plan, admins select **Change plan** to switch between **Monthly** and **Quarterly**. Each option other than your current one shows its price per month: **Monthly** is €299, **Quarterly** €239, billed every three months, plus VAT. A seat that already bills yearly keeps showing **Yearly** as its current option and can move to **Monthly** or **Quarterly**, but not back to **Yearly**.
+
+- A **longer** period starts at once. The dialog shows **Due now: €X**, which credits the unused days of the current period, and **Renews on [date]** for the end of the new one. **Pay €X** charges it, and nothing changes unless the payment succeeds. If a discount is running, you can switch once it ends; the dialog names the date.
+- A **shorter** period starts when the period you paid ends. The dialog shows, for example, **Monthly from [date]**, and **Change plan** confirms it. Until then the card shows the same line with **Keep quarterly** (or **Keep yearly**), which drops the change.
+- **Change plan** is not shown while the plan is set to end, a change is waiting, or the plan is a deal keinsaas agreed with you.
+
+### If you pay by contract
+
+When keinsaas bills your workspace by contract, the **Outreach** card reads **Your plan: contract with keinsaas**, then **Your contract runs until [date]**. Admins also see an orange bar on every page from 14 days before the end: **Your contract ends on [date]**, with **See your plan**.
+
+- **Talk to us** appears 30 days before the end and stays. Where keinsaas stored your agreed plan and you pay by card, **Continue with your plan** appears instead once paying opens, and takes you to the plan page. It shows **Your plan as agreed**: seats, billing period, price plus VAT, and **First charge on [date]** (or **First charge today**), with **Continue to payment**. Before paying opens, it reads **You can pay for your plan from [date].** The first charge falls on the day after your contract ends.
+- The day after the end date, runs stop unless you have paid for a plan or keinsaas sets a new date. The bar and the card read **Your contract ended on [date]**, with **Outreach is paused.** **Schedule** on **Home** reads **Paused** with **Your contract has ended.**, **Messages** holds every draft with the same line, and **Getting started** says **Your contract has ended.** instead of offering **Go live**, with **Open billing** for admins. A plan you pay for ends the stop at once.
 
 ## Seats and starter credits
 
-A seat is one LinkedIn account and one email account and includes 300 starter credits. When you sign up, the plan page opens in German; select **EN** to switch. You pick **Monthly** (€299 per month, 3-month minimum term) or **Yearly** (€239 per month, billed yearly), plus VAT. You can add credits to the same checkout with **Optionally add credits now**, at the one-off credit price. The seat checkout accepts a promotion code. For more seats or an additional email account, contact keinsaas.
+A seat is one LinkedIn account and one email account and includes 300 starter credits. When you sign up, the plan page opens in German; select **EN** to switch. You pick **Monthly** (€299 per month, 3-month minimum term) or **Yearly** (€239 per month, billed yearly), plus VAT. You can add credits to the same checkout with **Optionally add credits now**. **Every month** (selected first) starts a monthly credit plan at the monthly credit price; **One-off** buys a single pack at the one-off price. A monthly credit plan is its own subscription beside the seat: its first month is charged in the same checkout, then it renews every month, and you change or cancel it like any monthly plan (see above). If you already have a monthly credit plan, **Every month** is refused; choose **One-off** or manage your plan. The seat checkout accepts a promotion code. For more seats or an additional email account, contact keinsaas.
 
 ## Purchasing and cancellation
 

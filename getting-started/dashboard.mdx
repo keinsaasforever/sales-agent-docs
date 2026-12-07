@@ -11,7 +11,7 @@ Use this page to learn where the dashboard shows what your agent did, what needs
 
 The menu on the left holds **Home**, **Tasks**, **Companies**, **Prospects**, **Messages**, and **Activity**, then an **Add Contacts** group with **Add to Pipeline** and **My jobs**, and **Settings**. Badges show open tasks, messages waiting for approval, and runs in progress.
 
-- Admins also see **Credits** with the current balance, and the **Targeting**, **Signal criteria**, **Blacklist**, and **Prompts** settings. See [Seats, roles, and accounts](/getting-started/seats-and-accounts).
+- Admins also see **Credits** with the current balance (it opens **Settings → Billing**), and the **Targeting**, **Signal criteria**, **Blacklist**, and **Prompts** settings. See [Seats, roles, and accounts](/getting-started/seats-and-accounts).
 - Select the search icon or press **⌘K** (**Ctrl+K**) to search people, companies, notes, and settings. Settings pages and their sections show below the people and companies found, and a small typo still finds them.
 - Collapse the menu to icons with **⌘B** (**Ctrl+B**). The dashboard remembers your choice.
 - On a phone, open the menu with the button in the top-right corner. It fills the screen; close it with the **X**.
@@ -29,7 +29,7 @@ Home opens with a summary of what your agent did and what needs you.
 
 <Steps>
   <Step title="Warnings">
-    One bar sits at the top of every page and shows one notice at a time, the most urgent first: **Agent paused — payment failed.**, then **Out of credits**, then **LinkedIn is paused**, **Outlook is disconnected**, and **Email sending paused** (one for each seat or mailbox), then **Credits running low** or **Enrichment is paused**. The bar takes the color of the notice it shows: orange, yellow for **Credits running low** and **Enrichment is paused**, and red for **Out of credits**. With more than one notice, a pager reads **1 of 3**; use the arrows to step through them. Each notice has one button to the fix, such as **Reconnect LinkedIn**, **Reconnect Outlook**, **See options**, or **Update payment**. For credits, admins get **Top up now** and members read **Ask your admin to top up**. The bar keeps to one short line; **Settings → Account** and the to-do cards hold the full text.
+    One bar sits at the top of every page and shows one notice at a time, the most urgent first: **Agent paused — payment failed.**, then **Out of credits**, then **LinkedIn is paused**, **Outlook is disconnected**, and **Email sending paused** (one for each seat or mailbox), then **Credits running low** or **Enrichment is paused**. Where keinsaas bills your workspace by contract, admins also see **Your contract ends on [date]** from 14 days before the end, after **Out of credits**, and **Your contract ended on [date]**, with **Outreach is paused.**, ahead of **Out of credits** once it has passed; see [Your outreach plan](/safety/credits#if-you-pay-by-contract). The bar takes the color of the notice it shows: orange, yellow for **Credits running low** and **Enrichment is paused**, and red for **Out of credits**. With more than one notice, a pager reads **1 of 3**; use the arrows to step through them. Each notice has one button to the fix, such as **Reconnect LinkedIn**, **Reconnect Outlook**, **See options**, **Update payment**, or **See your plan**. For credits, admins get **Top up now** and members read **Ask your admin to top up**. The bar keeps to one short line; **Settings → Account** and the to-do cards hold the full text.
   </Step>
   <Step title="Activity cards">
     Seven cards count **Signals found**, **Contacts found**, **Invited**, **Accepted**, **Messaged**, **Followed up**, and **Replied** for **Last 24 hours**, **Last 7 days**, or **Last 30 days**. People count once, even when they were reached on both channels.
@@ -48,7 +48,7 @@ Home opens with a summary of what your agent did and what needs you.
     A row says why a job does not run, for example **Doesn't run on a demo account**, **Starts once outreach is active.**, **Paused until** a date during a [vacation pause](/configure/schedule-and-limits#pause-for-a-vacation), or **No active seat**. Until the seat goes live, the **Pipeline** row reads **Outreach starts once this seat goes live.** The **Next run** cards below forecast the work ready for each step; see [Next run queue](/operate/next-run-queue).
   </Step>
   <Step title="Settings at a glance">
-    **Credits**, **Schedule**, **Daily Limits**, and **Approval** show the current setting. Select a card to open the matching setting; the **Credits** card opens **Credits** for admins only.
+    **Credits**, **Schedule**, **Daily Limits**, and **Approval** show the current setting. Select a card to open the matching setting; the **Credits** card opens **Settings → Billing** for admins only.
   </Step>
   <Step title="Pipeline Summary and Recent Activity">
     **Pipeline Summary** counts prospects by stage; select a stage to open that list. **Recent Activity** lists the last five runs.
@@ -84,6 +84,8 @@ The bell next to the search icon shows a red count of new items. Opening it mark
 - **Completed**: finished searches, imports, and enrichments, including ones that failed or finished with issues.
 
 A list section shows its newest three entries, then a **Show all** row that opens the page holding the rest.
+
+While the dashboard is open, a short message also pops up when a run ends, for example **Contact search finished** with the number of new contacts, **Contact search finished with issues**, or **Contact search failed**. **View** opens [**Activity**](/operate/activity-and-troubleshooting). A contact lookup you start yourself reports its result the same way, for example **Phone number found** or **Lookup finished**. The run count on the menu badge follows runs live, without a reload.
 
 ## Emails from the Sales Agent
 

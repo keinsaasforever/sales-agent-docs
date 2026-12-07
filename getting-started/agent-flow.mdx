@@ -107,7 +107,7 @@ flowchart TD
     A schedule starts a complete run on the configured days and time. **Run Now** starts the same guarded pipeline on demand for your own seats. Under **Advanced** you can run one part on its own: **Messages** writes drafts without sending, **Outreach** sends messages that are ready, and **Follow-ups** only sends due follow-ups. None of them bypasses eligibility checks. On a seat that runs on a schedule, emails go out one at a time over the working day instead of during the run; see [When emails go out](/configure/schedule-and-limits#when-emails-go-out).
   </Accordion>
   <Accordion title="LinkedIn, email, or both">
-    Each seat runs LinkedIn **Both together** with email, **LinkedIn first**, or **Off** while email continues. A reply on either channel stops follow-ups on both.
+    Each seat's **Outreach channel** is **Both together**, **LinkedIn first**, **LinkedIn only**, or **Email only**. A reply on either channel stops follow-ups on both.
   </Accordion>
   <Accordion title="Follow-ups and phone handoff">
     Set a channel's follow-up count to `0` to remove that loop. The supported maximum is three email follow-ups plus one LinkedIn follow-up. By default, prospects with a usable phone number surface for a human call after the sequence is exhausted.

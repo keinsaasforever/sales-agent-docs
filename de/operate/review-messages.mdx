@@ -16,9 +16,11 @@ Links steht die Liste, rechts die geöffnete Nachricht. Auf dem Smartphone öffn
 | --- | --- |
 | **Freigabe nötig** | Nachrichten, die auf deine Entscheidung warten. Nur sichtbar, solange die Freigabe aktiv ist. |
 | **Als Nächstes im Versand** | Freigegebene Nachrichten. Heißt **In Warteschlange**, wenn die Freigabe aus ist. Die Nachrichten, die der nächste Lauf versendet, stehen oben; Nachrichten, die noch auf etwas warten, stehen darunter. Die Zahl zählt nur Nachrichten, die der nächste Lauf versendet; eine Zeile unter den Tabs nennt, wie viele gelistete Nachrichten beim nächsten Lauf nicht hinausgehen. |
-| **Wird nicht gesendet** | Entwürfe, die nicht versendet werden können: Der Seat ist ausgeschaltet, LinkedIn ist für den Seat aus, der Seat ist auf **Nur LinkedIn** eingestellt (bei einem E-Mail-Entwurf), der Seat hat kein Postfach verbunden (bei einem E-Mail-Entwurf), LinkedIn ist für diesen Kontakt geschlossen oder es gibt keine zustellbare Adresse. |
+| **Wird nicht gesendet** | Entwürfe, die nicht versendet werden können: Der Seat ist ausgeschaltet, LinkedIn ist für den Seat aus, der Seat ist auf **Nur LinkedIn** eingestellt (bei einem E-Mail-Entwurf), der Seat hat kein Postfach verbunden (bei einem E-Mail-Entwurf), LinkedIn ist für diesen Kontakt geschlossen, es gibt keine zustellbare Adresse oder der Kontakt liegt unter deinem ICP-Mindestscore. |
 
 **Nachrichten** öffnet auf **Freigabe nötig**, wenn die Freigabe aktiv ist und eine Nachricht auf dich wartet. Sonst öffnet es auf **Als Nächstes im Versand**, oder auf **Wird nicht gesendet**, wenn alle Entwürfe dort stehen.
+
+Ein Entwurf, dessen Kontakt unter deinem **ICP-Schwellenwert für die Pipeline** liegt, bevor du ihn angesprochen hast, steht unter **Wird nicht gesendet** mit **unter deinem ICP-Mindestscore**. Er wird weder gesendet noch neu geschrieben und zählt nicht unter **Freigabe nötig**, bei **Alle freigeben**, unter **Als Nächstes im Versand** und nicht in den Freigaben der Glocke und der **Aktivität**. Er läuft weiter, sobald der Kontakt den Schwellenwert erreicht.
 
 Ein Badge in der Zeile zeigt den Zustand:
 
@@ -54,7 +56,7 @@ Verwirf den aktuellen Entwurf; der Agent schreibt beim nächsten Nachrichtenlauf
 
 Beschreibe vor dem Bestätigen unter **Optional: Was stimmte daran nicht?**, was nicht gepasst hat. Auch ohne Grund versucht der Agent einen anderen Ansatz; ein Grund gibt ihm die Richtung vor. Der Agent meidet außerdem die Ansätze der letzten Entwürfe, die du ersetzt hast, damit eine spätere Aktualisierung keinen davon zurückbringt.
 
-**Neu generieren** ist nicht verfügbar, wenn nichts den Entwurf neu schreiben würde, etwa weil der Kontakt noch nicht recherchiert ist, der Seat kein Postfach verbunden hat oder die LinkedIn-Einladung noch nicht versendet ist. Die geöffnete Nachricht nennt den Grund.
+**Neu generieren** ist nicht verfügbar, wenn nichts den Entwurf neu schreiben würde, etwa weil der Kontakt noch nicht recherchiert ist, der Seat kein Postfach verbunden hat, der Kontakt unter deinem ICP-Mindestscore liegt oder die LinkedIn-Einladung noch nicht versendet ist. Die geöffnete Nachricht nennt den Grund.
 
 ### Archivieren
 
@@ -73,6 +75,8 @@ Einen schlechten Entwurf korrigierst du ohne Stopp mit **Neu generieren**.
 ## Zurückgehaltene Nachrichten
 
 Ist die Freigabe aktiv und **Veraltete Entwürfe zurückhalten** unter **Einstellungen → Zeitplan** eingeschaltet, wird eine Nachricht, die aus einem LinkedIn-Post oder einem anderen Signal von vor mehr als 30 Tagen entstand, zurückgehalten statt versendet. Eine Nachricht, deren Signal abgelaufen ist, wird unabhängig von der Freigabe zurückgehalten. Nachrichten, die auf Rolle und Unternehmen aufbauen, und von dir bearbeitete Nachrichten werden nie wegen ihres Alters zurückgehalten.
+
+Eine bearbeitete Nachricht, deren Signal abgelaufen ist, wird trotzdem gesendet, bittet aber vorher um einen Blick auf den Text. Ihre Zeile zeigt ein Warnsymbol, die geöffnete Nachricht einen Warnkasten: **Der Anlass dieser Nachricht ist vorbei. Prüfe den Text, bevor du sie freigibst.** Bei einem Seat ohne Freigabe lautet er, sobald die Nachricht freigegeben ist, stattdessen **… bevor sie rausgeht.** Der Hinweis hält den Versand nie auf und ändert ihn nicht, und bei aktiver Freigabe verschwindet er, wenn du freigibst.
 
 Ein Hinweis oben auf **Nachrichten** zählt die zurückgehaltenen Nachrichten. Jede wird beim nächsten Nachrichtenlauf aus aktueller Recherche neu geschrieben. Um die Fassung so zu versenden, wie sie ist, wähle **Trotzdem senden** in der geöffneten Nachricht. Das gibt diese Fassung frei und startet ihr 30-Tage-Fenster neu.
 
