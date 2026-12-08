@@ -1,0 +1,74 @@
+---
+title: "Sales Agent API: Schlüssel, Testmodus, Sync und Fehler"
+sidebarTitle: "Überblick"
+description: "Lies deinen Sales Agent Workspace aus einem CRM, einem Skript oder einem Agenten: API-Schlüssel erstellen, mit Testdaten ausprobieren, Prospects synchronisieren und Fehler behandeln."
+icon: "code"
+---
+
+Mit der Sales Agent API lesen deine eigenen Tools deinen Workspace: ein CRM, ein Daten-Tool, ein Skript oder ein KI-Agent. Du kannst deine Prospects mit Phase, Antwort und Kontaktdaten abrufen und dein Credit-Guthaben prüfen.
+
+## Schlüssel erstellen
+
+Nur Admins können Schlüssel erstellen.
+
+<Steps>
+  <Step title="Schlüssel öffnen">
+    Wähle **Einstellungen → Konto** und scrolle zu **API-Schlüssel**.
+  </Step>
+  <Step title="Schlüssel erstellen">
+    Wähle **Schlüssel erstellen**, gib ihm einen Namen (zum Beispiel das Tool, das ihn nutzt) und wähle den Zugriff: **Nur lesen** oder **Lesen und schreiben**. Schalte **Testschlüssel** ein, wenn der Schlüssel mit Beispieldaten antworten soll.
+  </Step>
+  <Step title="Kopieren">
+    Kopiere den Schlüssel sofort. Du siehst ihn danach nicht mehr.
+  </Step>
+</Steps>
+
+Ein Schlüssel gehört zu einem Workspace und handelt im Namen des Admins, der ihn erstellt hat. Er funktioniert nicht mehr, sobald du ihn **widerrufst** oder sein Ersteller kein Admin mehr ist.
+
+## Schlüssel mitsenden
+
+Sende den Schlüssel bei jeder Anfrage als Bearer-Token:
+
+```bash
+curl https://sales.keinsaas.com/api/v1/credits \
+  -H "Authorization: Bearer ks_live_..."
+```
+
+| Zugriff | Scopes |
+| --- | --- |
+| **Nur lesen** | `prospects:read`, `credits:read` |
+| **Lesen und schreiben** | die obigen, dazu `contacts:write` und `companies:write` |
+
+## Testmodus
+
+Ein Schlüssel, der mit `ks_test_` beginnt, prüft jede Anfrage wie ein Live-Schlüssel, antwortet aber mit festen Beispieldaten. Er liest und ändert nichts in deinem Workspace und verbraucht keine Credits. Bau deine Integration mit einem Testschlüssel und wechsle dann zu einem Live-Schlüssel (`ks_live_`).
+
+## Prospects in ein CRM synchronisieren
+
+[List prospects](/api-reference/prospects/list-prospects) liefert die Prospects, die sich seit einem Zeitpunkt geändert haben, die älteste Änderung zuerst.
+
+1. Übergib `updated_since`: das größte `updated_at` aus dem letzten Abruf, minus 5 Minuten. Beim ersten Sync lässt du es weg.
+2. Übergib `include_archived=true`, damit du auch erfährst, welche Prospects die Pipeline verlassen haben.
+3. Folge `next_cursor`, bis er `null` ist.
+4. Speichere jeden Prospect per Upsert über seine `id`. Durch die Überlappung kann ein Prospect zweimal kommen.
+
+Aufrufe der API kosten nichts.
+
+## Fehler
+
+Jeder Fehler ist ein Problem-Dokument (`application/problem+json`, RFC 9457) mit einem festen `code`, auf den dein Code reagieren kann, und einem `hint`, der sagt, was als Nächstes zu tun ist. Die Texte sind auf Englisch:
+
+```json
+{
+  "type": "about:blank",
+  "title": "Unauthorized",
+  "status": 401,
+  "detail": "The API key is not valid, or it was revoked.",
+  "code": "invalid_key",
+  "hint": "Check the key you sent. An admin creates keys in Settings → Account → API keys."
+}
+```
+
+## Maschinenlesbare Beschreibung
+
+Die OpenAPI-3.1-Beschreibung der API liegt unter [sales.keinsaas.com/openapi.json](https://sales.keinsaas.com/openapi.json). Importiere sie in Postman, einen SDK-Generator oder den Tool-Loader eines KI-Agenten.
