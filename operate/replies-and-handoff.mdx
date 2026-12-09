@@ -33,29 +33,45 @@ The Sales Agent reads each reply and sorts it. The **Reply** column on **Prospec
 
 A reply that waits for your answer shows **Replied**. Once you answer it, the stage becomes **In conversation**; see [Take over the conversation](#take-over-the-conversation).
 
-## Check the verdict
+## Work a conversation in Messages
 
-Open a prospect who replied. The **Info** tab starts with a **They replied** card that shows the reply and its date, with the automatic verdict already selected. Select **Positive**, **Not right now**, or **Negative** to correct it, or select the chosen one again to clear it. A reply that ended as **Asked to stop**, **Wrong person**, or **Email bounced** is shown but cannot be changed here: change the outcome instead. **Later** hides the card until you open the prospect again. On a reply that asks for no answer, such as a no, a later time, a request to stop, or the wrong person, **Skip** takes the place of **Later**.
+Open **Messages** and select **Replied**. Each person who replied has a conversation there. The number on the tab counts the conversations that need you: their reply waits for an answer, or the [date to get back](#get-back-to-a-prospect-later) to them has come. Under the tabs, **Needs you** (the default), **Waiting**, and **All** switch the list, and **Interested**, **Later**, **No**, and **Other** narrow it by what they said. **Meeting** and **Deal** list the conversations that reached them; the tabs show once they hold one. **No reply yet** lists everyone you wrote to who has not replied; see [Review messages](/operate/review-messages#read-the-queue).
 
-Marking a reply **Positive** puts the company **Interested** and stops outreach to the prospect's colleagues. See [the deal lives on the company](/operate/stages-and-outcomes#the-deal-lives-on-the-company). While the prospect has no outcome, a **Positive** reply also shows **Meeting agreed**, which sets the outcome **Meeting** in one click.
+As a member, you see the conversations of your own seats. As an admin, you see your own seats and the seats nobody owns, or every seat when you own none; with several seats, pick another one or **All seats** in the seat picker.
+
+Select a conversation to open it. The thread shows what you sent and what they wrote, on email and LinkedIn, with the time between messages. The newest messages are open; **Open all** opens the rest and **Fold** closes them again. **View Email** and **View LinkedIn** open the thread in its mailbox or LinkedIn. Beside the thread, or below it on a phone (**Decisions** jumps there), are your decisions:
+
+- **Their reply**: the verdict the Sales Agent gave the reply, with its reason. Under **Mark as**, select **Interested**, **Not right now**, **Declined**, or **Other** to correct it; **Other** takes the verdict back. A reply that ended as **Asked to stop**, **Wrong person**, or **Email bounced** is shown but cannot be changed here: change the outcome instead.
+- **Get back to**: the date to get back to them, shown once there is a reply or a call. Select it to set or change it.
+- **They named**: the person a reply points to, with **Open [name]** when they are in your pipeline.
+- **Outcome**: the same outcome selector as on the prospect.
+- **Log a call**: opens the call card; see [Log a call](#log-a-call).
+- **Mark answered** and **Skip**: see [Take over the conversation](#take-over-the-conversation). Once one is set, the line reads **Answered** or **Skipped** with the date and **Undo**.
+- **About**: the stage, the company's signal, and the last call, with **Open prospect** and **Open company**.
+
+Marking a reply **Interested** puts the company **Interested** and stops outreach to the prospect's colleagues. See [the deal lives on the company](/operate/stages-and-outcomes#the-deal-lives-on-the-company).
+
+On **Prospects**, a person who replied shows one line at the top of the **Info** tab, **They replied**, with **Open conversation**. It opens the conversation in **Messages**.
 
 ## Get back to a prospect later
 
 When a person says "not now" in a reply or on the phone, you can set a date to get back to them. The date is a reminder for you: it does not start outreach again.
 
 - **From a reply:** the Sales Agent reads the time out of a **Not right now** reply, or out of an interested reply that puts the next step off. A day they name is that day. A period such as "Q3" is 7 days after it starts. A contract that ends on a day they name is that day less the lead time under **Settings → Schedule → When a contract ends (all reps)**, **Get back before a contract ends (months)**, 3 months by default. Meeting times they offer are no date to get back. A day without a time is 09:00 in the seat's timezone.
-- **By hand:** select **Not right now** on the **They replied** card. A prompt asks for the date: **Tomorrow**, **In 1 week**, **In 1 month**, **In 3 months**, or a **Date** with an optional **Time (optional)**, then **Save**. **Skip** sets none. **Not now** on a call asks the same ([Log a call](#log-a-call)).
+- **By hand:** select **Not right now** under **Mark as** in the conversation. A prompt asks for the date: **Tomorrow**, **In 1 week**, **In 1 month**, **In 3 months**, or a **Date** with an optional **Time (optional)**, then **Save**. **Skip** sets none. **Not now** on a call asks the same ([Log a call](#log-a-call)).
 - **Change it later:** after a reply or a call, the **Get back to** row in the prospect panel shows the date, with the words of the reply in quotes when the Sales Agent read it. Select it to change it, or choose **Set a date** where none is set. **Remove** deletes it. **Prospects → Prospects** has a **Get back to** column once any prospect has a date, in amber when it is due.
 
-When the date has come, the prospect appears in three places:
+When the date has come on someone who replied, the conversation counts as one that needs you: it moves to **Needs you** under **Messages → Replied**, and **Home** and **Tasks** count it with the conversations that need you. Until then it reads **Get back on [date]**.
 
-- the **Get back to** tab on **Prospects**, which shows wherever **To Call** shows and lists every prospect with a date, the oldest first
+When the date has come on someone you only called, the prospect appears in three places:
+
+- the **Get back to** tab on **Prospects**, which shows wherever **To Call** shows and lists every prospect with a date and no reply, the oldest first
 - the **To do** card on **Home** and **Tasks**, one row for the prospects that are due, with **Open list**
 - the notification bell, in **Get back to**, one line per day
 
 A due prospect with a phone number also leads **To Call**, oldest date first.
 
-The date counts only while the prospect has no outcome, is not archived, and has not said no. It goes when you set an outcome, mark the reply **Negative**, log a call with any result other than **Call back**, or answer the reply after the date has come. **Undo** on **Answered** brings it back.
+The date counts only while the prospect has no outcome, is not archived, and has not said no. It goes when you set an outcome, mark the reply **Declined**, log a call with any result other than **Call back**, or answer the reply after the date has come. **Undo** on **Answered** brings it back.
 
 ## Take over the conversation
 
@@ -63,11 +79,11 @@ When a reply arrives, move quickly and personally:
 
 <Steps>
   <Step title="Open the thread">
-    Select **Reply now** on the reply card to open the exact email or LinkedIn thread in a new tab. The **Timeline** tab has **View Email** and **View LinkedIn**, each naming the mailbox or seat it belongs to. On the **Prospects** list, hover the **Email Sent** or **LinkedIn Sent** date or the **Reply** badge for the same buttons. A thread opens only if you are signed in to that mailbox or that seat's LinkedIn. On a seat with Sales Navigator, a LinkedIn conversation can sit in the Sales Navigator inbox, and the link then opens it there.
+    Select **Answer [name]**, the first line of the conversation's decisions, to open the exact email or LinkedIn thread in a new tab. A thread opens only if you are signed in to that mailbox or that seat's LinkedIn. On a seat with Sales Navigator, a LinkedIn conversation can sit in the Sales Navigator inbox, and the link then opens it there. **View Email** and **View LinkedIn** open the same threads from the conversation, from the prospect's **Timeline** tab, and, on the **Prospects** list, from a hover over the **Email Sent** or **LinkedIn Sent** date or the **Reply** badge.
 
-    **Reply now** also marks the reply answered, and a prospect whose reply wanted an answer moves from **Replied** to **In conversation**. When the exact thread is not known, the button is hidden and **Mark answered** takes its place: select it once you have answered elsewhere. The card then shows **Answered** with the date and **Undo**, for a click that only read the reply.
+    **Answer [name]** also marks the reply answered, and a prospect whose reply wanted an answer moves from **Replied** to **In conversation**. When the exact thread is not known, the line is only a note: select **Mark answered** once you have answered elsewhere. The conversation then shows **Answered** with the date and **Undo**, in case you only read the reply.
 
-    On a reply that asks for no answer, **Reply now** is offered quietly next to **Skip**. **Skip** closes the card without an answer and sets no outcome. Neither changes the prospect's stage.
+    On a reply that asks for no answer, such as a no or a request to stop, **Skip** closes the reply without an answer and sets no outcome. Neither **Skip** nor **Mark answered** changes the stage of such a reply.
   </Step>
   <Step title="Respond personally">
     Reply directly from your connected LinkedIn or email account. Your personal reply is the handoff. Do not use the Sales Agent to send further automated messages once a conversation is live.
@@ -76,14 +92,14 @@ When a reply arrives, move quickly and personally:
     On the **Notes** tab, use **Add note** to record next steps or background. Each note shows who wrote it, and only the author can edit or delete it.
   </Step>
   <Step title="Set the Meeting outcome">
-    As soon as the conversation enters your sales process, set the outcome to **Meeting**: select **Meeting agreed** on a **Positive** reply, or use the outcome selector. This confirms the handoff and ensures automation does not reclaim the prospect.
+    As soon as the conversation enters your sales process, set the outcome to **Meeting** with the outcome selector. This confirms the handoff and ensures automation does not reclaim the prospect.
   </Step>
   <Step title="Advance the outcome as the deal progresses">
     Update to **Offer Sent**, **Closed Deal**, **Not interesting**, or **Lost Deal** as the opportunity moves forward. Keeping the outcome current gives you accurate pipeline visibility.
   </Step>
 </Steps>
 
-Home and **Tasks** show how many prospects replied and are waiting on you. A prospect leaves that count when you answer the reply, set an outcome, or mark the reply **Negative** or **Not right now**.
+**Home** and **Tasks** show how many conversations need you, and **Open conversations** opens them under **Messages → Replied**. A conversation leaves that count when you answer the reply, set an outcome, or mark the reply **Declined** or **Not right now**.
 
 If the person writes again on LinkedIn, the prospect returns to **Replied**. A later email in the same thread is not read, so an email conversation stays **In conversation** until you set an outcome.
 
