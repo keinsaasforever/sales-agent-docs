@@ -1,0 +1,79 @@
+---
+title: "Sales Agent MCP server: find leads in ChatGPT and Claude"
+sidebarTitle: "ChatGPT and Claude (MCP)"
+description: "Use the keinsaas Sales Agent MCP server in ChatGPT and Claude: describe your ideal customer in the chat and get matching companies, contacts, work emails and first messages, saved in your Sales Agent account."
+icon: "plug"
+---
+
+The keinsaas Sales Agent MCP server brings the lead search into ChatGPT and Claude. You describe your ideal customer profile (ICP) in the chat. The assistant asks for what is missing, sums up the profile, and starts the search once you confirm it. A few minutes later you see matching companies and the right contacts there. The 10 best matches get a first message and, wherever one is found, a verified work email. The results are saved in your Sales Agent account.
+
+## Server details
+
+| | |
+| --- | --- |
+| Server URL | `https://mcp.keinsaas.com/mcp` |
+| Transport | Streamable HTTP |
+| Server name | `keinsaas-sales-agent` |
+| Sign-in | OAuth 2.1 with your Sales Agent account |
+| Languages | English and German, following the language you write in |
+
+## What you need
+
+- A Sales Agent account with a company email address. No account yet: [sign up](https://sales.keinsaas.com/signup).
+- Credits in that account. Each search uses credits; see [Credits](/safety/credits).
+- ChatGPT or Claude with the keinsaas app.
+
+## Connect
+
+Sign-in works through the keinsaas app in ChatGPT and in Claude. Both use OAuth clients that keinsaas registered in advance. [Connect keinsaas to ChatGPT or Claude](https://www.keinsaas.com/mcp) walks you through the setup.
+
+<Note>
+  If you add the server URL as your own custom connector, or use another MCP client, the profile interview still works, but the sign-in for the search is refused. The server does not accept OAuth clients that keinsaas did not register.
+</Note>
+
+## Run a search
+
+<Steps>
+  <Step title="Ask for leads">
+    Write something like "Find leads that fit my business." The assistant asks the profile questions one at a time: what you sell and your website, the industries of your best customers, countries or regions, company size, the roles you talk to, buying signals, and whom to leave out. It skips what you already said.
+  </Step>
+  <Step title="Confirm the profile">
+    The assistant sums up your ICP in a few bullets and asks you to confirm it. In the same message it asks two optional questions: what you can send or show a lead for free as a next step, and whose name signs the emails. Skip both and the next step is picked from your website.
+  </Step>
+  <Step title="Sign in and start">
+    Only after you confirm does the assistant start the search. If you are not signed in yet, ChatGPT or Claude asks you to sign in with your Sales Agent account. The search uses credits from that account.
+  </Step>
+  <Step title="Get the results">
+    The app view in the chat shows progress and then the companies and contacts. A search takes a few minutes, and you get an email when it is ready. Ask "Are my leads ready?" or "Show me the message for the third contact" at any time.
+  </Step>
+</Steps>
+
+Open the results in Sales Agent with the button under the list. There you can look up the missing emails and continue with outreach.
+
+## Tools
+
+| Tool | What it does | Sign-in |
+| --- | --- | --- |
+| `start_prospect_search` | Starts a lead search: returns the interview questions for your ICP. Searches nothing. | Not needed |
+| `find_prospects` | Finds leads for a confirmed ICP: matching companies and contacts there, with a verified work email and a first message for the best matches. Uses credits. | Needed |
+| `get_prospects` | Returns the progress and results of a search you started. | Needed |
+| `poll_prospects` | Used by the leads view to refresh progress and results. The assistant does not call it. | Needed |
+
+## Limits
+
+- One search runs at a time. Start another with a different profile once the current one is done.
+- When your account has no credits left, the search is unavailable. Continue in Sales Agent.
+- Email addresses appear only in the app view. They are not passed to the chat.
+- The search finds business contacts only, never private addresses or private phone numbers.
+- The app does not send messages. Outreach runs in Sales Agent.
+- If a colleague with the same company email domain already has a Sales Agent account, the search is not available in yours. Ask that colleague.
+
+## Disconnect
+
+To end access, disconnect keinsaas in ChatGPT or Claude, or write to [support@keinsaas.com](mailto:support@keinsaas.com).
+
+## For developers and agents
+
+- [Server card](https://www.keinsaas.com/.well-known/mcp/server-card.json): machine-readable description of the server.
+- [auth.md](https://www.keinsaas.com/auth.md): how an agent gets an access token, step by step.
+- [OAuth protected resource metadata](https://mcp.keinsaas.com/.well-known/oauth-protected-resource): names the authorization server and the supported scopes.

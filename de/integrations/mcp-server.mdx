@@ -1,0 +1,79 @@
+---
+title: "Sales Agent MCP-Server: Leads in ChatGPT und Claude finden"
+sidebarTitle: "ChatGPT und Claude (MCP)"
+description: "Nutze den MCP-Server des keinsaas Sales Agent in ChatGPT und Claude: Beschreibe deinen idealen Kunden im Chat und erhalte passende Unternehmen, Ansprechpartner, geschäftliche E-Mail-Adressen und erste Nachrichten, gespeichert in deinem Sales-Agent-Konto."
+icon: "plug"
+---
+
+Der MCP-Server des keinsaas Sales Agent bringt die Lead-Suche in ChatGPT und Claude. Du beschreibst dein ideales Kundenprofil (ICP) im Chat. Der Assistent fragt nach, was fehlt, fasst das Profil zusammen und startet die Suche, sobald du es bestätigst. Nach einigen Minuten siehst du passende Unternehmen und die richtigen Ansprechpartner dort. Die 10 besten Treffer bekommen eine erste Nachricht und, wo eine gefunden wird, eine verifizierte geschäftliche E-Mail-Adresse. Die Ergebnisse liegen in deinem Sales-Agent-Konto.
+
+## Server-Details
+
+| | |
+| --- | --- |
+| Server-URL | `https://mcp.keinsaas.com/mcp` |
+| Transport | Streamable HTTP |
+| Servername | `keinsaas-sales-agent` |
+| Anmeldung | OAuth 2.1 mit deinem Sales-Agent-Konto |
+| Sprachen | Deutsch und Englisch, je nachdem, in welcher Sprache du schreibst |
+
+## Was du brauchst
+
+- Ein Sales-Agent-Konto mit einer geschäftlichen E-Mail-Adresse. Noch kein Konto: [registrieren](https://sales.keinsaas.com/signup).
+- Credits in diesem Konto. Jede Suche nutzt Credits; siehe [Credits](/de/safety/credits).
+- ChatGPT oder Claude mit der keinsaas-App.
+
+## Verbinden
+
+Die Anmeldung funktioniert über die keinsaas-App in ChatGPT und in Claude. Beide nutzen OAuth-Clients, die keinsaas vorab registriert hat. [keinsaas mit ChatGPT oder Claude verbinden](https://www.keinsaas.com/de/mcp) führt dich durch die Einrichtung.
+
+<Note>
+  Fügst du die Server-URL als eigenen Custom Connector hinzu oder nutzt einen anderen MCP-Client, funktioniert das Profil-Interview weiterhin, die Anmeldung für die Suche wird aber abgelehnt. Der Server akzeptiert keine OAuth-Clients, die keinsaas nicht registriert hat.
+</Note>
+
+## Eine Suche starten
+
+<Steps>
+  <Step title="Nach Leads fragen">
+    Schreib zum Beispiel „Finde Leads, die zu meinem Unternehmen passen.“ Der Assistent stellt die Profilfragen einzeln: was ihr verkauft und eure Website, die Branchen eurer besten Kunden, Länder oder Regionen, Unternehmensgröße, die Rollen, die ihr ansprecht, Kaufsignale und wen ihr auslassen wollt. Was du schon gesagt hast, überspringt er.
+  </Step>
+  <Step title="Profil bestätigen">
+    Der Assistent fasst deinen ICP in wenigen Punkten zusammen und bittet dich, ihn zu bestätigen. In derselben Nachricht stellt er zwei optionale Fragen: was ihr einem Lead als nächsten Schritt kostenlos schicken oder zeigen könnt und mit welchem Namen die E-Mails unterschrieben sind. Überspringst du beide, wird der nächste Schritt anhand eurer Website gewählt.
+  </Step>
+  <Step title="Anmelden und starten">
+    Erst nach deiner Bestätigung startet der Assistent die Suche. Bist du noch nicht angemeldet, bitten ChatGPT oder Claude dich, dich mit deinem Sales-Agent-Konto anzumelden. Die Suche nutzt Credits aus diesem Konto.
+  </Step>
+  <Step title="Ergebnisse ansehen">
+    Die Ansicht der App im Chat zeigt den Fortschritt und dann die Unternehmen und Ansprechpartner. Eine Suche dauert einige Minuten, und du bekommst eine E-Mail, sobald sie fertig ist. Frag jederzeit „Sind meine Leads fertig?“ oder „Zeig mir die Nachricht an den dritten Kontakt.“
+  </Step>
+</Steps>
+
+Mit dem Button unter der Liste öffnest du die Ergebnisse im Sales Agent. Dort kannst du die fehlenden E-Mail-Adressen suchen und mit der Ansprache weitermachen.
+
+## Tools
+
+| Tool | Was es macht | Anmeldung |
+| --- | --- | --- |
+| `start_prospect_search` | Startet eine Lead-Suche: liefert die Interviewfragen für deinen ICP. Sucht noch nichts. | Nicht nötig |
+| `find_prospects` | Findet Leads für einen bestätigten ICP: passende Unternehmen und Ansprechpartner dort, mit verifizierter geschäftlicher E-Mail-Adresse und erster Nachricht für die besten Treffer. Nutzt Credits. | Nötig |
+| `get_prospects` | Liefert Fortschritt und Ergebnisse einer Suche, die du gestartet hast. | Nötig |
+| `poll_prospects` | Aktualisiert Fortschritt und Ergebnisse in der Ansicht der App. Der Assistent ruft es nicht auf. | Nötig |
+
+## Grenzen
+
+- Es läuft immer eine Suche gleichzeitig. Eine weitere mit anderem Profil startest du, sobald die aktuelle fertig ist.
+- Hat dein Konto keine Credits mehr, ist die Suche nicht verfügbar. Mach dann im Sales Agent weiter.
+- E-Mail-Adressen erscheinen nur in der Ansicht der App, nicht im Chat.
+- Die Suche findet nur geschäftliche Kontakte, nie private Adressen oder private Telefonnummern.
+- Die App versendet keine Nachrichten. Die Ansprache läuft im Sales Agent.
+- Hat ein Kollege mit derselben E-Mail-Domain deines Unternehmens schon ein Sales-Agent-Konto, ist die Suche in deinem nicht verfügbar. Wende dich an diesen Kollegen.
+
+## Trennen
+
+Um den Zugriff zu beenden, trenne keinsaas in ChatGPT oder Claude oder schreib an [support@keinsaas.com](mailto:support@keinsaas.com).
+
+## Für Entwickler und Agenten
+
+- [Server Card](https://www.keinsaas.com/.well-known/mcp/server-card.json): maschinenlesbare Beschreibung des Servers.
+- [auth.md](https://www.keinsaas.com/auth.md): wie ein Agent Schritt für Schritt ein Access Token bekommt.
+- [OAuth Protected Resource Metadata](https://mcp.keinsaas.com/.well-known/oauth-protected-resource): nennt den Autorisierungsserver und die unterstützten Scopes.
