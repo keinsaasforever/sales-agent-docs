@@ -1,0 +1,74 @@
+---
+title: "Sales Agent API: Keys, Test Mode, Sync and Errors"
+sidebarTitle: "Overview"
+description: "Read your Sales Agent workspace from a CRM, a script or an agent: create an API key, try it with test data, sync prospects and handle errors."
+icon: "code"
+---
+
+The Sales Agent API lets your own tools read your workspace: a CRM, a data tool, a script or an AI agent. You can list your prospects with their stage, reply and contact details, and check your credit balance.
+
+## Create a key
+
+Only admins can create keys.
+
+<Steps>
+  <Step title="Open the keys">
+    Select **Settings → Account** and scroll to **API keys**.
+  </Step>
+  <Step title="Create the key">
+    Select **Create key**, give it a name (for example the tool that uses it) and choose its access: **Read only** or **Read and write**. Turn on **Test key** to get a key that answers with sample data.
+  </Step>
+  <Step title="Copy it">
+    Copy the key right away. You won't see it again.
+  </Step>
+</Steps>
+
+A key belongs to one workspace and acts as the admin who created it. It stops working when you **Revoke** it, or when its creator is no longer an admin.
+
+## Send the key
+
+Send the key as a bearer token with every request:
+
+```bash
+curl https://sales.keinsaas.com/api/v1/credits \
+  -H "Authorization: Bearer ks_live_..."
+```
+
+| Access | Scopes |
+| --- | --- |
+| **Read only** | `prospects:read`, `credits:read` |
+| **Read and write** | the above, plus `contacts:write` and `companies:write` |
+
+## Test mode
+
+A key that starts with `ks_test_` checks every request like a live key, but answers with fixed sample data. It never reads or changes your workspace and uses no credits. Build your integration with a test key, then switch to a live key (`ks_live_`).
+
+## Sync prospects into a CRM
+
+[List prospects](/api-reference/prospects/list-prospects) returns the prospects that changed since a point in time, oldest change first.
+
+1. Pass `updated_since`: the largest `updated_at` you received last time, minus 5 minutes. On the first sync, leave it out.
+2. Pass `include_archived=true`, so you also learn about prospects that left the pipeline.
+3. Follow `next_cursor` until it is `null`.
+4. Upsert each prospect by its `id`. The overlap means a prospect can come twice.
+
+Calls to the API are free.
+
+## Errors
+
+Every error is a problem document (`application/problem+json`, RFC 9457) with a stable `code` to branch on and a `hint` that says what to do next:
+
+```json
+{
+  "type": "about:blank",
+  "title": "Unauthorized",
+  "status": 401,
+  "detail": "The API key is not valid, or it was revoked.",
+  "code": "invalid_key",
+  "hint": "Check the key you sent. An admin creates keys in Settings → Account → API keys."
+}
+```
+
+## Machine-readable description
+
+The OpenAPI 3.1 description of the API is at [sales.keinsaas.com/openapi.json](https://sales.keinsaas.com/openapi.json). Import it into Postman, an SDK generator or an AI agent's tool loader.

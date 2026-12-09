@@ -82,6 +82,17 @@
             ]
           },
           {
+            "group": "API",
+            "icon": "code",
+            "pages": [
+              "api/overview",
+              {
+                "group": "API reference",
+                "openapi": "openapi.json"
+              }
+            ]
+          },
+          {
             "group": "Reference",
             "icon": "book-open",
             "expanded": false,
@@ -152,6 +163,17 @@
               "de/safety/linkedin-hygiene",
               "de/safety/credits",
               "de/safety/responsible-use"
+            ]
+          },
+          {
+            "group": "API",
+            "icon": "code",
+            "pages": [
+              "de/api/overview",
+              {
+                "group": "API-Referenz",
+                "openapi": "openapi.json"
+              }
             ]
           },
           {
