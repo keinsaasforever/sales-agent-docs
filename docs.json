@@ -73,6 +73,13 @@
             ]
           },
           {
+            "group": "Integrations",
+            "icon": "plug",
+            "pages": [
+              "integrations/mcp-server"
+            ]
+          },
+          {
             "group": "Safety and rules",
             "icon": "shield-check",
             "pages": [
@@ -143,6 +150,13 @@
               "de/operate/stages-and-outcomes",
               "de/operate/replies-and-handoff",
               "de/operate/activity-and-troubleshooting"
+            ]
+          },
+          {
+            "group": "Integrationen",
+            "icon": "plug",
+            "pages": [
+              "de/integrations/mcp-server"
             ]
           },
           {
