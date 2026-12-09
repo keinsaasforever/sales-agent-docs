@@ -21,11 +21,11 @@ The keinsaas Sales Agent MCP server brings the lead search into ChatGPT and Clau
 
 - A Sales Agent account with a company email address. No account yet: [sign up](https://sales.keinsaas.com/signup).
 - Credits in that account. Each search uses credits; see [Credits](/safety/credits).
-- ChatGPT or Claude with the keinsaas app.
+- ChatGPT or Claude with the keinsaas plugin.
 
 ## Connect
 
-Sign-in works through the keinsaas app in ChatGPT and in Claude. Both use OAuth clients that keinsaas registered in advance. [Connect keinsaas to ChatGPT or Claude](https://www.keinsaas.com/mcp) walks you through the setup.
+Sign-in works through the keinsaas plugin in ChatGPT and in Claude. Both use OAuth clients that keinsaas registered in advance. [Connect keinsaas to ChatGPT or Claude](https://www.keinsaas.com/mcp) walks you through the setup.
 
 <Note>
   If you add the server URL as your own custom connector, or use another MCP client, the profile interview still works, but the sign-in for the search is refused. The server does not accept OAuth clients that keinsaas did not register.
@@ -44,7 +44,7 @@ Sign-in works through the keinsaas app in ChatGPT and in Claude. Both use OAuth 
     Only after you confirm does the assistant start the search. If you are not signed in yet, ChatGPT or Claude asks you to sign in with your Sales Agent account. The search uses credits from that account.
   </Step>
   <Step title="Get the results">
-    The app view in the chat shows progress and then the companies and contacts. A search takes a few minutes, and you get an email when it is ready. Ask "Are my leads ready?" or "Show me the message for the third contact" at any time.
+    The plugin's view in the chat shows progress and then the companies and contacts. A search takes a few minutes, and you get an email when it is ready. Ask "Are my leads ready?" or "Show me the message for the third contact" at any time.
   </Step>
 </Steps>
 
@@ -63,9 +63,9 @@ Open the results in Sales Agent with the button under the list. There you can lo
 
 - One search runs at a time. Start another with a different profile once the current one is done.
 - When your account has no credits left, the search is unavailable. Continue in Sales Agent.
-- Email addresses appear only in the app view. They are not passed to the chat.
+- Email addresses appear only in the plugin's view. They are not passed to the chat.
 - The search finds business contacts only, never private addresses or private phone numbers.
-- The app does not send messages. Outreach runs in Sales Agent.
+- The plugin does not send messages. Outreach runs in Sales Agent.
 - If a colleague with the same company email domain already has a Sales Agent account, the search is not available in yours. Ask that colleague.
 
 ## Disconnect

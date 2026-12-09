@@ -21,11 +21,11 @@ Der MCP-Server des keinsaas Sales Agent bringt die Lead-Suche in ChatGPT und Cla
 
 - Ein Sales-Agent-Konto mit einer geschäftlichen E-Mail-Adresse. Noch kein Konto: [registrieren](https://sales.keinsaas.com/signup).
 - Credits in diesem Konto. Jede Suche nutzt Credits; siehe [Credits](/de/safety/credits).
-- ChatGPT oder Claude mit der keinsaas-App.
+- ChatGPT oder Claude mit dem keinsaas-Plugin.
 
 ## Verbinden
 
-Die Anmeldung funktioniert über die keinsaas-App in ChatGPT und in Claude. Beide nutzen OAuth-Clients, die keinsaas vorab registriert hat. [keinsaas mit ChatGPT oder Claude verbinden](https://www.keinsaas.com/de/mcp) führt dich durch die Einrichtung.
+Die Anmeldung funktioniert über das keinsaas-Plugin in ChatGPT und in Claude. Beide nutzen OAuth-Clients, die keinsaas vorab registriert hat. [keinsaas mit ChatGPT oder Claude verbinden](https://www.keinsaas.com/de/mcp) führt dich durch die Einrichtung.
 
 <Note>
   Fügst du die Server-URL als eigenen Custom Connector hinzu oder nutzt einen anderen MCP-Client, funktioniert das Profil-Interview weiterhin, die Anmeldung für die Suche wird aber abgelehnt. Der Server akzeptiert keine OAuth-Clients, die keinsaas nicht registriert hat.
@@ -44,7 +44,7 @@ Die Anmeldung funktioniert über die keinsaas-App in ChatGPT und in Claude. Beid
     Erst nach deiner Bestätigung startet der Assistent die Suche. Bist du noch nicht angemeldet, bitten ChatGPT oder Claude dich, dich mit deinem Sales-Agent-Konto anzumelden. Die Suche nutzt Credits aus diesem Konto.
   </Step>
   <Step title="Ergebnisse ansehen">
-    Die Ansicht der App im Chat zeigt den Fortschritt und dann die Unternehmen und Ansprechpartner. Eine Suche dauert einige Minuten, und du bekommst eine E-Mail, sobald sie fertig ist. Frag jederzeit „Sind meine Leads fertig?“ oder „Zeig mir die Nachricht an den dritten Kontakt.“
+    Die Ansicht des Plugins im Chat zeigt den Fortschritt und dann die Unternehmen und Ansprechpartner. Eine Suche dauert einige Minuten, und du bekommst eine E-Mail, sobald sie fertig ist. Frag jederzeit „Sind meine Leads fertig?“ oder „Zeig mir die Nachricht an den dritten Kontakt.“
   </Step>
 </Steps>
 
@@ -57,15 +57,15 @@ Mit dem Button unter der Liste öffnest du die Ergebnisse im Sales Agent. Dort k
 | `start_prospect_search` | Startet eine Lead-Suche: liefert die Interviewfragen für deinen ICP. Sucht noch nichts. | Nicht nötig |
 | `find_prospects` | Findet Leads für einen bestätigten ICP: passende Unternehmen und Ansprechpartner dort, mit verifizierter geschäftlicher E-Mail-Adresse und erster Nachricht für die besten Treffer. Nutzt Credits. | Nötig |
 | `get_prospects` | Liefert Fortschritt und Ergebnisse einer Suche, die du gestartet hast. | Nötig |
-| `poll_prospects` | Aktualisiert Fortschritt und Ergebnisse in der Ansicht der App. Der Assistent ruft es nicht auf. | Nötig |
+| `poll_prospects` | Aktualisiert Fortschritt und Ergebnisse in der Ansicht des Plugins. Der Assistent ruft es nicht auf. | Nötig |
 
 ## Grenzen
 
 - Es läuft immer eine Suche gleichzeitig. Eine weitere mit anderem Profil startest du, sobald die aktuelle fertig ist.
 - Hat dein Konto keine Credits mehr, ist die Suche nicht verfügbar. Mach dann im Sales Agent weiter.
-- E-Mail-Adressen erscheinen nur in der Ansicht der App, nicht im Chat.
+- E-Mail-Adressen erscheinen nur in der Ansicht des Plugins, nicht im Chat.
 - Die Suche findet nur geschäftliche Kontakte, nie private Adressen oder private Telefonnummern.
-- Die App versendet keine Nachrichten. Die Ansprache läuft im Sales Agent.
+- Das Plugin versendet keine Nachrichten. Die Ansprache läuft im Sales Agent.
 - Hat ein Kollege mit derselben E-Mail-Domain deines Unternehmens schon ein Sales-Agent-Konto, ist die Suche in deinem nicht verfügbar. Wende dich an diesen Kollegen.
 
 ## Trennen
