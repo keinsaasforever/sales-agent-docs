@@ -5,9 +5,9 @@ description: "Edit, approve, regenerate, or stop AI-generated outreach in the Sa
 icon: "message-square-check"
 ---
 
-Open **Messages** to see every generated first message, email and LinkedIn, that has not been sent yet. When approval is required, each one waits here until you approve it. Follow-ups never wait here: they are written and sent automatically during the run, whatever the approval setting.
+Open **Messages** to see every generated first message, email and LinkedIn, that has not been sent yet. When approval is required, each one waits here until you approve it. Follow-ups never wait here: they are written and sent automatically during the run, whatever the approval setting. **Messages** is also where the conversations live, once someone has been written to: see [Replies and handoff](/operate/replies-and-handoff#work-a-conversation-in-messages).
 
-As a member, you see the messages of your own seats. As an admin, you see the whole account. When the queue holds messages from more than one seat, use the **All seats** menu to show one seat.
+As a member, you see the messages and conversations of your own seats. As an admin, you see your own seats and the seats nobody owns, or every seat when you own none. With several seats, the seat picker switches to another seat, **My seats**, or **All seats**.
 
 ## Read the queue
 
@@ -18,6 +18,10 @@ The list sits on the left and the open message on the right. On a phone, the mes
 | **Needs approval** | Messages waiting for your decision. Shown only while approval is required. |
 | **Next to send** | Approved messages. Called **Queued** when approval is off. The ones the next run sends come first; messages that wait for something sit below them. The count includes only messages the next run will send; a line under the tabs says how many listed messages are not going out on the next run. |
 | **Not going out** | Drafts that cannot be sent: the seat is switched off, LinkedIn is off for the seat, the seat is set to **LinkedIn only** (an email draft), the seat has no mailbox connected (an email draft), LinkedIn is closed for this contact, there is no deliverable address, or the contact is below your ICP minimum. |
+| **No reply yet** | Everyone you wrote to who has not replied, newest message first, 50 to a page. A person in play only: someone with an outcome or archived is not listed. Search by name or company, and use the chips **All**, **Out of office**, and **Not delivered** to narrow it. Select a row to see what you sent and the next follow-up. |
+| **Replied** | Conversations with a reply. The number counts those that need you. **Needs you**, **Waiting**, and **All** switch the list, and **Interested**, **Later**, **No**, and **Other** narrow it by what they said. |
+| **Meeting** | Conversations with a meeting agreed. Shown once one exists. |
+| **Deal** | Conversations with an offer sent, a deal won, or a deal lost. Quick filters: **Offer Sent**, **Won**, and **Lost**. Shown once one exists. |
 
 **Messages** opens on **Needs approval** when approval is required and a message waits for you. Otherwise it opens on **Next to send**, or on **Not going out** when every draft sits there.
 
@@ -33,7 +37,7 @@ A badge on a row shows its state:
 | **Approve to send** | Approval is off, but this message was written while it was on, so it waits for your approval. |
 | **Approved** | You approved it, but it is not going out yet, for example because the seat has no mailbox connected. It goes out once that changes. |
 
-The open message shows the contact, company, seat, and the date it was generated. Its badge always matches the one on its row. Select the contact's name, which shows in blue, to open their prospect panel over **Messages**. A line at the top says what the message was built on, such as a signal from the contact's LinkedIn posts, or that it was written from their role and company. Email messages show the **To** address. Expand **Strategy brief** to see why the message was written.
+The open message shows the contact, company, seat, and the date it was generated. Its badge always matches the one on its row. Select the contact's name, which shows in blue, to open their prospect panel over **Messages**. When the message uses a signal, such as one from the contact's LinkedIn posts, a line at the top says which. A message that uses no signal shows no such line. Email messages show the **To** address. Expand **Strategy brief** to see why the message was written.
 
 ## Message actions
 
@@ -75,7 +79,7 @@ To fix a bad draft without stopping the person, use **Regenerate** instead.
 
 ## Held-back messages
 
-When approval is required and **Hold back stale drafts** is on under **Settings → Schedule**, a message written from a LinkedIn post or another signal more than 30 days ago is held back instead of sent. A message whose signal has ended is held back whatever the approval setting. Messages written from someone's role and company, and messages you edited, are never held back for age.
+When approval is required and **Hold back stale drafts** is on under **Settings → Schedule**, a message that uses a LinkedIn post or another signal, written more than 30 days ago, is held back instead of sent. A message that uses a signal that has ended is held back whatever the approval setting. A message that uses no signal, such as one written from someone's role and company, and a message you edited, are never held back for age.
 
 An edited message whose signal has ended is still sent, but it asks for a look at the wording first. Its row shows a warning icon, and the open message a warning box: **The event this message was written on is over. Check the wording before you approve.** On a seat without approval, once the message is approved, it reads **… before it goes out.** instead. The note never holds or changes the send, and with approval on it goes away when you approve.
 

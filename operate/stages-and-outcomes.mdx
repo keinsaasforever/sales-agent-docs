@@ -22,11 +22,22 @@ For example:
 - Detecting an accepted connection produces **Connected**
 - Sending an initial email or LinkedIn message produces **Messaged**
 - Detecting a reply on either channel produces **Replied**, **Declined**, or **Not right now**, depending on what the reply says
-- Answering a reply that wanted an answer, with **Reply now** or **Mark answered**, produces **In conversation**
+- Answering a reply that wanted an answer, with **Answer [name]** or **Mark answered** in the conversation, produces **In conversation**
 
 **Declined** and **Not right now** are not outcomes. The sequence has stopped because the person replied, but the prospect stays in play and can be approached again later. **In conversation** is not an outcome either: it means the reply was answered and you are waiting on them. See [Replies and handoff](/operate/replies-and-handoff) for how replies are sorted.
 
-On **Prospects → Prospects**, each stage has its own tab with a count. The tab bar shows the outreach stages, **To Call**, **Replied**, **In conversation**, **Declined**, and **Not right now**. **In conversation** appears with **Replied** and has no entry of its own in **Tabs**. Use **Tabs** to add others, such as **Meeting**, **Archived**, or **Follow-ups done**, the prospects you contacted who did not answer and have nothing left to send. **To Call**, **Get back to**, and **Follow-ups done** are worklists, not stages: a prospect on one also appears under its stage. **Get back to** lists the prospects with a [date to get back to them](/operate/replies-and-handoff#get-back-to-a-prospect-later). It shows wherever **To Call** shows and has no entry of its own in **Tabs**.
+On **Prospects → Prospects**, each outreach stage has its own tab with a count: **New**, **Researched**, **Invite Sent**, **Connected**, **Messaged**, and **Followed Up**. Four group tabs collect the stages after that, and every prospect is in exactly one tab:
+
+| Tab | Who is in it |
+| --- | --- |
+| **Replied** | Everyone who replied: stages **Replied**, **In conversation**, **Not right now**, and **Declined**, and also a person you ended after they replied. Quick filters narrow it: **Interested**, **Later**, **No**, and **Other**. |
+| **Meeting** | Prospects with the outcome **Meeting**. |
+| **Deal** | Prospects with **Offer Sent**, **Closed Deal**, or **Lost Deal**. Quick filters: **Offer Sent**, **Won**, and **Lost**. |
+| **Ended** | Prospects you or the Sales Agent ended without a reply: **Not interesting**, **Asked to stop**, **Wrong person**, and **Unreachable**. |
+
+A row still shows its exact stage as its badge. A link to a retired stage tab, such as one in an old mail or bookmark, opens the group tab narrowed to that stage. **Ended**, **Archived**, and **Follow-ups done**, the prospects you contacted who did not answer and have nothing left to send, are off the bar by default; use **Tabs** to add them. **To Call**, **Get back to**, and **Follow-ups done** are worklists, not stages: a prospect on one also appears under its stage. **Get back to** lists the prospects with a [date to get back to them](/operate/replies-and-handoff#get-back-to-a-prospect-later) and no reply; a date on someone who replied belongs to their conversation in **Messages**. It shows wherever **To Call** shows and has no entry of its own in **Tabs**.
+
+Work the conversations themselves in **Messages**; see [Replies and handoff](/operate/replies-and-handoff#work-a-conversation-in-messages).
 
 A tab you are not on shows a red **+N** for the prospects that reached it since you last opened it, your own moves included, such as archiving rows. Opening the tab brings its full count back. The marks live in this browser, so another device starts fresh.
 
@@ -79,7 +90,7 @@ A deal is with a company, not only with one person. When you set **Meeting**, **
 - stops outreach to everyone else at that company
 - adds the company to your blacklist, so a later search does not bring it back
 
-Marking a reply **Positive** does the same with the company stage **Interested**, and so does a call that ends on **Send more info** while the company has no stage. Colleagues stopped this way show **Stopped — the company has a deal stage**. Select **Keep in outreach** next to a colleague to put that one person back.
+Marking a reply **Interested** does the same with the company stage **Interested**, and so does a call that ends on **Send more info** while the company has no stage. Colleagues stopped this way show **Stopped — the company has a deal stage**. Select **Keep in outreach** next to a colleague to put that one person back.
 
 To manage the stage yourself, open the company on **Companies** and use the **Deal** selector: **Interested**, **Meeting**, **Offer sent**, **Closed deal**, **Lost deal**, or **Not interesting**. If no primary contact is set yet, the panel asks **Who is your contact at this company?**; choose **Make primary** next to the person the deal is with. Set the stage back to **Reaching out — automatic** to undo it: stopped colleagues return to outreach and the blacklist entry is removed. Returning the primary contact to **In play** clears the company stage that the outcome set.
 
