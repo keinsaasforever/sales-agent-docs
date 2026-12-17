@@ -33,33 +33,49 @@ Add a seat when another person should send in their own name, or when one seat i
 - **Email only seats.** A seat has one mailbox. If you only want more email capacity, add a seat marked **Email only**: a mailbox and no LinkedIn account. It has no LinkedIn connection and does no LinkedIn work.
 - **Same targeting.** Your targeting and personas belong to your account, not to a seat, so a new seat works with the ones you already set.
 
-## Assign seat owners
+## Invite people and assign seats
 
-Admins see a **Seats** card on **Settings → Account**. Pick the owner of each seat, or **Unclaimed**. Someone needs a login on your account before you can give them a seat.
+Admins see a **Seats** card on **Settings → Account**: who owns each seat, and everyone on your account without a seat.
+
+- **Owner of a seat**: pick **Unclaimed**, the current owner, or a login without a seat. On an unclaimed seat, **Invite by email…** invites someone to it: enter the **Email**, pick a **Role**, and select **Send invite**. The seat then shows the address with **Invite sent**, plus **Send again** and **Withdraw invite**. An invite not accepted within 14 days reads **Invite expired**.
+- **Joining**: the invited person gets an email with a link. To join, they confirm their address with a code we email to it. A login that already has its own workspace can't join another one.
+- **Role**: **Admin** or **Member**, next to each owner and each login. The info icon (**About roles**) says what each may do: admins manage billing, seats, targeting and settings, and see every seat; members run their own seat and see only its people and messages. Making yourself a member asks first.
+- **Remove from workspace**, in a seat owner's menu, stops the seat and takes its owner away. The confirmation reads, for example, **[seat] stops and loses its owner. Their LinkedIn is disconnected. The seat's people stay.**
+- **Logins without a seat** lists everyone on your account who owns no seat, with their role and **Remove**, and the open invites without a seat. **Invite an admin** invites someone who manages billing, seats and settings without a seat of their own.
 
 The owner manages the seat's LinkedIn connection, mailbox, and sign-offs. Nobody else can, an admin included. An admin can set up a seat that has no owner yet.
 
-## Add a seat
+### Set up your own seat
 
-Admins add a seat with **Add a seat** on the **Seats** card of **Settings → Account**. The same button sits on the **Outreach** card of **Settings → Billing**. Where a seat plan is running and you pay for it by card, a dialog opens:
+When you join through an invite to a seat, or sign in as a member for the first time on a seat that has never run, the seat setup opens, filled in with what your admin already entered: **Welcome** (your name and the languages you write in), **LinkedIn**, **Email** (the mailbox, your sign-offs, and the calendar), and **Schedule**. An **Email only** seat has no LinkedIn step. **Next** saves a step and **Later** moves on without saving; **Skip setup** goes straight to the dashboard. **Open your dashboard** on the last step ends the setup and starts the product tour. The seat goes live from the **Getting started** list, as before.
+
+## Add seats
+
+Admins add seats with **Add seats** on the **Seats** card of **Settings → Account**. The same button sits on the **Outreach** card of **Settings → Billing**. Where a seat plan is running and you pay for it by card, the seat shop opens:
 
 <Steps>
-  <Step title="Name the seat">
-    Answer **Who is the seat for?**, up to 80 characters. The seat is created under that name.
+  <Step title="Choose the seats">
+    Pick how many seats of each kind, 0 to 5 of each and at least one seat: **LinkedIn + email**, one LinkedIn account and one mailbox, or **Email only**, a mailbox without LinkedIn. Each kind shows its price a month. For more than 5, select **More than 5? Talk to us**.
   </Step>
   <Step title="Check the price">
-    The dialog shows the seat's price for your billing period, plus VAT, and **Today [amount] for the rest of this period**.
+    The shop shows what the seats add a month, plus VAT, and **Today [amount] for the rest of this period**. **Paid with** names the card that is charged.
   </Step>
   <Step title="Pay">
-    Select **Pay [amount]**. Your saved payment method is charged at once, and the seat appears unclaimed under its name. **Seat added.** offers **Set it up**, which opens the seat's settings.
+    Select **Pay [amount]**. Your saved payment method is charged at once.
+  </Step>
+  <Step title="Name the seats">
+    **Who is it for?** shows one row per paid seat: a name, which creates the seat, and, if you like, **Email (optional)** and a role, which invite that person to the seat. Select **Create seats**. A blank row and **Later** skip; you can name the seats later under **Settings → Account → Seats**.
   </Step>
 </Steps>
 
+- An **Email only** seat costs €99 a month, or €79 a month on a quarterly plan, plus VAT. A yearly plan shows it as **On request**: talk to us.
 - If your card is declined, select **Pay invoice**. If your bank asks you to confirm the payment, select **Confirm payment**, then **Done**.
-- A seat you paid for but never set up shows on the **Seats** card as **1 paid seat isn't set up yet** with **Set up**. **Add a seat** then creates it without a charge.
-- When you have more seats than you pay for, the button reads **Pay for [name]**. The payment covers that seat; no extra seat is created.
-- A seat goes live only on a paid seat. When every paid seat is live already, starting another is refused: an admin reads, for example, **You pay for 2 seats and 2 are live already.** and selects **Add a seat**; a member reads **Your admin needs to add a seat for this one first.**
-- Where keinsaas bills your workspace by contract, agreed a plan with you, or no seat plan runs, **Add a seat** opens the support dialog with a drafted request, and keinsaas sets the seat up.
+- A seat you paid for but never named shows on the **Seats** card as **1 paid seat isn't set up yet** (or **1 paid email seat isn't set up yet**) with **Set up**, which names it without a charge.
+- When you have more seats than you pay for, the shop opens as **Pay for [name]** on that seat's kind. The payment covers that seat; no extra seat is created.
+- A seat you cancelled earlier in the current period comes back at no charge: the shop reads **Today €0.00** and **Already paid until [date]**.
+- A seat goes live only on a paid seat. When every paid seat is live already, starting another is refused: an admin reads, for example, **You pay for 2 seats and 2 are live already.** and pays for the seat; a member reads **Your admin needs to add a seat for this one first.**
+- To remove seats, use **Change plan** on **Settings → Billing**; see [Cancel seats](/safety/credits#cancel-seats).
+- Where keinsaas bills your workspace by contract, agreed a plan with you, or no seat plan runs, **Add seats** opens the support dialog with a drafted request, and keinsaas sets the seats up.
 
 A seat added later starts with the writing style of your first seat, so its messages are not written without a style guide. The sign-offs and the email signature are not copied, because they carry the sender's name: the new seat's owner sets them under **Settings → Account**.
 
@@ -83,7 +99,17 @@ Under **Email connection**, select **Connect Gmail** or **Connect Outlook** and 
 - When 5% or more of the mailbox's last 100 emails bounced, the card also shows **Sending paused**, with that reason, and email holds on every seat that uses the mailbox. Check the contact list, then select **Resume sending**. **Disconnect** does not lift this pause. See [if too many emails bounce](/operate/activity-and-troubleshooting#if-too-many-emails-bounce).
 - When an Outlook sign-in expires, the card shows **Sign-in expired** and Home shows **Outlook is disconnected**. Emails, email follow-ups, and reply checks stop until you sign in again with the sending mailbox. LinkedIn is unaffected.
 - If you connect a different mailbox to a seat with email conversations in progress, the dashboard offers to stop their email follow-ups, because those threads live in the old mailbox. It asks first when it cannot tell whether the mailbox changed. Their LinkedIn path keeps running, and new conversations start from the new mailbox.
-- For a mailbox without its own LinkedIn account, select **add another email account** to send a request to keinsaas.
+- For a mailbox without its own LinkedIn account, select **add another email account**: it opens [**Add seats**](#add-seats) on **Email only**. Where you can't buy seats yourself, it sends a request to keinsaas.
+
+## Connect your calendar
+
+The **Meetings** card on **Settings → Account** belongs to the seat you picked. Its owner or an admin sets:
+
+- **The calendar**: **Connect [address]** connects the calendar of the seat's mailbox account, Google Calendar or Outlook, and the logo shows which. The calendar must belong to the same account as the mailbox; another one is refused with **That calendar belongs to another account. Connect the calendar of [address].** A seat without a mailbox offers **Connect Google Calendar** and **Connect Outlook calendar**. Once connected, the card shows the calendar's address with **Disconnect**. Disconnecting the mailbox, or connecting a mailbox of another account, disconnects the calendar too.
+- **How should prospects book a meeting with you?**: **Suggest free times from my calendar**, marked **Recommended** and open once a calendar is connected, or **Send my booking link** with your link.
+- **Meeting length**: 15, 30, 45, or 60 minutes. **Open in calendar** in **Messages** uses it; see [Book the meeting](/operate/replies-and-handoff#book-the-meeting).
+
+Select **Save**. A connect first saves what you typed on the card.
 
 ## IT contact for technical alerts
 
@@ -105,7 +131,9 @@ Under **LinkedIn**, select **Connect LinkedIn**. You sign in on a guided page; y
 | **Login needed** | LinkedIn asked for a new sign-in. LinkedIn work on this seat is paused until you select **Reconnect**. |
 | **Temporarily unavailable** | A problem on keinsaas's side. You do not need to do anything. |
 
-A **Sales Navigator** badge appears when the account has Sales Navigator; it sets the weekly invite limit on **Settings → Schedule**. The badge is read from the LinkedIn login each time you open the page, so it goes away when LinkedIn no longer lists Sales Navigator on the account. On a live login without it, **Reconnect with Sales Navigator** reconnects the same account and picks up a subscription; nothing closes. **Add to Pipeline** follows the same rule when it unlocks the **Sales Navigator** tab. Open **Important: Limits per LinkedIn account type** for the weekly limits by account type, and read [LinkedIn hygiene](/safety/linkedin-hygiene).
+A **Sales Navigator** badge appears when the account has Sales Navigator; it sets the weekly invite limit on **Settings → Schedule**. The badge is read from the LinkedIn login each time you open the page, so it goes away when LinkedIn no longer lists Sales Navigator on the account. On a live login without it, **Reconnect with Sales Navigator** reconnects the same account and picks up a subscription; nothing closes. **Add to Pipeline** follows the same rule when it unlocks the **Sales Navigator** tab. Open **Important: Limits per LinkedIn account type** for the weekly limits by account type, and **Keep your LinkedIn account safe** for four rules that protect the account. Read [LinkedIn hygiene](/safety/linkedin-hygiene).
+
+A seat that is switched off and no longer has a paid seat of its own, for example after [Cancel seats](/safety/credits#cancel-seats), can't connect LinkedIn. An admin's card shows **Pay for [name]** instead of **Connect LinkedIn** or **Reconnect**; anyone else reads **This seat isn't paid for. LinkedIn can be connected once an admin pays for it.**
 
 When the session expires, Home shows **LinkedIn is paused** and connection requests, LinkedIn messages, and LinkedIn follow-ups stop. Emails continue. Reconnecting restarts LinkedIn where it left off.
 
@@ -118,6 +146,6 @@ A seat with no LinkedIn account connected does no LinkedIn work, like a seat wit
 A seat runs one LinkedIn account at a time. Select **Connect another account** to choose:
 
 - **Replace the account on this seat**: the current account is removed. Prospects in a LinkedIn conversation stop on LinkedIn, because the new account cannot see the old invites and chats. They continue by email; anyone without an email address is closed. Select **Replace and connect**.
-- **Keep both — add a new seat**: a new seat runs the second account alongside this one, and nothing on this seat changes. Select **Create a new seat** to [add the seat](#add-a-seat).
+- **Keep both — add a new seat**: a new seat runs the second account alongside this one, and nothing on this seat changes. Select **Create a new seat** to [add the seat](#add-seats).
 
 When you reconnect a seat whose previous login is gone, the dashboard first asks whether it is the same LinkedIn account as before. **Same account as before** carries on unchanged.

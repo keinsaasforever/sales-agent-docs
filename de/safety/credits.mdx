@@ -41,11 +41,14 @@ Nachdem Daten zurückgegeben wurden, kann der Sales Agent sie weiterhin ablehnen
 | Neue Unternehmen aus Signalen | News: 2 Credits pro neuem Unternehmen, im Rahmen des Wochenlimits auf der Karte. Jobanzeigen: 0,25 Credits pro neuem Unternehmen |
 | Unternehmensliste aufbauen | 0,1 Credits pro hinzugefügtem Unternehmen aus öffentlichen Listen; 0,1–0,25 Credits pro gefundenem Unternehmen aus Unternehmensdatenbanken |
 | Kontakte vervollständigen, nachts | 0,25 Credits pro Kontakt, dessen Jobtitel oder Name aus dem Impressum des Unternehmens kommt; 0,1 Credits, wenn ein LinkedIn-Profil den Jobtitel eines Kontakts liefert. Website oder LinkedIn-Seite eines Unternehmens zu finden ist kostenlos |
+| Sales Navigator und LinkedIn ohne Seat-Plan | 0,1 Credits pro neuer Person, die ein Sales-Navigator-Import, deine Seitenfollower oder die Interaktion mit Beiträgen hinzufügen; 0,05 Credits pro LinkedIn-Signal. Kostenlos, solange ein Seat-Plan läuft |
 
-E-Mail- und Telefonsuchen verbrauchen nur Credits, wenn ein Ergebnis gefunden wird. Die Suche nach Kaufsignalen läuft, wo Signale für dein Konto an sind, sobald ein Admin sie einschaltet; siehe **Einstellungen → Signalkriterien** und **Meine Jobs**. Personen zu finden, die deiner Unternehmensseite folgen, ist kostenlos.
+E-Mail- und Telefonsuchen verbrauchen nur Credits, wenn ein Ergebnis gefunden wird. Die Suche nach Kaufsignalen läuft, wo Signale für dein Konto an sind, sobald ein Admin sie einschaltet; siehe **Einstellungen → Signalkriterien** und **Meine Jobs**. Mit Seat-Plan ist es kostenlos, Personen zu finden, die deiner Unternehmensseite folgen.
+
+In einem Workspace, den du selbst angelegt hast, sucht ein Seat, dessen Outreach nicht läuft, weil er noch nicht live ist oder kein Seat-Plan ihn bezahlt, trotzdem jeden Tag: sein Sales-Navigator-Import, Seitenfollower und Interaktion mit Beiträgen, dazu deine automatische Suche auf Credits. Ohne Seat-Plan kosten diese Ergebnisse die Credits oben; siehe [Suchen ohne Outreach](/de/configure/add-prospects#suchen-ohne-outreach).
 
 <Note>
-  Das Hochladen einer CSV, Importe aus Sales Navigator und selbst eingetragene Telefonnummern verbrauchen **keine** Credits. Optionale Anreicherung, die du während oder nach einem Import auslöst, etwa E-Mail- oder Telefonsuche, kann Credits verbrauchen.
+  Das Hochladen einer CSV, Importe aus Sales Navigator, solange ein Seat-Plan läuft, und selbst eingetragene Telefonnummern verbrauchen **keine** Credits. Optionale Anreicherung, die du während oder nach einem Import auslöst, etwa E-Mail- oder Telefonsuche, kann Credits verbrauchen.
 </Note>
 
 Vor einer Suche oder Anreicherung, die du selbst startest, zeigt das Dashboard **Geschätzte Credits** und stoppt den Lauf, wenn dein Kontostand nicht reicht. Jede Abbuchung erscheint im **Verlauf** unter **Einstellungen → Abrechnung**.
@@ -60,7 +63,7 @@ Vor einer Suche oder Anreicherung, die du selbst startest, zeigt das Dashboard *
 | **Credit-Verbrauch nach Kategorie** | Ein Ringdiagramm, wofür deine Credits draufgingen: **Firmen- und Kontaktsuche**, **E-Mail-Suche**, **Telefonsuche**, **Signale** (Signalprüfungen und Unternehmen, die ein Signal gefunden hat) und **Sonstiges**. Wechsle zwischen **24 Stunden**, **7 Tage** (voreingestellt) und **30 Tage**. Es zählt nur Abbuchungen, keine Aufladungen. |
 | **Verlauf** | Jede Aufladung und Abbuchung, neueste zuerst, 50 pro Seite. Die Spalten sind **Typ**, **Anzahl**, **Guthaben** (nach dem Eintrag), **Beschreibung** und **Datum**; mit **Ältere** und **Neuere** blätterst du. Sobald du etwas gekauft hast, öffnet **Rechnungen und Belege** in der Kopfzeile dein Abrechnungsportal. |
 
-Jeder Eintrag hat einen Typ, etwa **Aufladung**, **Gutschrift** (Start-Credits), **Monatsplan**, **Kontaktsuche**, **Unternehmenssuche**, **Marktcheck**, **E-Mail-Suche**, **Telefonnummernsuche**, **Signalprüfung**, **Unternehmen aus öffentlicher Liste** oder **Unternehmen per Suche gefunden**. Bei einer Kontaktsuche oder einem Unternehmen aus öffentlicher Liste oder aus einer Suche zeigt **Beschreibung** die Domain des Unternehmens.
+Jeder Eintrag hat einen Typ, etwa **Aufladung**, **Gutschrift** (Start-Credits), **Monatsplan**, **Kontaktsuche**, **Unternehmenssuche**, **Marktcheck**, **E-Mail-Suche**, **Telefonnummernsuche**, **Signalprüfung**, **Unternehmen aus öffentlicher Liste**, **Unternehmen per Suche gefunden**, **Sales-Navigator-Import** oder **LinkedIn-Signale**. Bei einer Kontaktsuche oder einem Unternehmen aus öffentlicher Liste oder aus einer Suche zeigt **Beschreibung** die Domain des Unternehmens.
 
 Prüfe den Kontostand, bevor du eine große Suche oder Anreicherung startest.
 
@@ -107,17 +110,17 @@ Solange ein Monatsplan läuft, steht unter deinem Guthaben auf **Einstellungen �
   - Wird deine Karte abgelehnt, bietet der Dialog **Karte aktualisieren** an. Verlangt deine Bank eine Bestätigung der Zahlung, bietet er **Zahlung bestätigen** an. Eine Änderung wird abgelehnt, solange die letzte Rechnung des Plans offen ist.
 - **Plan kündigen** fragt **Monatsplan kündigen?** und nennt, wann er endet und dass deine Credits bleiben. Bis dahin lautet die Zeile **Endet am [Datum].**, und **Behalten** nimmt die Kündigung zurück.
 - Schlägt eine monatliche Zahlung fehl, zeigt die Zeile **Zahlung fehlgeschlagen** mit **Karte aktualisieren**.
-- Ohne Plan lautet die Zeile **Kein Monatsplan**, daneben **Spare mit einem Monatsplan**: Das öffnet **Credits kaufen** auf **Monatlich**.
+- Ohne Plan zeigt ein Hinweis **Spar bis zu 22 % mit einem Monatsplan**, dazu **Monatspläne ansehen**: Das öffnet **Credits kaufen** auf **Monatlich**. Mit einem Plan, bei dem eine größere Menge mehr spart, nennt er diese Menge, zum Beispiel **Mit 3.000 Credits im Monat sparst du 10 % statt 5 %**, dazu **Auf 3.000 wechseln**, das **Monatsplan ändern** auf dieser Menge öffnet.
 
 Nur Admins ändern oder kündigen den Plan.
 
 ## Dein Outreach-Plan
 
-Die Karte **Outreach** unter **Einstellungen → Abrechnung** zeigt den Plan hinter deinen Seats: die Anzahl der Seats und wie oft abgerechnet wird, etwa **Outreach-Seat · Monatlich**, mit einem Status-Chip. Je nach Zustand:
+Die Karte **Outreach** unter **Einstellungen → Abrechnung** zeigt den Plan hinter deinen Seats: die Anzahl der Seats und wie oft abgerechnet wird, etwa **Outreach-Seat · Monatlich**, mit einem Status-Chip. Mit Seats nur für E-Mail nennt die Zeile beide Arten, etwa **3 Seats · 2 LinkedIn + E-Mail, 1 nur E-Mail · Monatlich**. Je nach Zustand:
 
-- **Aktiv**: Die Karte zeigt **Verlängert am [Datum]** (**Erste Zahlung am [Datum]** bei einem mit dir vereinbarten Plan, dessen erste Zahlung noch aussteht), dazu einen Balken für den Tag des laufenden Zeitraums.
-- **Endet am [Datum]**: Der Plan läuft aus, und die Karte lautet **Euer Outreach stoppt in N Tagen** oder **Euer Outreach stoppt heute**. **Outreach behalten** nimmt die Kündigung mit einem Klick zurück. Ab 14 Tagen vor dem Ende sagt das eine Leiste über jeder Seite mit **Outreach behalten**; Mitglieder lesen **Outreach stoppt am [Datum]** ohne Button. Wo keinsaas den Plan mit dir vereinbart hat, zeigt die Karte stattdessen **Mit uns sprechen**.
-- **Zahlung fehlgeschlagen**: **Karte aktualisieren** öffnet das Portal, um eine neue Karte einzugeben, und die offene Rechnung wird damit bezahlt.
+- **Aktiv**: Die Karte zeigt **Wird verlängert am [Datum]** (**Erste Zahlung am [Datum]** bei einem Plan, dessen erste Zahlung noch aussteht), dazu einen Balken für den Tag des laufenden Zeitraums. Bei einem Monatsplan zeigt ein Hinweis **Spar 20 % mit einem Quartalsplan**, dazu **Auf Quartalsplan wechseln**, das [**Plan ändern**](#plan-ändern) auf **Quartalsweise** öffnet.
+- **Endet am [Datum]**: Der Plan läuft aus, und die Karte lautet **Euer Outreach stoppt in N Tagen** oder **Euer Outreach stoppt heute**. **Outreach behalten** nimmt die Kündigung mit einem Klick zurück. Ab 14 Tagen vor dem Ende sagt das eine Leiste über jeder Seite mit **Outreach behalten**; Mitglieder lesen **Outreach stoppt am [Datum]** ohne Button. Admins bekommen außerdem 7 Tage vor dem Ende eine E-Mail. Wo keinsaas den Plan mit dir vereinbart hat, zeigt die Karte stattdessen **Mit uns sprechen**.
+- **Zahlung fehlgeschlagen**: Das Outreach pausiert sofort, und Admins bekommen eine E-Mail. **Karte aktualisieren** öffnet das Portal, um eine neue Karte einzugeben, und die offene Rechnung wird damit bezahlt.
 - **Outreach am [Datum] gestoppt**: Der Plan ist beendet. Siehe [Nach dem Ende deines Plans](#nach-dem-ende-deines-plans).
 - **Kein Outreach-Seat**: **Sales-Navigator-Importe und Signale sind kostenlos**, dazu **Outreach aktivieren**.
 
@@ -131,24 +134,40 @@ Endet ein Seat-Plan, läuft dein Workspace nur mit Credits weiter. Nichts läuft
 - **Outreach behalten** (Admins) öffnet die Plan-Seite, wo du die Seats erneut bezahlst. Du kaufst so viele Seats, wie eingeschaltet sind, mindestens einen, und die Abrechnung beginnt mit der Zahlung. Mitglieder lesen den beendeten Plan ohne Button.
 - **Mit uns sprechen** ersetzt **Outreach behalten**, wo keinsaas den Plan mit dir vereinbart hat oder dich per Vertrag abrechnet.
 
-### Zahlungsrhythmus ändern
+### Plan ändern
 
-Bei einem Plan mit dem Status **Aktiv** wählen Admins **Plan ändern**, um zwischen **Monatlich** und **Quartalsweise** zu wechseln. Jede Option außer deiner aktuellen zeigt ihren Preis pro Monat: **Monatlich** kostet 299 €, **Quartalsweise** 239 €, alle drei Monate abgerechnet, jeweils zzgl. MwSt. Ein Seat, der schon jährlich abgerechnet wird, zeigt **Jährlich** weiter als aktuelle Option und kann zu **Monatlich** oder **Quartalsweise** wechseln, aber nicht zurück zu **Jährlich**.
+Bei einem Plan mit dem Status **Aktiv** wählen Admins **Plan ändern**, um den Zahlungsrhythmus zu ändern, Seats hinzuzufügen oder beides, mit einer Zahlung. **Plan ändern** zeigt:
 
-- Ein **längerer** Zeitraum gilt sofort. Der Dialog zeigt **Jetzt fällig: X €**, womit die ungenutzten Tage des laufenden Zeitraums verrechnet sind, und **Verlängert am [Datum]** für das Ende des neuen Zeitraums. **X € bezahlen** bucht ab, und nichts ändert sich, wenn die Zahlung nicht klappt. Läuft ein Rabatt, kannst du wechseln, sobald er endet; der Dialog nennt das Datum.
-- Ein **kürzerer** Zeitraum gilt ab dem Ende des bezahlten Zeitraums. Der Dialog zeigt zum Beispiel **Monatlich ab [Datum]**, und **Plan ändern** bestätigt. Bis dahin zeigt die Karte dieselbe Zeile mit **Quartalsweise bleiben** (oder **Jährlich bleiben**), was die Änderung verwirft.
+- **Wie oft**: **Monatlich** oder **Quartalsweise**. Jede Option außer deiner aktuellen zeigt ihren Preis pro Monat, mit dem Rabatt als Badge: **Monatlich** kostet 299 €, **Quartalsweise** 239 € (**−20 %**), alle drei Monate abgerechnet, jeweils zzgl. MwSt. Mit Seats **Nur E-Mail** zeigt jede Option auch deren Preis: 99 € im Monat oder 79 € quartalsweise. Ein Seat, der schon jährlich abgerechnet wird, zeigt **Jährlich** weiter als aktuelle Option und kann zu **Monatlich** oder **Quartalsweise** wechseln, aber nicht zurück zu **Jährlich**.
+- **Weitere Seats hinzufügen**: ein Zähler für **LinkedIn + E-Mail** und einer für **Nur E-Mail**, je bis zu 5. **Wann brauche ich das?** öffnet [Warum ein weiterer Seat](/de/getting-started/seats-and-accounts#warum-ein-weiterer-seat).
+
+Wähle **Weiter**, um den Preis zu sehen, bevor etwas abgebucht wird:
+
+- Ein **längerer** Zeitraum oder neue Seats gelten sofort. Der Dialog listet, woraus sich **Jetzt fällig: X €** zusammensetzt: die Seats für den Rest des Zeitraums, anteilig mit dessen Daten, **Ungenutzte Zeit deines Monatsplans** als Gutschrift und MwSt. Eine letzte Zeile lautet zum Beispiel **Danach [Betrag] alle 3 Monate ab [Datum], zzgl. MwSt.** **X € bezahlen** bucht ab, und nichts ändert sich, wenn die Zahlung nicht klappt. Nach der Zahlung fragt **Für wen?** die Namen der neuen Seats ab; siehe [Seats hinzufügen](/de/getting-started/seats-and-accounts#seats-hinzufügen). Läuft ein Rabatt, kannst du zu einem längeren Zeitraum wechseln, sobald er endet; der Dialog nennt das Datum.
+- Ein **kürzerer** Zeitraum gilt ab dem Ende des bezahlten Zeitraums. Der Dialog zeigt zum Beispiel **Monatlich ab [Datum]**, und **Plan ändern** bestätigt. Seats, die du dabei hinzufügst, werden sofort im laufenden Zeitraum abgerechnet. Bis zum Wechsel zeigt die Karte dieselbe Zeile mit **Quartalsweise bleiben** (oder **Jährlich bleiben**), was die Änderung verwirft; solange er aussteht, lassen sich keine Seats hinzufügen oder kündigen.
 - **Plan ändern** erscheint nicht, solange der Plan ausläuft, eine Änderung aussteht oder der Plan ein mit dir vereinbarter ist.
+
+### Seats kündigen
+
+In **Plan ändern** listet **Seats kündigen** jeden Seat mit seiner Art, ob er **Eingeschaltet** oder **Ausgeschaltet** ist, **LinkedIn verbunden**, dem Tag, an dem er angelegt wurde (**Erstellt am [Datum]**), und seinem Postfach. Ein bezahlter Seat ohne Namen zeigt **Noch nicht eingerichtet**, ein Seat über deine bezahlten Seats hinaus zeigt **Nicht bezahlt** und lässt sich nicht ankreuzen. Kreuze die Seats an, die du kündigen willst, und wähle **N Seats entfernen**. Die Bestätigung zeigt zum Beispiel:
+
+- **Seats: 3 → 2**
+- **[Name] wird ausgeschaltet.** für einen angekreuzten Seat, der eingeschaltet ist, und **LinkedIn von [Name] wird getrennt.** für einen mit LinkedIn-Login
+- **Jetzt fällig: 0,00 €** und **Nächste Rechnung am [Datum]: [Betrag]**
+
+Für den laufenden Zeitraum gibt es keine Erstattung und keine Gutschrift: Die nächste Rechnung berechnet weniger Seats. Ein gekündigter Seat bleibt ausgeschaltet auf der Karte **Seats** und kann LinkedIn erst wieder verbinden, wenn er einen bezahlten Seat hat. Mindestens ein Seat **LinkedIn + E-Mail** bleibt: **Ein Seat muss bleiben. Deinen Plan beendest du unter Abrechnung verwalten.** Ein Seat, der eingeschaltet bleibt oder seinen LinkedIn-Login behält, muss bezahlt bleiben. Läuft gerade ein Durchlauf auf einem angekreuzten Seat, versuch es in ein paar Minuten noch mal. Einen Seat, den du im selben Zeitraum wieder hinzufügst, zahlst du erst mit der nächsten Rechnung.
 
 ### Wenn du per Vertrag zahlst
 
 Rechnet keinsaas deinen Workspace per Vertrag ab, lautet die Karte **Outreach** **Euer Plan: Vertrag mit keinsaas**, dann **Euer Vertrag läuft bis zum [Datum]**. Admins sehen außerdem ab 14 Tagen vor dem Ende auf jeder Seite eine orange Leiste: **Euer Vertrag läuft am [Datum] aus**, mit **Plan ansehen**.
 
-- **Mit uns sprechen** erscheint 30 Tage vor dem Ende und bleibt. Hat keinsaas deinen vereinbarten Plan hinterlegt und du zahlst per Karte, erscheint stattdessen **Plan fortsetzen**, sobald das Bezahlen offen ist, und führt dich zur Plan-Seite. Sie zeigt **Euer vereinbarter Plan**: Seats, Abrechnungszeitraum, Preis zzgl. MwSt. und **Erste Zahlung am [Datum]** (oder **Erste Zahlung heute**), dazu **Weiter zur Zahlung**. Solange das Bezahlen noch nicht offen ist, steht dort **Ab dem [Datum] kannst du euren Plan bezahlen.** Die erste Zahlung fällt auf den Tag nach dem Vertragsende.
+- Etwa 30 Tage vor dem Ende sehen Admins **Plan fortsetzen** auf der Karte, und es bleibt nach dem Ende stehen. Es öffnet die Plan-Seite, auf der du deinen eigenen Plan abschließt: **Monatlich** oder **Quartalsweise**, zum Listenpreis, per Karte, ohne Mindestlaufzeit. Jeder eingeschaltete Seat gehört zum Plan, und **Höhere Schlagzahl? Füg mehr Seats hinzu** fügt weitere hinzu. Die Seite nennt die erste Zahlung, den Tag nach deinem Vertragsende (**Erste Zahlung heute**, sobald er ausgelaufen ist). Vorher wird nichts abgebucht, und bis dahin kannst du unter **Einstellungen → Abrechnung** ohne Kosten Seats hinzufügen, den Zahlungsrhythmus ändern oder Seats kündigen. Ab dann ist dein Plan Self-Service wie jeder andere.
+- Hat keinsaas mit dir einen Plan vereinbart, den du per Karte zahlst, zeigt **Plan fortsetzen** **Euer vereinbarter Plan**: Seats, Abrechnungszeitraum, Preis zzgl. MwSt. und **Erste Zahlung am [Datum]** (oder **Erste Zahlung heute**), dazu **Weiter zur Zahlung**. Solange das Bezahlen noch nicht offen ist, steht dort **Ab dem [Datum] kannst du euren Plan bezahlen.** Sonst erscheint 30 Tage vor dem Ende **Mit uns sprechen**.
 - Am Tag nach dem Enddatum stehen die Läufe still, solange du keinen Plan bezahlt hast und keinsaas kein neues Datum setzt. Leiste und Karte lauten **Euer Vertrag ist am [Datum] ausgelaufen**, dazu **Das Outreach ist pausiert.** Die Karte **Zeitplan** auf **Start** zeigt **Pausiert** mit **Euer Vertrag ist ausgelaufen.**, **Nachrichten** hält jeden Entwurf mit derselben Zeile zurück, und **Erste Schritte** sagt **Euer Vertrag ist ausgelaufen.**, statt **Live gehen** anzubieten, für Admins mit **Abrechnung öffnen**. Ein bezahlter Plan hebt den Stopp sofort auf.
 
 ## Seats und Start-Credits
 
-Ein Seat umfasst ein LinkedIn-Konto und ein E-Mail-Konto sowie 300 Start-Credits. Bei der Anmeldung öffnet sich die Plan-Seite auf Deutsch; mit **EN** wechselst du auf Englisch. Du wählst **Monatlich** (299 € pro Monat, Mindestlaufzeit 3 Monate) oder **Jährlich** (239 € pro Monat, jährlich abgerechnet), jeweils zzgl. MwSt. Mit **Optional gleich Credits dazubuchen** kannst du im selben Checkout Credits dazubuchen. **Jeden Monat** (zuerst gewählt) startet einen monatlichen Credit-Plan zum Monatspreis, **Einmalig** kauft ein einzelnes Paket zum Einmalpreis. Ein monatlicher Credit-Plan ist ein eigenes Abonnement neben dem Seat: Sein erster Monat wird im selben Checkout abgerechnet, danach verlängert er sich jeden Monat, und du änderst oder kündigst ihn wie jeden monatlichen Plan (siehe oben). Hast du schon einen monatlichen Credit-Plan, wird **Jeden Monat** abgelehnt; wähle **Einmalig** oder verwalte deinen Plan. Der Seat-Checkout akzeptiert einen Aktionscode. Weitere Seats fügen Admins selbst hinzu; siehe [Seat hinzufügen](/de/getting-started/seats-and-accounts#seat-hinzufügen). Für ein zusätzliches E-Mail-Konto kontaktiere keinsaas.
+Ein Seat umfasst ein LinkedIn-Konto und ein E-Mail-Konto sowie 300 Start-Credits. Bei der Anmeldung öffnet sich die Plan-Seite auf Deutsch; mit **EN** wechselst du auf Englisch. Du wählst **Monatlich** (299 € pro Monat, Mindestlaufzeit 3 Monate) oder **Jährlich** (239 € pro Monat, jährlich abgerechnet), jeweils zzgl. MwSt. Mit **Optional gleich Credits dazubuchen** kannst du im selben Checkout Credits dazubuchen. **Jeden Monat** (zuerst gewählt) startet einen monatlichen Credit-Plan zum Monatspreis, **Einmalig** kauft ein einzelnes Paket zum Einmalpreis. Ein monatlicher Credit-Plan ist ein eigenes Abonnement neben dem Seat: Sein erster Monat wird im selben Checkout abgerechnet, danach verlängert er sich jeden Monat, und du änderst oder kündigst ihn wie jeden monatlichen Plan (siehe oben). Hast du schon einen monatlichen Credit-Plan, wird **Jeden Monat** abgelehnt; wähle **Einmalig** oder verwalte deinen Plan. Der Seat-Checkout akzeptiert einen Aktionscode. Weitere Seats fügen Admins selbst hinzu, auch Seats **Nur E-Mail**; siehe [Seats hinzufügen](/de/getting-started/seats-and-accounts#seats-hinzufügen).
 
 ## Kauf und Kündigung
 

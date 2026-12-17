@@ -10,7 +10,7 @@
 ## Product terminology
 
 - Use **Sales Agent** for the product.
-- A **seat** represents one sales representative and includes one LinkedIn account and one email account.
+- A **seat** represents one sales representative and includes one LinkedIn account and one email account. An **Email only** seat has a mailbox and no LinkedIn account.
 - A **contact** is a person added or found by the customer. A **prospect** is a contact being worked by the outreach pipeline.
 - A **stage** is derived from recorded activity. Customers do not set stages manually.
 - An **outcome** stops automated outreach. A person sets most outcomes; the Sales Agent sets **Asked to stop** and **Unreachable** itself, and logging a call can set one. Use **In play** for a prospect without an outcome.
