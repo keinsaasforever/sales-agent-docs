@@ -1,0 +1,921 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "keinsaas Sales Agent API",
+    "version": "1.0.0",
+    "description": "Read and feed a keinsaas Sales Agent workspace from your own tools: a CRM, a visitor or data tool, a script or an agent.\n\n**Authentication.** An admin of the workspace creates a key in Settings → Account → API keys and sends it as `Authorization: Bearer <key>`. A key belongs to one workspace, acts as the admin who created it, and stops working once it is revoked or its creator is no longer an admin. A read-only key has the scopes prospects:read and credits:read; a read-and-write key also has contacts:write and companies:write.\n\n**Test mode.** A key that starts with `ks_test_` checks every request like a live key but answers with fixed sample data. It never reads or changes the workspace and spends no credits. Build your integration with a test key, then switch to a live key (`ks_live_`).\n\n**Errors.** Every error is an RFC 9457 problem document (`application/problem+json`) with a stable `code` to branch on and a `hint` that says what to do next."
+  },
+  "servers": [
+    {
+      "url": "https://sales.keinsaas.com/api/v1"
+    }
+  ],
+  "security": [
+    {
+      "apiKey": []
+    }
+  ],
+  "tags": [
+    {
+      "name": "Prospects",
+      "description": "People in the outreach pipeline."
+    },
+    {
+      "name": "Credits",
+      "description": "The workspace's credit balance."
+    }
+  ],
+  "paths": {
+    "/prospects": {
+      "get": {
+        "operationId": "listProspects",
+        "tags": [
+          "Prospects"
+        ],
+        "summary": "List prospects",
+        "description": "Returns the workspace's live prospects, oldest change first, with their stage, reply and contact details. To sync them into a CRM, pass updated_since (the largest updated_at you received, minus 5 minutes) and include_archived=true, then follow next_cursor until it is null. Upsert by id: a prospect can come twice.",
+        "security": [
+          {
+            "apiKey": [
+              "prospects:read"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "updated_since",
+            "in": "query",
+            "required": false,
+            "description": "Only prospects whose updated_at is at or after this time (ISO 8601). For syncing, pass the largest updated_at you received, minus 5 minutes: a change can be stamped a little before it is saved, and the overlap catches it. Expect some prospects twice.",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "include_archived",
+            "in": "query",
+            "required": false,
+            "description": "true also returns archived prospects (stage archived). A sync passes it to learn when a prospect leaves the pipeline.",
+            "schema": {
+              "default": "false",
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "description": "next_cursor from the previous page, with the same other parameters.",
+            "schema": {
+              "type": "string",
+              "maxLength": 200
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Prospects per page, 1 to 200.",
+            "schema": {
+              "default": 50,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "One page of prospects.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProspectList"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "A parameter is not valid; the detail names it.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The key is missing, not valid, revoked, or its creator is no longer an admin.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The key lacks the scope this operation needs.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Something went wrong on our side. Retry later.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/prospects/{id}": {
+      "get": {
+        "operationId": "getProspect",
+        "tags": [
+          "Prospects"
+        ],
+        "summary": "Get a prospect",
+        "description": "Returns one prospect of the workspace by its id, with its stage, reply and contact details.",
+        "security": [
+          {
+            "apiKey": [
+              "prospects:read"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The prospect's id, from listProspects.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The prospect.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Prospect"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The key is missing, not valid, revoked, or its creator is no longer an admin.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The key lacks the scope this operation needs.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No prospect with this id in the workspace.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Something went wrong on our side. Retry later.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/credits": {
+      "get": {
+        "operationId": "getCredits",
+        "tags": [
+          "Credits"
+        ],
+        "summary": "Get the credit balance",
+        "description": "Returns how many credits the workspace has left. Searches and contact lookups spend credits; calls to this API are free.",
+        "security": [
+          {
+            "apiKey": [
+              "credits:read"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The balance.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Credits"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The key is missing, not valid, revoked, or its creator is no longer an admin.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The key lacks the scope this operation needs.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Something went wrong on our side. Retry later.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "apiKey": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "A workspace API key. Scopes: prospects:read (Read prospects: stage, replies, contact details.), credits:read (Read the credit balance.), contacts:write (Add people to the workspace.), companies:write (Add companies to the workspace.)"
+      }
+    },
+    "schemas": {
+      "Prospect": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The prospect's id."
+          },
+          "stage": {
+            "type": "string",
+            "enum": [
+              "new",
+              "researched",
+              "invited",
+              "connected",
+              "messaged",
+              "followed_up",
+              "replied",
+              "in_progress",
+              "not_now",
+              "declined",
+              "meeting",
+              "offer_sent",
+              "closed_deal",
+              "not_interested",
+              "opted_out",
+              "wrong_person",
+              "lost_deal",
+              "unreachable",
+              "archived"
+            ],
+            "description": "Where the prospect stands, as the dashboard shows it. Derived from the dates and outcome below."
+          },
+          "outcome": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "meeting",
+              "offer_sent",
+              "closed_deal",
+              "not_interested",
+              "opted_out",
+              "wrong_person",
+              "lost_deal",
+              "unreachable",
+              null
+            ],
+            "description": "Why outreach ended, set by a person or a reply. null while outreach is still running."
+          },
+          "first_name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "First name."
+          },
+          "last_name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Last name."
+          },
+          "job_title": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Job title."
+          },
+          "email": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The email address outreach uses. null when none was found or it bounced."
+          },
+          "phone": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The phone number to call. null when none was found or a call proved it wrong."
+          },
+          "linkedin_profile_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "LinkedIn profile URL."
+          },
+          "company_name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Company name."
+          },
+          "company_domain": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Company website, as a bare host such as example.com."
+          },
+          "owner": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Name of the seat (the sender) the prospect belongs to."
+          },
+          "reply_verdict": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "human_reply_positive",
+              "human_reply_negative",
+              "human_reply_not_now",
+              "human_reply_neutral",
+              "opted_out",
+              "wrong_person",
+              "referral",
+              "out_of_office",
+              null
+            ],
+            "description": "What the reply said, once read. null without a reply."
+          },
+          "reply_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "When they replied."
+          },
+          "reply_email_text": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Their email reply."
+          },
+          "reply_linkedin_text": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Their LinkedIn reply."
+          },
+          "referral_name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Who they referred you to, when reply_verdict is referral."
+          },
+          "referral_email": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "That person's email, when they gave one."
+          },
+          "connection_sent_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "When the LinkedIn invitation went out."
+          },
+          "connection_accepted_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "When they accepted it."
+          },
+          "linkedin_message_sent_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "When the first LinkedIn message went out."
+          },
+          "email_sent_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "When the first email went out."
+          },
+          "last_email_followup_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "When the latest email follow-up went out."
+          },
+          "last_li_followup_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "When the latest LinkedIn follow-up went out."
+          },
+          "get_back_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "The date set to get back to them."
+          },
+          "archived_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "When the prospect was archived."
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When the prospect entered the pipeline."
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When anything in this answer last changed: the prospect, the person, their contact details or their company. A seat's rename alone does not count."
+          }
+        },
+        "required": [
+          "id",
+          "stage",
+          "outcome",
+          "first_name",
+          "last_name",
+          "job_title",
+          "email",
+          "phone",
+          "linkedin_profile_url",
+          "company_name",
+          "company_domain",
+          "owner",
+          "reply_verdict",
+          "reply_date",
+          "reply_email_text",
+          "reply_linkedin_text",
+          "referral_name",
+          "referral_email",
+          "connection_sent_at",
+          "connection_accepted_at",
+          "linkedin_message_sent_at",
+          "email_sent_at",
+          "last_email_followup_at",
+          "last_li_followup_at",
+          "get_back_at",
+          "archived_at",
+          "created_at",
+          "updated_at"
+        ],
+        "additionalProperties": false,
+        "description": "A person in the outreach pipeline."
+      },
+      "ProspectList": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "description": "The prospect's id."
+                },
+                "stage": {
+                  "type": "string",
+                  "enum": [
+                    "new",
+                    "researched",
+                    "invited",
+                    "connected",
+                    "messaged",
+                    "followed_up",
+                    "replied",
+                    "in_progress",
+                    "not_now",
+                    "declined",
+                    "meeting",
+                    "offer_sent",
+                    "closed_deal",
+                    "not_interested",
+                    "opted_out",
+                    "wrong_person",
+                    "lost_deal",
+                    "unreachable",
+                    "archived"
+                  ],
+                  "description": "Where the prospect stands, as the dashboard shows it. Derived from the dates and outcome below."
+                },
+                "outcome": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "meeting",
+                    "offer_sent",
+                    "closed_deal",
+                    "not_interested",
+                    "opted_out",
+                    "wrong_person",
+                    "lost_deal",
+                    "unreachable",
+                    null
+                  ],
+                  "description": "Why outreach ended, set by a person or a reply. null while outreach is still running."
+                },
+                "first_name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "First name."
+                },
+                "last_name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Last name."
+                },
+                "job_title": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Job title."
+                },
+                "email": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "The email address outreach uses. null when none was found or it bounced."
+                },
+                "phone": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "The phone number to call. null when none was found or a call proved it wrong."
+                },
+                "linkedin_profile_url": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "LinkedIn profile URL."
+                },
+                "company_name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Company name."
+                },
+                "company_domain": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Company website, as a bare host such as example.com."
+                },
+                "owner": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Name of the seat (the sender) the prospect belongs to."
+                },
+                "reply_verdict": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "human_reply_positive",
+                    "human_reply_negative",
+                    "human_reply_not_now",
+                    "human_reply_neutral",
+                    "opted_out",
+                    "wrong_person",
+                    "referral",
+                    "out_of_office",
+                    null
+                  ],
+                  "description": "What the reply said, once read. null without a reply."
+                },
+                "reply_date": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "date-time",
+                  "description": "When they replied."
+                },
+                "reply_email_text": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Their email reply."
+                },
+                "reply_linkedin_text": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Their LinkedIn reply."
+                },
+                "referral_name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Who they referred you to, when reply_verdict is referral."
+                },
+                "referral_email": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "That person's email, when they gave one."
+                },
+                "connection_sent_at": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "date-time",
+                  "description": "When the LinkedIn invitation went out."
+                },
+                "connection_accepted_at": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "date-time",
+                  "description": "When they accepted it."
+                },
+                "linkedin_message_sent_at": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "date-time",
+                  "description": "When the first LinkedIn message went out."
+                },
+                "email_sent_at": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "date-time",
+                  "description": "When the first email went out."
+                },
+                "last_email_followup_at": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "date-time",
+                  "description": "When the latest email follow-up went out."
+                },
+                "last_li_followup_at": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "date-time",
+                  "description": "When the latest LinkedIn follow-up went out."
+                },
+                "get_back_at": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "date-time",
+                  "description": "The date set to get back to them."
+                },
+                "archived_at": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "date-time",
+                  "description": "When the prospect was archived."
+                },
+                "created_at": {
+                  "type": "string",
+                  "format": "date-time",
+                  "description": "When the prospect entered the pipeline."
+                },
+                "updated_at": {
+                  "type": "string",
+                  "format": "date-time",
+                  "description": "When anything in this answer last changed: the prospect, the person, their contact details or their company. A seat's rename alone does not count."
+                }
+              },
+              "required": [
+                "id",
+                "stage",
+                "outcome",
+                "first_name",
+                "last_name",
+                "job_title",
+                "email",
+                "phone",
+                "linkedin_profile_url",
+                "company_name",
+                "company_domain",
+                "owner",
+                "reply_verdict",
+                "reply_date",
+                "reply_email_text",
+                "reply_linkedin_text",
+                "referral_name",
+                "referral_email",
+                "connection_sent_at",
+                "connection_accepted_at",
+                "linkedin_message_sent_at",
+                "email_sent_at",
+                "last_email_followup_at",
+                "last_li_followup_at",
+                "get_back_at",
+                "archived_at",
+                "created_at",
+                "updated_at"
+              ],
+              "additionalProperties": false,
+              "description": "A person in the outreach pipeline."
+            }
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Pass as `cursor` for the next page. null on the last page."
+          }
+        },
+        "required": [
+          "data",
+          "next_cursor"
+        ],
+        "additionalProperties": false
+      },
+      "Credits": {
+        "type": "object",
+        "properties": {
+          "balance": {
+            "type": "number",
+            "description": "Credits left in the workspace."
+          }
+        },
+        "required": [
+          "balance"
+        ],
+        "additionalProperties": false
+      },
+      "Problem": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "detail": {
+            "type": "string",
+            "description": "What went wrong, for a person."
+          },
+          "code": {
+            "type": "string",
+            "description": "A stable code to branch on."
+          },
+          "hint": {
+            "type": "string",
+            "description": "What to do next."
+          }
+        },
+        "required": [
+          "type",
+          "title",
+          "status",
+          "detail",
+          "code",
+          "hint"
+        ],
+        "additionalProperties": false,
+        "description": "An error, as RFC 9457 problem details."
+      }
+    }
+  }
+}
