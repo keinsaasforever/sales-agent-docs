@@ -41,11 +41,14 @@ As a result, finding 20 candidates can produce fewer than 20 prospects in active
 | New companies from signals | News: 2 credits per new company, within the weekly cap shown on the card. Job ads: 0.25 credits per new company |
 | Building a company list | 0.1 credits per company added from public lists; 0.1–0.25 credits per company found in company databases |
 | Completing contacts, nightly | 0.25 credits per contact whose job title or name comes from the company's legal notice; 0.1 credits when a LinkedIn profile gives a contact's job title. Finding a company's website or LinkedIn page is free |
+| Sales Navigator and LinkedIn without a seat plan | 0.1 credits per new person a Sales Navigator import, your page followers, or post engagement adds; 0.05 credits per LinkedIn signal. Free while a seat plan runs |
 
-Email and phone lookups only charge credits when a result is found. Buying-signal search runs where signals are on for your account, once an admin switches it on; see **Settings → Signal criteria** and **My jobs**. Finding people who follow your company page is free.
+Email and phone lookups only charge credits when a result is found. Buying-signal search runs where signals are on for your account, once an admin switches it on; see **Settings → Signal criteria** and **My jobs**. With a seat plan, finding people who follow your company page is free.
+
+In a workspace you signed up for yourself, a seat whose outreach doesn't run, because it is not live yet or no seat plan pays for it, still searches every day: its Sales Navigator import, page followers and post engagement, and your automatic search on credits. Without a seat plan, those results cost the credits above; see [Search without outreach](/configure/add-prospects#search-without-outreach).
 
 <Note>
-  Uploading a CSV, importing from Sales Navigator, and typing in a phone number yourself do **not** consume credits. Optional enrichment you trigger during or after an import — such as email lookup or phone lookup — can consume credits.
+  Uploading a CSV, importing from Sales Navigator while a seat plan runs, and typing in a phone number yourself do **not** consume credits. Optional enrichment you trigger during or after an import — such as email lookup or phone lookup — can consume credits.
 </Note>
 
 Before a search or lookup you start yourself, the dashboard shows **Estimated credits** and stops the run if your balance does not cover it. Every charge appears in **History** on **Settings → Billing**.
@@ -60,7 +63,7 @@ Open **Settings → Billing** to see:
 | **Credits used by category** | A ring chart of what your credits went to: **Searches** (company and contact searches), **Email lookups**, **Phone lookups**, **Signals** (buying-signal checks and companies found by a signal), and **Other**. Switch between **24 hours**, **7 days** (the default), and **30 days**. It counts charges only, not top-ups. |
 | **History** | Every top-up and charge, newest first, 50 per page. The columns are **Type**, **Amount**, **Balance** (after the entry), **Description**, and **Date**; **Older** and **Newer** page through it. Once you have bought something, **Invoices and receipts** in the header opens your billing portal. |
 
-Each entry has a type, such as **Top-up**, **Grant** (starter credits), **Monthly plan**, **Contact search**, **Company search**, **Market check**, **Email lookup**, **Phone lookup**, **Signal check**, **Company from a public list**, or **Company found by search**. For a contact search or a company from a public list or a search, **Description** shows the company's domain.
+Each entry has a type, such as **Top-up**, **Grant** (starter credits), **Monthly plan**, **Contact search**, **Company search**, **Market check**, **Email lookup**, **Phone lookup**, **Signal check**, **Company from a public list**, **Company found by search**, **Sales Navigator import**, or **LinkedIn signals**. For a contact search or a company from a public list or a search, **Description** shows the company's domain.
 
 Review your balance before starting a large search or enrichment batch.
 
@@ -107,17 +110,17 @@ While a monthly plan runs, the line under your balance on **Settings → Billing
   - If your card is declined, the dialog offers **Update card**. If your bank asks you to confirm the payment, it offers **Confirm payment**. A change is refused while the plan's last invoice is unpaid.
 - **Cancel plan** asks **Cancel your monthly plan?** and says when it ends and that your credits stay. Until then the line reads **Ends on [date].**, and **Keep it** takes the cancellation back.
 - When a monthly payment fails, the line shows **Payment failed** with **Update card**.
-- Without a plan, the line reads **No monthly plan**, with **Save with a monthly plan**: it opens **Buy credits** on **Monthly**.
+- Without a plan, a hint reads **Save up to 22% with a monthly plan**, with **See monthly plans**: it opens **Buy credits** on **Monthly**. With a plan where a bigger amount saves more, it names that amount, for example **Save 10% instead of 5% with 3,000 credits a month**, with **Switch to 3,000**, which opens **Change your monthly plan** on that amount.
 
 Only admins change or cancel the plan.
 
 ## Your outreach plan
 
-The **Outreach** card on **Settings → Billing** shows the plan behind your seats: the seat count and how often it is billed, such as **Outreach seat · Monthly**, with a status chip. By state:
+The **Outreach** card on **Settings → Billing** shows the plan behind your seats: the seat count and how often it is billed, such as **Outreach seat · Monthly**, with a status chip. With email only seats, the line names both kinds, such as **3 seats · 2 LinkedIn + email, 1 email only · Monthly**. By state:
 
-- **Active**: the card shows **Renews on [date]** (**First charge on [date]** for a plan keinsaas agreed with you whose first charge is still ahead), with a bar for the day of the current period.
-- **Ends [date]**: the plan is set to end, and the card reads **Your outreach stops in N days**, or **Your outreach stops today**. **Keep outreach** takes the cancellation back in one click. From 14 days before the end, a bar across every page says the same with **Keep outreach**; members read **Outreach stops on [date]** with no button. Where keinsaas agreed the plan with you, the card shows **Talk to us** instead.
-- **Payment failed**: **Update card** opens the portal to enter a new card, and the open invoice is paid with it.
+- **Active**: the card shows **Renews on [date]** (**First charge on [date]** for a plan whose first charge is still ahead), with a bar for the day of the current period. On a monthly plan, a hint reads **Save 20% with a quarterly plan**, with **Switch to quarterly**, which opens [**Change plan**](#change-plan) on **Quarterly**.
+- **Ends [date]**: the plan is set to end, and the card reads **Your outreach stops in N days**, or **Your outreach stops today**. **Keep outreach** takes the cancellation back in one click. From 14 days before the end, a bar across every page says the same with **Keep outreach**; members read **Outreach stops on [date]** with no button. Admins also get an email 7 days before the end. Where keinsaas agreed the plan with you, the card shows **Talk to us** instead.
+- **Payment failed**: outreach pauses at once, and admins get an email. **Update card** opens the portal to enter a new card, and the open invoice is paid with it.
 - **Outreach stopped on [date]**: the plan has ended. See [After your plan ends](#after-your-plan-ends).
 - **No outreach seat**: **Free Sales Navigator imports and signals**, with **Activate outreach**.
 
@@ -131,24 +134,40 @@ When a seat plan ends, your workspace goes on with credits only. Nothing runs: *
 - **Keep outreach** (admins) opens the plan page, where you pay for the seats again. You buy as many seats as are switched on, at least one, and billing starts with the payment. Members read the ended plan with no button.
 - **Talk to us** replaces **Keep outreach** where keinsaas agreed the plan with you, or bills you by contract.
 
-### Change how often you pay
+### Change plan
 
-On an **Active** plan, admins select **Change plan** to switch between **Monthly** and **Quarterly**. Each option other than your current one shows its price per month: **Monthly** is €299, **Quarterly** €239, billed every three months, plus VAT. A seat that already bills yearly keeps showing **Yearly** as its current option and can move to **Monthly** or **Quarterly**, but not back to **Yearly**.
+On an **Active** plan, admins select **Change plan** to change how often they pay, add seats, or both, in one payment. **Change your plan** shows:
 
-- A **longer** period starts at once. The dialog shows **Due now: €X**, which credits the unused days of the current period, and **Renews on [date]** for the end of the new one. **Pay €X** charges it, and nothing changes unless the payment succeeds. If a discount is running, you can switch once it ends; the dialog names the date.
-- A **shorter** period starts when the period you paid ends. The dialog shows, for example, **Monthly from [date]**, and **Change plan** confirms it. Until then the card shows the same line with **Keep quarterly** (or **Keep yearly**), which drops the change.
+- **How often**: **Monthly** or **Quarterly**. Each option other than your current one shows its price a month, with the discount as a badge: **Monthly** is €299, **Quarterly** €239 (**−20%**), billed every three months, plus VAT. With email only seats, each option shows their price too: €99 a month, or €79 quarterly. A seat that already bills yearly keeps showing **Yearly** as its current option and can move to **Monthly** or **Quarterly**, but not back to **Yearly**.
+- **Add more seats**: a stepper for **LinkedIn + email** and one for **Email only**, up to 5 each. **When do I need this?** opens [Why add a seat](/getting-started/seats-and-accounts#why-add-a-seat).
+
+Select **Continue** to see the price before anything is charged:
+
+- A **longer** period, or seats, start at once. The dialog lists what **Due now: €X** is made of: the seats for the rest of the period, prorated with its dates, **Unused time on your monthly plan** as a credit, and VAT. A last line reads, for example, **Then [amount] every 3 months from [date], plus VAT**. **Pay €X** charges it, and nothing changes unless the payment succeeds. After the payment, **Who is it for?** asks the names of the new seats; see [Add seats](/getting-started/seats-and-accounts#add-seats). If a discount is running, you can switch to a longer period once it ends; the dialog names the date.
+- A **shorter** period starts when the period you paid ends. The dialog shows, for example, **Monthly from [date]**, and **Change plan** confirms it. Seats you add with it are charged at once, at the current period. Until the switch, the card shows the same line with **Keep quarterly** (or **Keep yearly**), which drops the change; while it waits, seats can't be added or cancelled.
 - **Change plan** is not shown while the plan is set to end, a change is waiting, or the plan is a deal keinsaas agreed with you.
+
+### Cancel seats
+
+Inside **Change plan**, **Cancel seats** lists every seat with its kind, whether it is **Switched on** or **Switched off**, **LinkedIn connected**, the day it was created (**Created [date]**), and its mailbox. A paid seat that has no name yet reads **Not set up yet**, and a seat beyond your paid seats reads **Not paid** and can't be ticked. Tick the seats to cancel and select **Remove N seats**. The confirmation shows, for example:
+
+- **Seats: 3 → 2**
+- **[name] will be switched off.** for a ticked seat that is on, and **[name]'s LinkedIn will be disconnected.** for one with a LinkedIn login
+- **Due now: €0.00** and **Next invoice on [date]: [amount]**
+
+Removing a seat gives no refund or credit for the current period: the next invoice bills fewer seats. A seat you cancel stays on the **Seats** card, switched off, and can connect LinkedIn again only once it has a paid seat. At least one **LinkedIn + email** seat stays: **Keep at least one seat. To end your plan, use Manage billing.** A seat that stays on, or keeps its LinkedIn login, must stay paid. While a run is going on a ticked seat, try again in a few minutes. A seat you add back in the same period costs nothing until the next invoice.
 
 ### If you pay by contract
 
 When keinsaas bills your workspace by contract, the **Outreach** card reads **Your plan: contract with keinsaas**, then **Your contract runs until [date]**. Admins also see an orange bar on every page from 14 days before the end: **Your contract ends on [date]**, with **See your plan**.
 
-- **Talk to us** appears 30 days before the end and stays. Where keinsaas stored your agreed plan and you pay by card, **Continue with your plan** appears instead once paying opens, and takes you to the plan page. It shows **Your plan as agreed**: seats, billing period, price plus VAT, and **First charge on [date]** (or **First charge today**), with **Continue to payment**. Before paying opens, it reads **You can pay for your plan from [date].** The first charge falls on the day after your contract ends.
+- About 30 days before the end, admins see **Continue with your plan** on the card, and it stays after the end. It opens the plan page, where you take out your own plan: **Monthly** or **Quarterly**, at list price, by card, with no minimum term. Every seat switched on is part of the plan, and **Want more volume? Add more seats** adds more. The page names the first charge, the day after your contract ends (**First charge today** once it has ended). Nothing is charged before it, and until then you can add seats, change how often you pay, or cancel seats on **Settings → Billing** without a charge. From then on your plan is self-serve, like any other.
+- Where keinsaas agreed a plan with you that you pay by card, **Continue with your plan** shows **Your plan as agreed**: seats, billing period, price plus VAT, and **First charge on [date]** (or **First charge today**), with **Continue to payment**. Before paying opens, it reads **You can pay for your plan from [date].** Otherwise, **Talk to us** appears 30 days before the end.
 - The day after the end date, runs stop unless you have paid for a plan or keinsaas sets a new date. The bar and the card read **Your contract ended on [date]**, with **Outreach is paused.** **Schedule** on **Home** reads **Paused** with **Your contract has ended.**, **Messages** holds every draft with the same line, and **Getting started** says **Your contract has ended.** instead of offering **Go live**, with **Open billing** for admins. A plan you pay for ends the stop at once.
 
 ## Seats and starter credits
 
-A seat is one LinkedIn account and one email account and includes 300 starter credits. When you sign up, the plan page opens in German; select **EN** to switch. You pick **Monthly** (€299 per month, 3-month minimum term) or **Yearly** (€239 per month, billed yearly), plus VAT. You can add credits to the same checkout with **Optionally add credits now**. **Every month** (selected first) starts a monthly credit plan at the monthly credit price; **One-off** buys a single pack at the one-off price. A monthly credit plan is its own subscription beside the seat: its first month is charged in the same checkout, then it renews every month, and you change or cancel it like any monthly plan (see above). If you already have a monthly credit plan, **Every month** is refused; choose **One-off** or manage your plan. The seat checkout accepts a promotion code. Admins add more seats themselves; see [Add a seat](/getting-started/seats-and-accounts#add-a-seat). For an additional email account, contact keinsaas.
+A seat is one LinkedIn account and one email account and includes 300 starter credits. When you sign up, the plan page opens in German; select **EN** to switch. You pick **Monthly** (€299 per month, 3-month minimum term) or **Yearly** (€239 per month, billed yearly), plus VAT. You can add credits to the same checkout with **Optionally add credits now**. **Every month** (selected first) starts a monthly credit plan at the monthly credit price; **One-off** buys a single pack at the one-off price. A monthly credit plan is its own subscription beside the seat: its first month is charged in the same checkout, then it renews every month, and you change or cancel it like any monthly plan (see above). If you already have a monthly credit plan, **Every month** is refused; choose **One-off** or manage your plan. The seat checkout accepts a promotion code. Admins add more seats themselves, **Email only** seats included; see [Add seats](/getting-started/seats-and-accounts#add-seats).
 
 ## Purchasing and cancellation
 
