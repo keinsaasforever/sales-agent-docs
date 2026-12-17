@@ -1,11 +1,11 @@
 ---
 title: "Sales Agent API: Keys, Test Mode, Sync and Errors"
 sidebarTitle: "Overview"
-description: "Read your Sales Agent workspace from a CRM, a script or an agent: create an API key, try it with test data, sync prospects and handle errors."
+description: "Connect your Sales Agent workspace to a CRM, a script or an agent: create an API key, try it with test data, sync prospects, add people and companies, and handle errors."
 icon: "code"
 ---
 
-The Sales Agent API lets your own tools read your workspace: a CRM, a data tool, a script or an AI agent. You can list your prospects with their stage, reply and contact details, and check your credit balance.
+The Sales Agent API connects your own tools to your workspace: a CRM, a data tool, a script or an AI agent. You can list your prospects with their stage, reply and contact details, add people and companies, and check your credit balance.
 
 ## Create a key
 
@@ -16,7 +16,7 @@ Only admins can create keys.
     Select **Settings → Account** and scroll to **API keys**.
   </Step>
   <Step title="Create the key">
-    Select **Create key**, give it a name (for example the tool that uses it) and choose its access: **Read only** or **Read and write**. Turn on **Test key** to get a key that answers with sample data.
+    Select **Create key**, give it a name (for example the tool that uses it) and choose its access: **Read only** or **Read and write**. With **Read and write** and several seats, pick under **Add people to** the seat that people and companies added with this key go to. Turn on **Test key** to get a key that answers with sample data.
   </Step>
   <Step title="Copy it">
     Copy the key right away. You won't see it again.
@@ -53,6 +53,19 @@ A key that starts with `ks_test_` checks every request like a live key, but answ
 4. Upsert each prospect by its `id`. The overlap means a prospect can come twice.
 
 Calls to the API are free.
+
+## Add people and companies
+
+[Add people](/api-reference/contacts/add-people) and [Add companies](/api-reference/companies/add-companies) take up to 100 rows per call and need a **Read and write** key. They work like a [CSV upload](/configure/add-prospects#upload-a-csv) and charge no credits:
+
+- A person needs a LinkedIn profile URL, or a name with the company website. A company needs a name or a website.
+- Someone already in your workspace is matched, never added twice, so you can safely send a row again. A matched person is updated with what you send; a matched company only gets its empty fields filled. Empty values are ignored.
+- New people outside your targeting filters are added without a seat, so no outreach starts for them. Companies on your blacklist are skipped.
+- New people join the pipeline like every other contact: their email and phone are looked up once they become prospects, and those lookups are charged as usual. Adding companies finds nobody yet: when an admin has switched on the automatic search, it reaches them too, by **Company Fit**.
+
+Each row goes to a seat: the one its `owner` names (the seat's name, as a prospect's `owner` shows it), else the key's seat, else your only seat.
+
+The answer has one result per row, in the order you sent them: `created`, `matched`, `parked` (added without a seat), `skipped` or `failed`. It carries the `id` of the contact or company, and a `code` that says why a row was not added. A prospect's `contact_id` and `company_id` are these ids, so you can link what you add to what you read later. Your workspace takes one such call at a time: a second call waits until the first is done, and answers `409` if that takes over a minute. A test key checks each row's fields, but not its seat.
 
 ## Errors
 
