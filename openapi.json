@@ -3,7 +3,7 @@
   "info": {
     "title": "keinsaas Sales Agent API",
     "version": "1.0.0",
-    "description": "Read and feed a keinsaas Sales Agent workspace from your own tools: a CRM, a visitor or data tool, a script or an agent.\n\n**Authentication.** An admin of the workspace creates a key in Settings → Account → API keys and sends it as `Authorization: Bearer <key>`. A key belongs to one workspace, acts as the admin who created it, and stops working once it is revoked or its creator is no longer an admin. A read-only key has the scopes prospects:read and credits:read; a read-and-write key also has contacts:write and companies:write.\n\n**Test mode.** A key that starts with `ks_test_` checks every request like a live key but answers with fixed sample data. It never reads or changes the workspace and spends no credits. Build your integration with a test key, then switch to a live key (`ks_live_`).\n\n**Errors.** Every error is an RFC 9457 problem document (`application/problem+json`) with a stable `code` to branch on and a `hint` that says what to do next."
+    "description": "Read and feed a keinsaas Sales Agent workspace from your own tools: a CRM, a visitor or data tool, a script or an agent.\n\n**Authentication.** An admin of the workspace creates a key in Settings → Account → API keys and sends it as `Authorization: Bearer <key>`. A key belongs to one workspace, acts as the admin who created it, and stops working once it is revoked or its creator is no longer an admin. A read-only key has the scopes prospects:read and credits:read; a read-and-write key also has contacts:write and companies:write.\n\n**Test mode.** A key that starts with `ks_test_` checks every request like a live key but answers with fixed sample data. It never reads or changes the workspace and spends no credits. Build your integration with a test key, then switch to a live key (`ks_live_`).\n\n**Adding people and companies.** addContacts and addCompanies take up to 100 rows a call and answer with one result per row, in the order sent. A row that is already in the workspace is matched, never added twice, so sending a row again is safe. Each row goes to a seat (a sender): the one its `owner` names, else the key's seat, picked when the key was made, else the workspace's only seat. A workspace takes one such call at a time: a second one waits for the first to finish. A test key checks each row's fields, not its seat. Adding charges no credits; looking up the added people's contact details later does, as for every contact.\n\n**Errors.** Every error is an RFC 9457 problem document (`application/problem+json`) with a stable `code` to branch on and a `hint` that says what to do next."
   },
   "servers": [
     {
@@ -19,6 +19,14 @@
     {
       "name": "Prospects",
       "description": "People in the outreach pipeline."
+    },
+    {
+      "name": "Contacts",
+      "description": "People added to the workspace."
+    },
+    {
+      "name": "Companies",
+      "description": "Companies added to the workspace."
     },
     {
       "name": "Credits",
@@ -224,6 +232,204 @@
         }
       }
     },
+    "/contacts": {
+      "post": {
+        "operationId": "addContacts",
+        "tags": [
+          "Contacts"
+        ],
+        "summary": "Add people",
+        "description": "Adds up to 100 people to the workspace, as a CSV upload of people does. Each needs linkedin_profile_url, or a name with company_domain. A person already in the workspace is matched and updated with what the row says; nothing is blanked, and their seat stays. A new person outside the workspace's targeting is parked: kept without a seat and not contacted. The others join their seat's pipeline like every other contact: their email and phone are looked up, at the usual credits, once they become prospects, and a person sent without a LinkedIn profile URL gets it completed afterwards. Their company is matched or added too. Companies on the blacklist are skipped.",
+        "security": [
+          {
+            "apiKey": [
+              "contacts:write"
+            ]
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddContactsBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "One result per person sent, in the same order.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AddResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The body is not valid JSON, or a field is not valid; the detail names it.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The key is missing, not valid, revoked, or its creator is no longer an admin.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "The workspace's payment is overdue, so changes are paused.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The key lacks the scope this operation needs, or the workspace is not set up yet.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Another call was still adding to this workspace after a minute. Retry after the Retry-After seconds.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Something went wrong on our side. Retry later.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/companies": {
+      "post": {
+        "operationId": "addCompanies",
+        "tags": [
+          "Companies"
+        ],
+        "summary": "Add companies",
+        "description": "Adds up to 100 companies to the workspace, as a CSV upload of companies does. Each needs company_name or company_domain. A company already in the workspace is matched: only its empty fields are filled. No people are searched and no credits are spent: the workspace's automatic search finds people at the new companies, when an admin has switched it on, and only at companies with a website. Companies on the blacklist are skipped.",
+        "security": [
+          {
+            "apiKey": [
+              "companies:write"
+            ]
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddCompaniesBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "One result per company sent, in the same order.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AddResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The body is not valid JSON, or a field is not valid; the detail names it.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The key is missing, not valid, revoked, or its creator is no longer an admin.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "The workspace's payment is overdue, so changes are paused.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The key lacks the scope this operation needs, or the workspace is not set up yet.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Another call was still adding to this workspace after a minute. Retry after the Retry-After seconds.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Something went wrong on our side. Retry later.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/credits": {
       "get": {
         "operationId": "getCredits",
@@ -300,6 +506,19 @@
             "type": "string",
             "format": "uuid",
             "description": "The prospect's id."
+          },
+          "contact_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The person's id, as addContacts returns it."
+          },
+          "company_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The company's id, as addCompanies returns it. null when the person has no company."
           },
           "stage": {
             "type": "string",
@@ -538,6 +757,8 @@
         },
         "required": [
           "id",
+          "contact_id",
+          "company_id",
           "stage",
           "outcome",
           "first_name",
@@ -581,6 +802,19 @@
                   "type": "string",
                   "format": "uuid",
                   "description": "The prospect's id."
+                },
+                "contact_id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "description": "The person's id, as addContacts returns it."
+                },
+                "company_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "uuid",
+                  "description": "The company's id, as addCompanies returns it. null when the person has no company."
                 },
                 "stage": {
                   "type": "string",
@@ -819,6 +1053,8 @@
               },
               "required": [
                 "id",
+                "contact_id",
+                "company_id",
                 "stage",
                 "outcome",
                 "first_name",
@@ -875,6 +1111,323 @@
         },
         "required": [
           "balance"
+        ],
+        "additionalProperties": false
+      },
+      "AddContactsBody": {
+        "type": "object",
+        "properties": {
+          "contacts": {
+            "minItems": 1,
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "first_name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 200,
+                  "description": "First name."
+                },
+                "last_name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 200,
+                  "description": "Last name."
+                },
+                "full_name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 400,
+                  "description": "Full name, when first and last name are not apart."
+                },
+                "job_title": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 500,
+                  "description": "Job title."
+                },
+                "headline": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 1000,
+                  "description": "LinkedIn headline."
+                },
+                "email": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 320,
+                  "description": "Work email address."
+                },
+                "linkedin_profile_url": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 500,
+                  "description": "LinkedIn profile URL. The surest way to match a person who is already in the workspace."
+                },
+                "location": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 300,
+                  "description": "Where the person is, such as Berlin, Germany."
+                },
+                "country": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 100,
+                  "description": "The person's country, as a name or an ISO code."
+                },
+                "language": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 50,
+                  "description": "The language to write to them in, such as de or en."
+                },
+                "company_name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 300,
+                  "description": "Company name."
+                },
+                "company_domain": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 300,
+                  "description": "Company website, such as example.com."
+                },
+                "company_linkedin_url": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 500,
+                  "description": "Company LinkedIn URL."
+                },
+                "company_location": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 300,
+                  "description": "Where the company is headquartered."
+                },
+                "industry": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 300,
+                  "description": "The company's industry."
+                },
+                "headcount": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "maximum": 9007199254740991,
+                  "description": "Number of employees."
+                },
+                "owner": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 200,
+                  "description": "The seat (sender) to add this row to, by its name as `owner` shows it on a prospect. Leave it out to use the key's seat."
+                }
+              },
+              "description": "A person to add. Send linkedin_profile_url, or a name (first_name and last_name, or full_name) with company_domain."
+            },
+            "description": "The people to add, 1 to 100."
+          }
+        },
+        "required": [
+          "contacts"
+        ]
+      },
+      "AddCompaniesBody": {
+        "type": "object",
+        "properties": {
+          "companies": {
+            "minItems": 1,
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "company_name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 300,
+                  "description": "Company name."
+                },
+                "company_domain": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 300,
+                  "description": "Company website, such as example.com. Without it, no people search reaches the company."
+                },
+                "company_linkedin_url": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 500,
+                  "description": "Company LinkedIn URL."
+                },
+                "company_location": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 300,
+                  "description": "Where the company is headquartered."
+                },
+                "country": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 100,
+                  "description": "The company's country, as a name or an ISO code."
+                },
+                "industry": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 300,
+                  "description": "The company's industry."
+                },
+                "headcount": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "maximum": 9007199254740991,
+                  "description": "Number of employees."
+                },
+                "company_description": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 5000,
+                  "description": "What the company does."
+                },
+                "owner": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 200,
+                  "description": "The seat (sender) to add this row to, by its name as `owner` shows it on a prospect. Leave it out to use the key's seat."
+                }
+              },
+              "description": "A company to add. Send company_name or company_domain."
+            },
+            "description": "The companies to add, 1 to 100."
+          }
+        },
+        "required": [
+          "companies"
+        ]
+      },
+      "AddResult": {
+        "type": "object",
+        "properties": {
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "created",
+                    "matched",
+                    "parked",
+                    "skipped",
+                    "failed"
+                  ],
+                  "description": "created: new in the workspace. matched: already in the workspace; a person is updated with what the row says, a company only where its field was empty, nothing is blanked and the seat stays. parked: a new person outside the workspace's targeting, kept without a seat and not contacted. skipped: not added, see code. failed: not added because of an error, see detail; sending the row again is safe."
+                },
+                "id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "The contact's or company's id, when created, matched or parked. A prospect's contact_id or company_id is this id."
+                },
+                "code": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "enum": [
+                    "invalid_row",
+                    "blacklisted",
+                    "unknown_owner",
+                    "ambiguous_owner",
+                    "no_seat",
+                    "error",
+                    null
+                  ],
+                  "description": "Why a row was skipped or failed. null otherwise."
+                },
+                "detail": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "What happened, for a person. null when the row was created or matched."
+                }
+              },
+              "required": [
+                "status",
+                "id",
+                "code",
+                "detail"
+              ],
+              "additionalProperties": false,
+              "description": "What became of one row."
+            },
+            "description": "One result per row sent, in the same order."
+          }
+        },
+        "required": [
+          "results"
         ],
         "additionalProperties": false
       },
