@@ -1,11 +1,11 @@
 ---
 title: "Sales Agent API: Schlüssel, Testmodus, Sync und Fehler"
 sidebarTitle: "Überblick"
-description: "Lies deinen Sales Agent Workspace aus einem CRM, einem Skript oder einem Agenten: API-Schlüssel erstellen, mit Testdaten ausprobieren, Prospects synchronisieren und Fehler behandeln."
+description: "Verbinde deinen Sales Agent Workspace mit einem CRM, einem Skript oder einem Agenten: API-Schlüssel erstellen, mit Testdaten ausprobieren, Prospects synchronisieren, Personen und Unternehmen hinzufügen und Fehler behandeln."
 icon: "code"
 ---
 
-Mit der Sales Agent API lesen deine eigenen Tools deinen Workspace: ein CRM, ein Daten-Tool, ein Skript oder ein KI-Agent. Du kannst deine Prospects mit Phase, Antwort und Kontaktdaten abrufen und dein Credit-Guthaben prüfen.
+Mit der Sales Agent API verbindest du deine eigenen Tools mit deinem Workspace: ein CRM, ein Daten-Tool, ein Skript oder einen KI-Agenten. Du kannst deine Prospects mit Phase, Antwort und Kontaktdaten abrufen, Personen und Unternehmen hinzufügen und dein Credit-Guthaben prüfen.
 
 ## Schlüssel erstellen
 
@@ -16,7 +16,7 @@ Nur Admins können Schlüssel erstellen.
     Wähle **Einstellungen → Konto** und scrolle zu **API-Schlüssel**.
   </Step>
   <Step title="Schlüssel erstellen">
-    Wähle **Schlüssel erstellen**, gib ihm einen Namen (zum Beispiel das Tool, das ihn nutzt) und wähle den Zugriff: **Nur lesen** oder **Lesen und schreiben**. Schalte **Testschlüssel** ein, wenn der Schlüssel mit Beispieldaten antworten soll.
+    Wähle **Schlüssel erstellen**, gib ihm einen Namen (zum Beispiel das Tool, das ihn nutzt) und wähle den Zugriff: **Nur lesen** oder **Lesen und schreiben**. Bei **Lesen und schreiben** und mehreren Seats wählst du unter **Neue Personen gehen an** den Seat, zu dem Personen und Unternehmen aus diesem Schlüssel kommen. Schalte **Testschlüssel** ein, wenn der Schlüssel mit Beispieldaten antworten soll.
   </Step>
   <Step title="Kopieren">
     Kopiere den Schlüssel sofort. Du siehst ihn danach nicht mehr.
@@ -53,6 +53,19 @@ Ein Schlüssel, der mit `ks_test_` beginnt, prüft jede Anfrage wie ein Live-Sch
 4. Speichere jeden Prospect per Upsert über seine `id`. Durch die Überlappung kann ein Prospect zweimal kommen.
 
 Aufrufe der API kosten nichts.
+
+## Personen und Unternehmen hinzufügen
+
+[Add people](/api-reference/contacts/add-people) und [Add companies](/api-reference/companies/add-companies) nehmen bis zu 100 Zeilen pro Aufruf und brauchen einen Schlüssel mit **Lesen und schreiben**. Sie arbeiten wie ein [CSV-Upload](/de/configure/add-prospects#csv-hochladen) und kosten keine Credits:
+
+- Eine Person braucht eine LinkedIn-Profil-URL oder einen Namen mit der Website des Unternehmens. Ein Unternehmen braucht einen Namen oder eine Website.
+- Wer schon in deinem Workspace ist, wird zugeordnet und nie doppelt angelegt. Du kannst eine Zeile also gefahrlos erneut senden. Eine zugeordnete Person wird mit dem aktualisiert, was du sendest; bei einem zugeordneten Unternehmen werden nur leere Felder gefüllt. Leere Werte zählen nicht.
+- Neue Personen außerhalb deiner Zielgruppen-Filter kommen ohne Seat dazu, für sie startet also kein Outreach. Unternehmen auf deiner Sperrliste werden übersprungen.
+- Neue Personen laufen wie jeder andere Kontakt durch die Pipeline: Ihre E-Mail und Telefonnummer werden gesucht, sobald sie Prospects werden, und diese Abfragen kosten wie gewohnt Credits. Beim Hinzufügen von Unternehmen wird noch niemand gesucht: Hat ein Admin die automatische Suche eingeschaltet, erreicht sie auch diese Unternehmen, nach **Unternehmens-Fit**.
+
+Jede Zeile geht an einen Seat: an den, den ihr `owner` nennt (der Name des Seats, wie ihn `owner` bei einem Prospect zeigt), sonst an den Seat des Schlüssels, sonst an deinen einzigen Seat.
+
+Die Antwort enthält ein Ergebnis pro Zeile, in der Reihenfolge, in der du sie gesendet hast: `created`, `matched`, `parked` (ohne Seat hinzugefügt), `skipped` oder `failed`. Dazu kommen die `id` des Kontakts oder Unternehmens und ein `code`, der sagt, warum eine Zeile nicht hinzugefügt wurde. `contact_id` und `company_id` eines Prospects sind genau diese IDs. So verknüpfst du, was du hinzufügst, mit dem, was du später abrufst. Dein Workspace nimmt einen solchen Aufruf nach dem anderen an: Ein zweiter wartet, bis der erste fertig ist, und antwortet mit `409`, wenn das länger als eine Minute dauert. Ein Testschlüssel prüft die Felder jeder Zeile, aber nicht ihren Seat.
 
 ## Fehler
 
