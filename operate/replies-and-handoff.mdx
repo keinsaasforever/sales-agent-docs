@@ -43,9 +43,9 @@ As a member, you see the conversations of your own seats. As an admin, you see y
 
 Select a conversation to open it. The thread shows what you sent and what they wrote, on email and LinkedIn, with the time between messages. The newest messages are open; **Open all** opens the rest and **Fold** closes them again. **View Email** and **View LinkedIn** open the thread in its mailbox or LinkedIn. People show as their initials; the dashboard shows no LinkedIn profile photos.
 
-Under the last message, one line says what comes next: a button such as **Answer [name]**, **Nudge [name]**, or **Get back to [name] today** when it is your turn, or a status such as **Waiting for [name] · 3 d**, **Get back on [date]**, or the next follow-up with its day.
+When it is your turn, a button at the top of your decisions names the next step, such as **Answer [name]**, **Nudge [name]**, or **Get back to [name] today**. Otherwise, one line under the last message says what comes next: a status such as **Waiting for [name] · 3 d**, **Get back on [date]**, or the next follow-up with its day.
 
-On a wide window, the list, the conversation, and your decisions sit side by side. On a narrower one, **Decisions** above the thread puts them beside it, in the list's place; on a phone they follow the thread. Your decisions:
+On a wide window, the list, the conversation, and your decisions sit side by side. On a narrower one, **Decisions** above the thread puts them beside it, in the list's place; on a phone they follow the thread. While they are not beside the thread, the button for the next step sits next to **Decisions**. Your decisions:
 
 - **Their reply**: the verdict the Sales Agent gave the reply, with its reason. Under **Mark as**, select **Interested**, **Not right now**, **Declined**, or **Other** to correct it; **Other** takes the verdict back. A reply that ended as **Asked to stop**, **Wrong person**, or **Email bounced** is shown but cannot be changed here: change the outcome instead.
 - **Get back to**: the date to get back to them, shown once there is a reply or a call. Select it to set or change it.
@@ -68,7 +68,7 @@ After you select it, **Set outcome to Meeting** appears. **Open in calendar** do
 
 When a reply asks you to delete their data, the Sales Agent marks it: the reply also counts as **Asked to stop**, the list reads **Wants their data deleted**, and the conversation needs you until the person is deleted. Under their reply, the decisions show **Asked to delete their data · [date]**, with **Delete everywhere** and **Withdraw**, which takes the mark back.
 
-The step under the last message reads **Confirm and delete [name]'s data**. It opens their thread, where you confirm the deletion to them, and the delete dialog at once; see [Delete a person everywhere](/operate/prospects-and-companies#delete-a-person-everywhere). Opening the thread counts as answering them.
+The button at the top of the decisions reads **Confirm and delete [name]'s data**. It opens their thread, where you confirm the deletion to them, and the delete dialog at once; see [Delete a person everywhere](/operate/prospects-and-companies#delete-a-person-everywhere). Opening the thread counts as answering them.
 
 If the Sales Agent missed such a request, select **Asked to delete their data** on a conversation that ended in **Asked to stop** to mark it yourself.
 
@@ -100,9 +100,9 @@ When a reply arrives, move quickly and personally:
 
 <Steps>
   <Step title="Open the thread">
-    Select **Answer [name]**, the step under the conversation's last message, to open the exact email or LinkedIn thread in a new tab. A thread opens only if you are signed in to that mailbox or that seat's LinkedIn. On a seat with Sales Navigator, a LinkedIn conversation can sit in the Sales Navigator inbox, and the link then opens it there. **View Email** and **View LinkedIn** open the same threads from the conversation, from the prospect's **Timeline** tab, and, on the **Prospects** list, from a hover over the **Email Sent** or **LinkedIn Sent** date or the **Reply** badge.
+    Select **Answer [name]**, the button at the top of the conversation's decisions, to open the exact email or LinkedIn thread in a new tab. A thread opens only if you are signed in to that mailbox or that seat's LinkedIn. On a seat with Sales Navigator, a LinkedIn conversation can sit in the Sales Navigator inbox, and the link then opens it there. **View Email** and **View LinkedIn** open the same threads from the conversation, from the prospect's **Timeline** tab, and, on the **Prospects** list, from a hover over the **Email Sent** or **LinkedIn Sent** date or the **Reply** badge.
 
-    **Answer [name]** also marks the reply answered, and a prospect whose reply wanted an answer moves from **Replied** to **In conversation**. When the exact thread is not known, the line is only a note: select **Mark answered** once you have answered elsewhere. The conversation then shows **Answered** with the date and **Undo**, in case you only read the reply.
+    **Answer [name]** also marks the reply answered, and a prospect whose reply wanted an answer moves from **Replied** to **In conversation**. When the exact thread is not known, the step is only a line under the last message: select **Mark answered** once you have answered elsewhere. The conversation then shows **Answered** with the date and **Undo**, in case you only read the reply.
 
     On a reply that asks for no answer, such as a no or a request to stop, **Skip** closes the reply without an answer and sets no outcome. Neither **Skip** nor **Mark answered** changes the stage of such a reply.
   </Step>
@@ -126,7 +126,7 @@ If the person writes again on LinkedIn, the prospect returns to **Replied**. A l
 
 ## Call the To Call list
 
-The **To Call** tab on **Prospects** lists prospects with a working phone number who are due a call. By default, a prospect joins once all follow-ups are done, which means no channel has anything left to send. A LinkedIn invitation with no answer after 30 days no longer holds a prospect back, so the prospect joins **To Call** and the **Follow-ups done** tab. Admins can change this in **Settings → Targeting** under **Call list** (**Show a lead on the To Call tab**): **Never**, **When the invite is sent**, **When the invite is accepted**, **When the first message goes out**, or **When all follow-ups are done (default)**. The setting never changes what the agent sends or when.
+The **To Call** tab on **Prospects** lists prospects with a working phone number who are due a call. By default, a prospect joins once all follow-ups are done, which means no channel has anything left to send. A LinkedIn invitation with no answer after 30 days no longer holds a prospect back, so the prospect joins **To Call** and the **Follow-ups done** tab. Admins can change this in **Settings → Targeting** under **Call list** (**Show a lead on the To Call tab**): **Never**, **When the invite is sent**, **When the invite is accepted**, **When the first message goes out**, **When the first follow-up goes out**, or **When all follow-ups are done (default)**. With **When the first follow-up goes out**, a prospect with no follow-up to come joins once its outreach is done. The setting never changes what the agent sends or when.
 
 A prospect marked **Unreachable** who has a number is always on the list. A prospect who replied, or whose call ended on **Send more info** or **Not now**, is not, until the date to get back has come. A date still ahead keeps a prospect off the list.
 
@@ -175,7 +175,7 @@ Not all replies indicate real engagement:
 - An automatic receipt from a helpdesk or ticket system, such as "We have received your request", is treated like an out-of-office reply: it is not a reply and gives no return date, so follow-ups wait five working days. The Sales Agent recognizes these receipts in English and German.
 - An auto-reply saying the person has **left the company** is treated as not the right person, not as an absence.
 - When an auto-reply gives the person's **new email address**, that address becomes the contact's email and follow-ups go to it. The old one stays in the contact's email history as **Replaced**.
-- A **bounced email** marks that address as not working, and it is never used again. The Sales Agent looks for another address, which may use credits. If it finds one, the sequence continues there. If not, the prospect continues on LinkedIn only. When LinkedIn is not available either, the prospect becomes **Unreachable** if a usable phone number is on file, and is archived as **No email or LinkedIn found** if not.
+- A **bounced email** marks that address as not working, and it is never used again. From then on, an address at the same company gets a first email only once a check confirms it, unless you typed it in yourself. The Sales Agent looks for another address, which may use credits. If it finds one, the sequence continues there. If not, the prospect continues on LinkedIn only. When LinkedIn is not available either, the prospect becomes **Unreachable** if a usable phone number is on file, and is archived as **No email or LinkedIn found** if not.
 
 These cases are handled automatically. You do not need to intervene unless the prospect remains stuck after the expected return date or after the address lookup completes.
 

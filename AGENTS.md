@@ -20,7 +20,7 @@
 ## Product rules
 
 - Credits pay for search and enrichment: contact search per lookup, email and phone per result found, buying-signal search 1 credit per company searched. A returned candidate can still fail granular ICP filters, so credits used do not equal prospects accepted into the pipeline.
-- Each seat includes 300 starter credits.
+- Starter credits: 300 for each seat in a workspace set up with keinsaas. A workspace someone signs up for themselves starts with 50, and its **Getting started** steps earn up to 80 more.
 - The maximum sequence is three email follow-ups plus one LinkedIn follow-up.
 - Saving a blacklist entry immediately stops matching prospects already in the pipeline.
 - Weekly LinkedIn ceilings per account: Free and Premium up to 50; Sales Navigator about 100, up to 200 from SSI 70. Volume and account safety are never guaranteed.
