@@ -22,7 +22,7 @@ icon: "user-plus"
 
 Vier Kacheln stehen über den Karten, damit du die Lage siehst, bevor du einen Weg wählst:
 
-- **Zu durchsuchende Unternehmen**: Unternehmen mit Seat als Owner, die noch nie durchsucht wurden, bei denen noch niemand steht, den die Pipeline übernehmen könnte (eine Person mit Namen, Jobtitel und einem Weg, sie zu erreichen), und deren **Unternehmens-Fit** auf oder über deinem **ICP-Schwellenwert für die Pipeline** liegt oder noch nicht bewertet ist. Die Kachel wird orange, dann rot, je weniger übrig sind.
+- **Zu durchsuchende Unternehmen**: Unternehmen mit einem Seat, die noch nie durchsucht wurden, bei denen noch niemand steht, den die Pipeline übernehmen könnte (eine Person mit Namen, Jobtitel und einem Weg, sie zu erreichen), und deren **Unternehmens-Fit** auf oder über deinem **ICP-Schwellenwert für die Pipeline** liegt oder noch nicht bewertet ist. Die Kachel wird orange, dann rot, je weniger übrig sind.
 - **Warten auf Outreach**: gefundene, aber noch nicht kontaktierte Personen.
 - **In 30 Tagen gefunden**: die Personen, die deine Suchen in den letzten 30 Tagen gefunden haben.
 - **Credits**: dein Guthaben.
@@ -94,8 +94,8 @@ Diese Felder kannst du zuordnen:
 
 | Die Datei enthält | Felder |
 | --- | --- |
-| **Personen** | **Vorname**, **Nachname**, **Vollständiger Name**, **Jobtitel**, **Überschrift**, **Info**, **Ort der Person**, **Land**, **Sprache**, **E-Mail**, **LinkedIn-Profil**, **LinkedIn-Mitglieds-ID**, **Sales-Navigator-Link**, **Unternehmensname**, **Website**, **LinkedIn-Seite des Unternehmens**, **Hauptsitz**, **PLZ (Firma)**, **Branche**, **Mitarbeiter**, **Owner** |
-| **Unternehmen** | **Unternehmensname**, **Website**, **LinkedIn-Seite des Unternehmens**, **Hauptsitz**, **PLZ (Firma)**, **Land**, **Branche**, **Mitarbeiter**, **Beschreibung**, **Owner** |
+| **Personen** | **Vorname**, **Nachname**, **Vollständiger Name**, **Jobtitel**, **Überschrift**, **Info**, **Ort der Person**, **Land**, **Sprache**, **E-Mail**, **LinkedIn-Profil**, **LinkedIn-Mitglieds-ID**, **Sales-Navigator-Link**, **Unternehmensname**, **Website**, **LinkedIn-Seite des Unternehmens**, **Hauptsitz**, **PLZ (Firma)**, **Branche**, **Mitarbeiter**, **Seat** |
+| **Unternehmen** | **Unternehmensname**, **Website**, **LinkedIn-Seite des Unternehmens**, **Hauptsitz**, **PLZ (Firma)**, **Land**, **Branche**, **Mitarbeiter**, **Beschreibung**, **Seat** |
 
 **Info** ist der Info-Text des LinkedIn-Profils; die Spalte `summary` eines Sales-Navigator-Exports füllt es.
 
@@ -111,9 +111,9 @@ Jede Zeile benötigt eine LinkedIn-Profil-URL oder den Namen einer Person zusamm
 
 Jede Zeile benötigt einen Unternehmensnamen oder eine Website. Der Import fügt die Unternehmen hinzu und berechnet keine Credits. Er sucht keine Personen. Wenn der Import fertig ist, öffnest du mit **Personen suchen** [**Unsere Datenbank durchsuchen**](#bei-deinen-unternehmen-suchen) mit den neuen Unternehmen als ausgewählt; bereits durchsuchte Unternehmen und solche, die schon Kontakte haben, sind nicht ausgewählt. Oder lass es: Hat ein Admin die automatische Suche eingeschaltet, erreicht sie die Unternehmen ebenfalls, nach **Unternehmens-Fit**. Ein Unternehmen ohne Website wird hinzugefügt, aber dort wird noch niemand gesucht, weil Personen über die Website eines Unternehmens gefunden werden. Ein Unternehmen, das schon im Dashboard ist, wird zugeordnet, und nur seine leeren Felder werden gefüllt.
 
-### Owner und Ergebnis
+### Seat und Ergebnis
 
-Jede Zeile benötigt außerdem einen Owner. Gib ihn in einer Spalte `owner` mit dem Owner-Schlüssel des Seats an oder wähle beim Import einen Seat. Der Owner wird auch dem Unternehmen zugewiesen und bestimmt, welche verbundenen Konten die Ansprache ausführen.
+Jede Zeile braucht außerdem einen Seat. Ergänze eine Spalte `seat` (`owner` geht auch) mit dem Namen des Seats oder seinem Owner-Schlüssel, oder wähle beim Import einen Seat. Zeilen ohne Wert oder mit einem Wert, der zu keinem deiner Seats passt, bekommen den gewählten Seat, ebenso ein Name, den zwei Seats tragen. Der Seat gilt auch für das Unternehmen und bestimmt, welche verbundenen Konten die Ansprache ausführen.
 
 Bei Personen zeigt das Ergebnis, wie viele Kontakte eingefügt wurden, wie viele bereits vorhanden waren (**Bereits vorhanden**) und wie viele übersprungen wurden, zum Beispiel weil das Unternehmen auf deiner Sperrliste steht. Bei Unternehmen zeigt es, wie viele hinzugefügt wurden, bereits vorhanden sind, auf deiner Sperrliste stehen oder keine Website haben. Kontakte außerhalb deiner Zielgruppen-Filter werden ohne Seat hinzugefügt; für sie startet keine Ansprache.
 
@@ -149,7 +149,7 @@ Die Suche hat fünf Schritte. Ein Schritt öffnet sich, sobald du den vorigen be
 - **Öffentliche Listen**: veröffentlichte Listen, die zu deiner Zielgruppe passen, etwa die Mitglieder eines Verbands, die Aussteller einer Messe, ein Register oder ein Verzeichnis. Der Sales Agent nutzt sie, wenn er eine für deine Zielgruppe findet. Nur neue passende Unternehmen werden hinzugefügt und berechnet, mit 0,1 Credits pro hinzugefügtem Unternehmen; ein Unternehmen, das schon auf deiner Liste steht oder nicht passt, kostet nichts. Können die Listen nicht gelesen werden, wird nichts berechnet.
 - **Unternehmensdatenbanken**: einmalig 0,1–0,25 Credits pro gefundenem Unternehmen. Auch ein Unternehmen, das schon auf deiner Liste steht oder nicht passt, kann berechnet werden; hinzugefügt werden nur neue passende Unternehmen.
 
-Die Suche sucht zuerst nach Tier-1-Titeln und nach Tier-2-Titeln nur dort, wo kein Tier-1-Kontakt gefunden wurde, und berücksichtigt deine Standorte, Filter und die Grenze **Max. Kontakte pro Unternehmen**. Jedes Unternehmen braucht einen Seat als Owner; Unternehmen ohne Owner werden übersprungen, und der Schritt sagt es dir. Kontakte außerhalb deiner Filter bleiben ohne Seat erhalten.
+Die Suche sucht zuerst nach Tier-1-Titeln und nach Tier-2-Titeln nur dort, wo kein Tier-1-Kontakt gefunden wurde, und berücksichtigt deine Standorte, Filter und die Grenze **Max. Kontakte pro Unternehmen**. Jedes Unternehmen braucht einen Seat; Unternehmen ohne Seat werden übersprungen, und der Schritt sagt es dir. Kontakte außerhalb deiner Filter bleiben ohne Seat erhalten.
 
 <Warning>
   Suchergebnisse können Credits verbrauchen, auch wenn ein zurückgegebener Kandidat später an granularen ICP-Filtern scheitert oder als Duplikat entfernt wird. Prüfe eine kleine Stichprobe, bevor du eine große Suche startest.
@@ -164,7 +164,7 @@ Die Suche sucht zuerst nach Tier-1-Titeln und nach Tier-2-Titeln nur dort, wo ke
 - **Sales-Navigator-Import**: für Admins; siehe [Täglich aus Sales Navigator importieren](#täglich-aus-sales-navigator-importieren).
 - **Einmalig ausgeführt**: die Suchen, die du in den letzten 30 Tagen von Hand gestartet hast, laufende zuerst. **Alle Durchläufe in Aktivität** öffnet den vollständigen Verlauf.
 
-Nur Admins schalten einen Job, bearbeiten oder löschen ihn. Mitglieder sehen die Karten nur lesend. Die Job-Zeilen auf **Start** öffnen die passende Karte; siehe [Dashboard-Überblick](/de/getting-started/dashboard).
+Nur Admins schalten einen Job, bearbeiten oder löschen ihn. Mitglieder sehen die Karten nur lesend. Die Karte **Agent** auf **Start** zeigt, wie viele Jobs an sind, und listet sie in der [Admin-Ansicht](/de/getting-started/dashboard#admin-ansicht) auf.
 
 ## Nach Zeitplan suchen
 
@@ -182,7 +182,7 @@ Unter **Meine Jobs** ist die automatische Suche die erste Karte. Der Status zeig
 
 Sie durchsucht an jedem Werktag einmal deine nächstbesten Unternehmen nach **Unternehmens-Fit**. **Unternehmen pro Tag** (Schritt 3) legt fest, wie viele, höchstens 500, und Schritt 5 lautet zum Beispiel **Durchsucht 25 Unternehmen pro Tag, etwa N Credits pro Durchlauf. Abgerechnet wird nur, was wir finden.** Wo Signale für dich eingeschaltet sind, kommen Unternehmen mit frischem Signal zuerst; Signale zu deinen Unternehmen kommen aus [**Beobachte deine Unternehmen**](/de/configure/icp-and-scoring#beobachte-deine-unternehmen).
 
-Durchsucht werden nur Unternehmen mit Seat als Owner, bei denen noch niemand steht, den die Pipeline übernehmen könnte, also die, die die Kachel **Zu durchsuchende Unternehmen** zählt, und nur solche, deren **Unternehmens-Fit** auf oder über deinem **ICP-Schwellenwert für die Pipeline** liegt oder noch nicht bewertet ist. Ist **Auch Unternehmen mit Kontakten durchsuchen** unter **Einstellungen → Zielgruppe** eingeschaltet, wird auch ein Unternehmen mit weniger Personen als deinem Wert unter **Max. Kontakte pro Unternehmen** einmal durchsucht, bis zu dieser Zahl.
+Durchsucht werden nur Unternehmen mit einem Seat, bei denen noch niemand steht, den die Pipeline übernehmen könnte, also die, die die Kachel **Zu durchsuchende Unternehmen** zählt, und nur solche, deren **Unternehmens-Fit** auf oder über deinem **ICP-Schwellenwert für die Pipeline** liegt oder noch nicht bewertet ist. Ist **Auch Unternehmen mit Kontakten durchsuchen** unter **Einstellungen → Zielgruppe** eingeschaltet, wird auch ein Unternehmen mit weniger Personen als deinem Wert unter **Max. Kontakte pro Unternehmen** einmal durchsucht, bis zu dieser Zahl.
 
 Die Unternehmen des Tages werden gleichmäßig auf die Seats verteilt, die nach Zeitplan laufen: abwechselnd ein Unternehmen pro Seat, bei jedem Seat zuerst das mit dem höchsten **Unternehmens-Fit**. Hat ein Seat keine Unternehmen mehr, kommen die anderen Seats öfter an die Reihe. Die Unternehmen eines inaktiven Seats bleiben außen vor. Das gilt auch für die eines Seats mit ausgeschaltetem Zeitplan, es sei denn, der Seat arbeitet per Telefon: Bei ihm sind **Telefonnummern-Suchen pro Seat** eingeschaltet, und die automatische Suche sucht Telefonnummern (Schritt 4). Ein Seat, der nur mit **Jetzt starten** läuft, bekommt keine automatische Suche, und ein Konto mit nur einem Seat und ausgeschaltetem Zeitplan durchsucht nichts, außer sein Seat arbeitet auf diese Weise per Telefon. Solange noch keiner deiner Seats live ist, etwa vor deinem ersten **Live gehen**, arbeitet die Suche stattdessen für alle deine Seats, und **Pausieren, wenn** ist das, was sie stoppt.
 
@@ -232,13 +232,13 @@ Ein neu hinzugefügter Kontakt erscheint nicht zwingend sofort in jeder Queue. D
 1. die Sperrliste für Unternehmen
 2. deine Zielgruppen-Filter: ausgeschlossene Titel, Senioritätsstufen, **Personen in**, **Hauptsitz in** und Unternehmensgrößen
 3. den Unternehmensabgleich: Die Daten des Kontakts dürfen nicht auf einen anderen Arbeitgeber hinweisen
-4. Zuweisung von Owner und Seat; Kontakte eines pausierten Seats warten, bis er wieder eingeschaltet ist
+4. Zuweisung zu einem Seat; Kontakte eines pausierten Seats warten, bis er wieder eingeschaltet ist
 5. den Pipeline-ICP-Schwellenwert
 6. vollständige Daten und einen Weg, sie zu erreichen: Der Kontakt braucht Vorname, Nachname und Jobtitel sowie eine E-Mail-Adresse, ein LinkedIn-Profil oder eine Unternehmenswebsite, die die E-Mail-Suche braucht; andernfalls steht unter **Nicht in der Pipeline** **Jobtitel oder Name fehlt** oder **Keine E-Mail, kein LinkedIn-Profil und keine Unternehmenswebsite**; bei einem Seat mit **Nur LinkedIn** braucht der Kontakt außerdem eine LinkedIn-Profil-URL, sonst steht dort **Keine LinkedIn-URL, und dieser Seat ist auf „Nur LinkedIn“ eingestellt**
 7. ob die Person aktiv, gestoppt oder archiviert ist
-8. Platz im Unternehmen: Ein Unternehmen hat höchstens **Max. Kontakte pro Unternehmen** Personen gleichzeitig im Outreach, über alle Seats gezählt. Eine Person mit Ergebnis oder im Archiv gibt einen Platz frei. Ein Kontakt, den diese Grenze zurückhält, zeigt weiter **In Warteschlange**, und die Vorschau unter **Nächster Durchlauf** zählt ihn weiter mit, bis ein Platz frei wird
+8. Platz im Unternehmen: Ein Unternehmen hat höchstens **Max. Kontakte pro Unternehmen** Personen gleichzeitig im Outreach, über alle Seats gezählt. Eine Person mit Ergebnis oder im Archiv gibt einen Platz frei. Ein Kontakt, den diese Grenze zurückhält, zeigt weiter **In Warteschlange**, und die [Vorschau auf den nächsten Durchlauf](/de/operate/next-run-queue) zählt ihn weiter mit, bis ein Platz frei wird
 9. ob neue Personen noch in die **Neue Personen pro Tag**-Limits des Seats passen
 
 Jede Nacht ergänzt **Kontakte vervollständigt**, was es kann, bei Kontakten, die ein fehlender Jobtitel, Name oder Kontaktweg zurückhält, und zwar bei den Unternehmen der Seats, die nach Zeitplan laufen. Es liest das Impressum des Unternehmens auf Jobtitel und die dort genannten Geschäftsführer und sucht Unternehmenswebsites, LinkedIn-Profile und LinkedIn-Unternehmensseiten. Unter **Aktivität** steht, was es ergänzt hat. Ein Kontakt, der aus dem Impressum einen Jobtitel bekommt oder neu hinzukommt, kostet 0,25 Credits, ein Jobtitel aus einem LinkedIn-Profil 0,1 Credits; siehe [Credits](/de/safety/credits#was-credits-verbraucht).
 
-Unter **Prospects** zeigt der Tab **Kontakte** wartende Kontakte als **In Warteschlange** und die übrigen als **Nicht in der Pipeline**; fahre mit der Maus über das Badge, um den Grund zu sehen. Die Karten unter **Start → Nächster Durchlauf** zeigen aktuell bereite Kontakte. Erfahre, wie du [die Queue liest](/de/operate/next-run-queue).
+Unter **Prospects** zeigt der Tab **Kontakte** wartende Kontakte als **In Warteschlange** und die übrigen als **Nicht in der Pipeline**; fahre mit der Maus über das Badge, um den Grund zu sehen. Die Karte **Agent** auf **Start** zeigt, wie viele Personen der nächste Durchlauf anschreibt. Erfahre, wie du [die Queue liest](/de/operate/next-run-queue).

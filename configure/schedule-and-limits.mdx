@@ -81,14 +81,14 @@ Limits are per seat and reset each calendar day. The **Daily Limits** card group
 | Email | **New people per day** | First emails sent. |
 | Email | **Follow-ups per day** | Email follow-ups when an email gets no answer. It cannot be 0, because the same step picks up replies and bounces. To send no email follow-ups, set **Email follow-ups** to 0 instead. |
 
-The LinkedIn limits are hidden when the channel is **Email only**, and the **Email** limits and email lines under **At a glance** are hidden when it is **LinkedIn only**. At most the higher of the two **New people per day** numbers enter the pipeline each day, because LinkedIn and email reach the same people. People still waiting for their first message count toward it, so a run tops the pipeline up instead of growing it. The **Next run** count shown on the Home dashboard is the smaller of your eligible contacts and the relevant daily limit. Contacts beyond the cap remain queued and are picked up in a later run.
+The LinkedIn limits are hidden when the channel is **Email only**, and the **Email** limits and email lines under **At a glance** are hidden when it is **LinkedIn only**. At most the higher of the two **New people per day** numbers enter the pipeline each day, because LinkedIn and email reach the same people. People still waiting for their first message count toward it, so a run tops the pipeline up instead of growing it. The numbers on the **Agent** card on **Home** are the smaller of what is ready and the relevant daily limit. Contacts beyond the cap remain queued and are picked up in a later run.
 
 With **LinkedIn first**, more new people by email than by invite only makes the extra ones wait a week; then they are emailed without an invite. LinkedIn messages and LinkedIn follow-ups share LinkedIn's message allowance. Follow-ups start a few working days after the first message, so a new seat sends less than these numbers in its first week. A run stops when the amounts are reached, not at a fixed time.
 
 Start low and raise the limits over the first weeks:
 
 - **LinkedIn** warms up from the seat's first invite: about 3 a day (15 a week) in week 1, 10 a day (50 a week) from week 2, and up to 20 a day from week 4. After the warm-up, Free and Premium accounts stay at 50 a week (about 10 a day), and Sales Navigator goes to about 100 a week. A seat that runs more than five days a week spreads the weekly number thinner. The warm-up starts over after 30 days without an invite. Enter the seat's **Social Selling Index (SSI)** from Sales Navigator to help judge how high it can go.
-- **Email** follows the mailbox state you select: **New mailbox** (about 3 a day, 15 a week), **Some sending history** (about 10 a day, 50 a week), or **Mailbox warmed** (no warm-up limit). The limits are per seat, so two seats that share a mailbox send twice as much from it.
+- **Email** follows the mailbox state you select: **New mailbox** (about 5 a day, 25 a week), **Some sending history** (about 10 a day, 50 a week), or **Mailbox warmed** (no warm-up limit). The limits are per seat, so two seats that share a mailbox send twice as much from it.
 
 Beside it, the **Email** group has a **Domain check**: a link to MxToolbox, where you look up your domain, select **Find Problems**, and send the report to whoever manages your domain. The same note appears in the setup wizard, so seats set up elsewhere see it too.
 
@@ -116,17 +116,19 @@ The **Sent per day** card shows the most the scheduled runs can send on each day
 
 The Sales Agent holds outreach to a person on their public holiday: a first email, a connection request, a LinkedIn message, and both kinds of follow-up. There is nothing to switch on.
 
-- The holidays are those of the person's country. The country comes from their location, or from the contact's **Country** when the location names none. Where the location names a region, such as Bavaria, that region's holidays count too; otherwise the national holidays count. When no country is known, outreach goes out as usual.
+- The holidays are those of the person's country. The country comes from their location, or from the contact's **Country** when the location names none. Where the location names a region, such as Bavaria, that region's holidays count too; otherwise the national holidays count. When no country is known, only the four days below are held.
+- On 24, 25, and 31 December and on 1 January, nothing goes out to anyone, whatever their country.
 - A held contact is not skipped or lost. It stays in line and goes out with the next run on a day that is not a holiday for that person. It does not use up the day's limit: the next contact in line takes the slot. A seat that writes to several countries can still send fewer than its limit on a day when one country's holiday holds many contacts.
 - Replies are still read on a holiday, and old invites are still withdrawn.
-- The date is the date in Berlin, whatever the person's country. The **Next run** forecast does not know about holidays, so it can still count a contact who is held that day.
+- The date is the date in Berlin, whatever the person's country. The [next run forecast](/operate/next-run-queue) does not know about holidays, so it can still count a contact who is held that day.
+- Meeting times follow the same days: the free times offered to a prospect skip the holidays where the prospect lives and where your seat is.
 
 ## Pause for a vacation
 
 To stop a seat while its owner is away, set **From** and **Until** in the **Vacation pause** card and save. Both days are included, in the seat's timezone. Each seat has its own pause.
 
 - Nothing goes out from the seat in that time: no first messages, invites, or follow-ups. Replies still come in.
-- **Run Now** does not start a paused seat, and the **Pipeline** row on **Home** reads **Paused until** the last day.
+- **Run Now** does not start a paused seat, and the **Agent** card on **Home** reads **Paused until** the last day.
 - **Also pause search jobs** is on by default and pauses the seat's search jobs too. Your automatic search pauses only while every active seat pauses its searches.
 - The card reads **Paused from … to …** before the pause, **Paused until …** during it, and **Ended on …** after it. The seat picks up again on its own. **Remove pause** clears both dates.
 
@@ -171,9 +173,8 @@ A reply on either channel stops all automated follow-ups across both channels fo
 
 Select **Save schedule**. One save covers every seat and the shared settings you changed. While you have unsaved edits, the save bar stays at the bottom of the screen, with **Discard changes** next to it, which resets all of them. Then return to **Home** and confirm:
 
-- [ ] **Schedule** shows **Active** for the seats you intended to enable
-- [ ] **Daily Limits** shows the new people per day you expect on LinkedIn and email
-- [ ] **Approval** shows the delivery mode you configured
-- [ ] **Next run** count reflects the expected caps
+- [ ] The **Agent** card reads **On schedule** and shows the next run at the time you expect
+- [ ] Its numbers reflect the caps you set
+- [ ] With **Admin view** on, **Daily limit**, **Approval**, and **Schedule** show what you configured
 
 If a seat's schedule shows as off, **Run Now** is still available for manual runs at any time.

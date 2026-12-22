@@ -4,11 +4,11 @@ description: "Starte die vollständige Pipeline, führe einen Teil einzeln aus, 
 icon: "play"
 ---
 
-Du kannst die Pipeline jederzeit manuell über die Zeile **Pipeline** auf **Start** starten oder automatisch nach dem Zeitplan eines Seats ausführen lassen. In beiden Fällen gelten dieselben Eignungsregeln, Tageslimits und Versandmodi.
+Du kannst die Pipeline jederzeit manuell über die Karte **Agent** auf **Start** starten oder automatisch nach dem Zeitplan eines Seats ausführen lassen. In beiden Fällen gelten dieselben Eignungsregeln, Tageslimits und Versandmodi.
 
 ## Vollständige Pipeline ausführen
 
-Wähle **Jetzt starten**, das Play-Symbol in der Zeile **Pipeline**, um einen vollständigen Lauf für deine eigenen aktiven Seats zu starten. Das gilt für Mitglieder und Admins gleichermaßen: Der Seat eines Kollegen läuft nach seinem eigenen Zeitplan oder wenn sein Owner **Jetzt starten** wählt.
+Wähle auf der Karte **Agent** **Jetzt ausführen**, um einen vollständigen Lauf für deine eigenen aktiven Seats zu starten, oder für den einen deiner Seats, den **Start** gerade zeigt. Unter **Aktivität** gibt es denselben Button für den dort gewählten Seat; er heißt dort **Jetzt starten**. Das gilt für Mitglieder und Admins gleichermaßen: Der Seat eines Kollegen läuft nach seinem eigenen Zeitplan oder wenn sein Owner ihn startet.
 
 Jeder Seat arbeitet diese Schritte der Reihe nach ab:
 
@@ -22,7 +22,7 @@ Jeder Schritt holt sich seine eigenen geeigneten Kontakte. Ein Schritt ohne Arbe
 
 Bei einem Seat, der nach Zeitplan läuft, versendet der Lauf selbst keine E-Mails. Die ersten E-Mails und E-Mail-Follow-ups, die er vorbereitet, gehen einzeln über den Arbeitstag verteilt raus, und die LinkedIn-Arbeit bleibt im Lauf. Siehe [Wann E-Mails rausgehen](/de/configure/schedule-and-limits#wann-e-mails-rausgehen).
 
-Die Arbeit läuft im Hintergrund. Solange sie aktiv ist, zeigt die Zeile **Pipeline läuft** mit der Anzahl aktiver Abläufe und einem Link, **Aktivität ansehen**, zu **Aktivität**, und ihr Punkt blinkt grün. Am Ende steht unter der Zeile **Pipeline abgeschlossen – Ergebnisse findest du unter Aktivität.** Ein vollständiger Lauf kann einige Stunden dauern, weil LinkedIn-Aktionen zeitlich verteilt werden.
+Die Arbeit läuft im Hintergrund. Solange sie aktiv ist, zeigt die Karte **Läuft**, und ihr Punkt blinkt grün. Am Ende steht auf der Karte **Pipeline abgeschlossen – Ergebnisse findest du unter Aktivität.** Ein vollständiger Lauf kann einige Stunden dauern, weil LinkedIn-Aktionen zeitlich verteilt werden.
 
 <Warning>
   Lass LinkedIn geschlossen, solange die Pipeline läuft. Führe während des Automatisierungsfensters keine manuelle LinkedIn-Arbeit mit demselben Konto aus.
@@ -32,7 +32,7 @@ Zeigt **Start** für einen Seat **LinkedIn ist pausiert**, wähle zuerst **Linke
 
 ## Einen Teil einzeln ausführen
 
-Öffne **Erweitert**, den Pfeil neben **Jetzt starten** in der Zeile **Pipeline**, um unter **Starte einen Teil der Pipeline einzeln:** einen einzelnen Teil der Pipeline auszuführen:
+Öffne **Aktivität** und wähle unter **So arbeitet dein Agent** deinen Seat. **Erweitert**, der Pfeil neben **Jetzt starten**, führt unter **Starte einen Teil der Pipeline einzeln:** einen einzelnen Teil der Pipeline aus:
 
 - **Nachrichten** — schreibt Erstnachrichten für recherchierte Prospects. Sendet nichts.
 - **Outreach** — sendet freigegebene E-Mails und LinkedIn-Nachrichten. Nimmt keine neuen Kontakte auf und schreibt keine neuen Nachrichten.
@@ -48,7 +48,7 @@ Jeder Seat führt nur einen Lauf gleichzeitig aus. Solange auf einem Seat ein La
 
 ## Lauf stoppen
 
-**Stoppen**, ein Quadrat-Symbol in der Zeile **Pipeline**, erscheint, solange ein Lauf aktiv ist. Als Mitglied stoppst du die Läufe deiner eigenen Seats. Als Admin stoppst du alle Läufe deines Kontos, auch die von Kollegen. Ein Admin ohne eigenen Seat sieht die Zeile nur mit **Stoppen** und dem Hinweis **Kein eigener Seat: Du kannst hier Durchläufe stoppen.**
+Solange ein Lauf aktiv ist, steht auf der Karte **Agent** **Stoppen** an der Stelle von **Jetzt ausführen**. Es stoppt die Läufe der Seats, die **Start** zeigt: deine eigenen oder, als Admin, den gewählten Seat. Mit **Alle Seats** stoppst du alle Läufe deines Kontos, auch die von Kollegen.
 
 - Ein Lauf, der in den ersten rund 30 Sekunden gestoppt wird, wird abgebrochen, bevor etwas hinausgeht: **Durchlauf gestoppt. Es wurde nichts gesendet.**
 - Ein weiter fortgeschrittener Lauf schließt den Kontakt ab, den er gerade bearbeitet, speichert ihn und nimmt keinen neuen mehr: **Wird gestoppt – der aktuelle Schritt wird noch abgeschlossen, damit nichts verloren geht.**
@@ -69,10 +69,10 @@ Der Status jedes Laufs erscheint unter **Aktivität**, jeder Schritt unter seine
 
 ## Geplante Läufe
 
-Ist **Zeitplan aktiviert** für einen Seat unter **Einstellungen → Zeitplan** aktiv, startet die Pipeline automatisch an den gewählten Tagen, bis zu 20 Minuten nach der Startzeit. Auf **Start** zeigt die Zeile **Pipeline** den Zeitplan in Worten und einen Countdown bis zum nächsten Lauf, zum Beispiel **in 2 h 15 min**. **Startet gleich** heißt, dass die Startzeit erreicht ist und der Lauf innerhalb von 20 Minuten beginnt. Der Schalter in der Zeile, **Zeitplan ein- oder ausschalten**, schaltet den Zeitplan deines Seats ein oder aus, genau wie **Zeitplan aktiviert**; bei mehreren Seats ersetzt ihn ein Link zu **Zeitplan-Einstellungen**. Die Karte **Zeitplan** zeigt dieselbe Einstellung.
+Ist **Zeitplan aktiviert** für einen Seat unter **Einstellungen → Zeitplan** aktiv, startet die Pipeline automatisch an den gewählten Tagen, bis zu 20 Minuten nach der Startzeit. Auf **Start** zeigt die Karte **Agent** Tag und Uhrzeit des nächsten Laufs, zum Beispiel **Morgen, 09:00**. **Startet gleich** heißt, dass die Startzeit erreicht ist und der Lauf innerhalb von 20 Minuten beginnt. Um einen Zeitplan ein- oder auszuschalten, klicke auf den oberen Teil der Karte, der **Einstellungen → Zeitplan** öffnet, oder nutze den Schalter **Zeitplan ein- oder ausschalten** unter **Aktivität**.
 
 Ist zur geplanten Zeit noch ein Lauf auf dem Seat aktiv, beginnt der geplante Start nicht. Scheitert der Start eines geplanten Laufs aus technischen Gründen, wird er bis zu 30 Minuten lang automatisch wiederholt.
 
-**Jetzt starten** bleibt auch mit Zeitplan verfügbar. Hat keiner deiner Seats einen Zeitplan, steht in der Zeile **Pipeline**: **Läuft nur, wenn du sie mit** dem Play-Symbol **startest**. In einem Demo-Konto steht dort **Läuft nicht in einem Demo-Konto**. Bevor keinsaas dein Outreach startet, steht dort **Wir starten dein Outreach nach einer kurzen Prüfung.**, und während einer [Urlaubspause](/de/configure/schedule-and-limits#urlaubspause-einlegen) **Pausiert bis** mit dem letzten Tag, ohne **Jetzt starten**.
+**Jetzt starten** bleibt auch mit Zeitplan verfügbar. Hat keiner deiner Seats einen Zeitplan, steht auf der Karte **Agent**: **Nur, wenn du auf „Jetzt ausführen“ klickst**. Bevor dein Outreach live ist, steht dort **Startet, sobald das Outreach aktiv ist.**, und während einer [Urlaubspause](/de/configure/schedule-and-limits#urlaubspause-einlegen) **Pausiert bis** mit dem letzten Tag, beides ohne **Jetzt ausführen**.
 
 Nutze [Aktivität und Fehlerbehebung](/de/operate/activity-and-troubleshooting), wenn ein Lauf nicht die erwartete Arbeit ausführt.

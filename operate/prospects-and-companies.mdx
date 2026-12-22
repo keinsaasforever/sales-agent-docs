@@ -23,7 +23,7 @@ Chips next to the view picker filter a list in one click, and select a pressed c
 - **Needs review · N** keeps the companies that need a decision, on **Companies**. A company with people to check also counts here.
 - **Email to check · N** keeps the contacts with an address waiting for a check, on **Contacts**.
 
-A chip shows only while it has rows, and its number is what a click shows. On **Prospects**, it counts within the open stage tab.
+A chip shows only while it has rows, and its number is what a click shows. On **Prospects**, it counts within the open stage tab and the filters you set.
 
 The **Prospects** tab has a tab for each outreach stage, and **Replied**, **Meeting**, and **Deal** for the conversations (see [Stages and outcomes](/operate/stages-and-outcomes#stages-are-automatic)). Select a row to open the prospect. On the list, select the **Email Sent** or **LinkedIn Sent** date or the **Reply** badge to open the prospect's timeline directly, or hover them to open the email or LinkedIn thread.
 
@@ -69,7 +69,7 @@ The Sales Agent keeps some contacts out of outreach until you decide. Open the c
   A new check goes to the Sales Agent first. The seat's next run starts by comparing the employer's website and LinkedIn page with your company's own and with the websites known to belong to it or to its group. That includes another company on your list that the same operator runs, and an employer whose own website links exactly one LinkedIn company page. In the background, the Sales Agent also reads the legal notice of the employer's website. A match clears the check. If nothing matches, the run reads the person's LinkedIn profile. If the profile shows they work here, the check clears; if it shows they left, it becomes **Changed employer**. If the profile read gives no answer, a lookup follows, charged like an email lookup when it finds a work address; anything still open comes to you. On a seat without LinkedIn, it looks the profile up instead, charged the same way. So a check shows here only when the Sales Agent can't decide, or when no run took it within 4 days. On a seat whose schedule is off, it waits for that seat's next run.
 - **Email address to check**: a search, an import, or an enrichment returned an address on a domain not confirmed as the company's, so it was not used. The person is not set aside for it. Admins can select **Use this email**, which saves the address for that company and checks it once, or **Not their address**. When the check cannot confirm the address exists, the dashboard says so and the address is not used. If the person was marked **Unreachable** or archived as **No email or LinkedIn found** for want of an address, **Use this email** also puts them back in outreach. Members see the address and can ask an admin.
 
-When addresses wait for a check, admins see a task on Home and in **Tasks** saying how many contacts have an email address waiting for your check. **Check** opens the **Contacts** tab filtered to **Email to check**.
+When addresses wait for a check, admins see a task in **Tasks**, and on Home with **Admin view** on, saying how many contacts have an email address waiting for your check. **Check** opens the **Contacts** tab filtered to **Email to check**.
 
 ## Companies
 
@@ -120,7 +120,7 @@ Once a day, the Sales Agent checks suspected duplicates and insolvency hints and
 - It keeps both when they are certainly different companies or belong to one group. A pair where either company has a deal stage always stays with you.
 - It confirms an insolvency hint when an insolvency notice names the same register entry as the company's own legal notice, and the company goes on your blacklist, as with **Confirmed**. It dismisses a hint that names another register entry.
 
-When the Sales Agent suspects that two companies in your list are one and cannot settle it, the company shows a **Needs review** box that names the other one. The **Needs review · N** chip above the list filters to these companies, and admins see a task on Home. A company can also show **N people found here without a confirmed employer**; **Check their employer** opens those people on **Contacts**, filtered to **Check employer · N**, and you decide on each person under [Contacts held back](#contacts-held-back). Only admins decide between the two companies:
+When the Sales Agent suspects that two companies in your list are one and cannot settle it, the company shows a **Needs review** box that names the other one. The **Needs review · N** chip above the list filters to these companies, and admins see a task in **Tasks**. A company can also show **N people found here without a confirmed employer**; **Check their employer** opens those people on **Contacts**, filtered to **Check employer · N**, and you decide on each person under [Contacts held back](#contacts-held-back). Only admins decide between the two companies:
 
 - **Same company** merges the two at once. The people, signals, and history of the newer company move to the older one, and the older one fills only the details it lacks. The newer company leaves **Companies**, search, and the **Add to Pipeline** company picker. A toast says how many people, signals, and history entries moved. The dashboard has no undo for a merge, so contact support if you merged by mistake.
 - **Different companies** keeps both and ends the question.
@@ -134,11 +134,12 @@ Select **Filter** above **Companies**, **Prospects → Contacts**, or **Prospect
 - **Numbers**, such as **Headcount** or **Growth (1y)**, use **Is between**. Type **From** and **Up to**, or move the slider, which steps through the values your list really holds. Leave one end open for "at least" or "at most".
 - **Dates** use **Is between** two dates, or count back from today, so a saved view stays current: **Is in the last … days** and **Is more than … days ago** take a whole number of days.
 - **Company facts** are filters on every list. On **Companies**: **Employee Range**, **Headcount**, **Headquarters**, **Revenue**, **Growth (1y)**, and **Segment**. On **Contacts** and **Prospects**: **Company Headcount**, **Company Employee Range**, and **Headquarters**. **Headquarters** is a list with a search box, and countries show by name in your dashboard language.
+- **Seat** is a filter on every list: the seat that works the person or company. When an admin opens **Prospects** from **Pipeline** or a task on **Home**, the list is filtered to the seats Home shows; change or clear the filter to see the others.
 - **Revenue** is one of five bands, from **$0-$1M** to **$1B+**. **Revenue** and **Growth (1y)** are filled only when a source returns them, so many companies leave them empty. **Is empty** and **Is not empty** find them.
 
 ## Export a list as CSV
 
-Download a list with **Export** in the toolbar of **Companies**, **Prospects → Contacts**, and **Prospects → Prospects**. The file holds the rows the table shows, in its order, with more columns than the table has. For prospects, that includes every message with its subject, text, status, and sent date, the stage and outreach dates, the replies, call results, and notes.
+Download a list with **Export** in the toolbar of **Companies**, **Prospects → Contacts**, and **Prospects → Prospects**. The file holds the rows the table shows, in its order, with more columns than the table has. For prospects, that includes every message with its subject, text, status, and sent date, the stage and outreach dates, the replies, call results, and notes. The seat's column in the file is called `owner`.
 
 When no filter, stage tab, or toggle narrows the list, **Export** asks only for the format. Otherwise, **Export as CSV** shows how many rows the view holds and the filters as chips: **Export N** downloads the view, and **Export all N** downloads the whole list. Pick the format that matches where you open the file:
 

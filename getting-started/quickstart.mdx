@@ -5,7 +5,7 @@ description: "Step-by-step checklist to configure your audience, messaging, and 
 icon: "rocket"
 ---
 
-Start with the setup wizard in the [Sales Agent dashboard](https://sales.keinsaas.com). When you finish it, the dashboard opens right away. A **Getting started** card on **Home** lists what each seat still needs before its first run, such as **Connect LinkedIn or a mailbox**, **Add your email signature**, and **Set and switch on your schedule**. Each item ticks itself once it is done. **Take the tour** shows you around, and the card's icon moves the list into **To do**. A LinkedIn login counts only while **LinkedIn outreach** is on for the seat: connected but off, the item reads **LinkedIn is connected but switched off.** and opens **Settings → Schedule**. Once every required item is ticked, select **Go live** to start the seat's outreach; a step tagged **Recommended** can stay open. Everyone on your account gets an email when it is live. In a workspace that began with a lead list or a search in ChatGPT or Claude, the list then adds **Complete your setup**: a few minutes on your offer, audience, and signals.
+Start with the setup wizard in the [Sales Agent dashboard](https://sales.keinsaas.com). When you finish it, the dashboard opens right away. A **Getting started** card on **Home** lists what each seat still needs before its first run, such as **Connect LinkedIn or a mailbox**, **Add your email signature**, and **Set and switch on your schedule**. Each item ticks itself once it is done. **Take the tour** shows you around, and the card's icon moves the list into **Needs you**. A LinkedIn login counts only while **LinkedIn outreach** is on for the seat: connected but off, the item reads **LinkedIn is connected but switched off.** and opens **Settings → Schedule**. Once every required item is ticked, select **Go live** to start the seat's outreach; a step tagged **Recommended** can stay open. Everyone on your account gets an email when it is live. In a workspace that began with a lead list or a search in ChatGPT or Claude, the list then adds **Complete your setup**: a few minutes on your offer, audience, and signals. There, **Before you go live** opens before the first send. Check **What you offer**, **Who you sell to**, your **Email signature**, and the **Companies to skip**. From **Send by email** or **Send on LinkedIn** in **Messages**, it also shows the **Daily limit**, for example **66 emails, up to 5 a day**, and the **Schedule**, because messages go out over days, never all at once. **Edit** opens a setting, and **Go live** confirms.
 
 Follow the steps below from configuration to a controlled first run.
 
@@ -19,7 +19,7 @@ You need:
 - the **Admin** role to change targeting, prompts, the blacklist, approvals, and other settings that apply to all seats
 
 <Note>
-  A workspace set up with keinsaas includes **300 starter credits** for each seat to fund search and enrichment. One you signed up for yourself starts with 50, and steps on the **Getting started** list earn up to 80 more. The balance shows on **Home**; admins top up under **Credits**. Check it before running large searches.
+  A workspace set up with keinsaas includes **300 starter credits** for each seat to fund search and enrichment. One you signed up for yourself starts with 50, and steps on the **Getting started** list earn up to 80 more. Admins see the balance under **Credits** in the menu and top up there. Check it before running large searches.
 </Note>
 
 <Steps>
@@ -31,7 +31,7 @@ You need:
   <Step title="Add contacts">
     Open **Add to Pipeline** and choose **Sales Navigator** for a search or list, **Upload CSV** for a list of people or companies, or **Search our database** for contacts at your existing companies. To add a few people or companies by hand, use **Quick add** on **Prospects** or **Companies**.
 
-    Assign every contact to a seat. The owner determines which account performs the outreach.
+    Assign every contact to a seat. The seat determines which account performs the outreach.
   </Step>
   <Step title="Review the messaging playbook">
     Open **Settings → Prompts**. Check your company and offer, who you target, the call to action, and your success stories.
@@ -45,10 +45,10 @@ You need:
     Add customers, competitors, partners, and active opportunities under **Settings → Blacklist**. Saving immediately stops matching prospects already in the pipeline.
   </Step>
   <Step title="Inspect the next run">
-    Return to **Home**. The [**Next run**](/operate/next-run-queue) cards show how many contacts are ready for each step and how many fit under the current daily limits.
+    Return to **Home**. The **Agent** card shows when your agent runs next and [what that run sends](/operate/next-run-queue) under the current daily limits.
   </Step>
   <Step title="Start the run">
-    Select **Run Now** on **Home** for the complete pipeline. It starts your own seats only. Keep LinkedIn closed while the run is active. Follow progress from **Activity**.
+    Select **Run now** on the **Agent** card for the complete pipeline. It starts your own seats only. Keep LinkedIn closed while the run is active. Follow progress from **Activity**.
   </Step>
   <Step title="Handle messages and replies">
     Approve or edit queued messages under **Messages**. When a prospect replies, take over the conversation and set the appropriate outcome when it enters your sales process.
@@ -56,20 +56,29 @@ You need:
 </Steps>
 
 <Check>
-  Your first run is complete when **Activity** shows a terminal status and **Home → Next run** reflects the remaining queue.
+  Your first run is complete when **Activity** shows a terminal status and the **Agent** card on **Home** shows what the next run sends.
 </Check>
 
-## Audience, buying signals, and your first search in the wizard
+## Website, audience, buying signals, and your first search in the wizard
 
-The wizard opens on a cover page. Setup takes 15 to 30 minutes, and you can stop anytime and pick up where you left off. Where your answers were filled in ahead of time, it reads **We've filled in what we already know. Please check every step.** Select the pill of a step you finished to go back to it; **Next** moves forward. If you change the answers of a finished step, confirm it again with **Next**.
+The wizard opens on a cover page. Setup takes 15 to 30 minutes, and you can stop anytime and pick up where you left off. Where your answers were filled in ahead of time, it reads **We've filled in what we already know. Please check every step.** Select the pill of a step you finished to go to it, and **Next** to move forward. If you change the answers of a finished step, confirm it again with **Next**.
 
-On **Company**, **Upload pitch deck / one-pager** and **Other relevant documents (sales process, ICP, product)** take files up to 50 MB; drop a file on the field or select it. Upload them before **Analyze website**: it reads PDF and CSV files, scanned PDFs included, together with your website when it writes the company summary. A file uploaded later is read the next time you select **Analyze website**. Word, PowerPoint, and Excel files are kept but not read.
+**Website** asks for your **Website URL**, **Who do you want to win as customers?**, and, if you like, documents: a **Pitch deck, sales deck or one-pager**, and files **About your customers and sales**, up to 50 MB each. PDF and CSV files are read, scanned PDFs included. Word, PowerPoint, and Excel files are kept but not read.
+
+When you select **Next**, the Sales Agent reads your website and your documents and fills in the setup for you: your company and offer, your audience, the signals to look for, and your messaging. It takes about 3 minutes, and the screen shows how far it is. **Continue without waiting** takes you on while it reads:
+
+- It fills only fields that are still empty. What you typed stays, and **Undo** takes back what it filled.
+- A field it filled carries the mark **Filled from your website** until you change it.
+- When it fills a field on a step you already passed, that step opens again for a look, and a line under the steps names it.
+- If your website can't be read, the wizard says so, and you fill in the fields yourself. A website can be read three times a day.
+
+**Company & offer** then shows the result to check: **Company name**, **What do you do? (short)**, **What do your customers gain?**, and **Company summary**. On **Blocklist**, **Customers named on your website** offers the customers it found; add them to the list so nobody writes to them.
 
 The places come in two fields: **Headquarters in** for where the companies have their head office, and **People in** for where the people live or work. You can use both.
 
 **Audience** asks **Who do you want to add to your pipeline?** The first card, **We search for you**, is the default: describe your audience and the Sales Agent finds matching companies and contacts. **Provide search URLs** takes LinkedIn or Sales Navigator saved searches and lists. **Upload a CSV** takes lists of companies, contacts, or both; in a workspace you signed up for yourself it reads **Import my own list**, and you upload the file right after setup. The columns of a file say what it holds: a file with no person column is a company list.
 
-On an account set up with keinsaas, a file or search that brings companies only shows a short note and then only the people fields: job titles, seniority, titles to leave out, and locations, plus how many people to find per company. A file or search that brings contacts shows **Contacts provided** and folds the details away. You can still confirm them.
+With your own searches or file, the audience fields appear once the first one is in, and follow what it holds. On an account set up with keinsaas, a file or search that brings companies only shows a short note and then only the people fields: job titles, seniority, titles to leave out, and locations, plus how many people to find per company. A file or search that brings contacts shows **Contacts provided** and folds the details away. You can still confirm them.
 
 Where signals are on for your account, **Buying signals** is its own step after **Audience**. **Watch your companies** checks the companies on your list for news and job ads that make your offer more urgent, each company checked for 1 credit; **What you sell** tells it what to look for, **News** and **Job ads** take your own events and roles, **Suggest with AI** proposes some, and **How often we check** sets the rhythm. At least one of **News** and **Job ads** stays on. **Interest in your business** turns people who follow your company page or comment on your LinkedIn posts into leads. You can switch it on without Sales Navigator, but it reads only once a seat has a LinkedIn login with Sales Navigator, and a reminder waits in **Tasks**. **Skip** goes on without switching anything on. See [Set buying signals](/configure/icp-and-scoring#set-buying-signals).
 
