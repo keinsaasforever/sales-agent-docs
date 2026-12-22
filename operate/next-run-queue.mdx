@@ -5,46 +5,39 @@ description: "Understand what is ready for the next pipeline run and how daily l
 icon: "list-checks"
 ---
 
-The **Next run** cards on **Home** predict the work the next complete pipeline run can perform. They use the same eligibility rules and daily limits as the pipeline.
+The **Agent** card on **Home** shows when your agent runs next and what that run sends. The numbers use the same eligibility rules and daily limits as the pipeline.
 
-As a member, the cards cover your own seats. As an admin, they cover every active seat in your account.
+They cover the seats Home shows: your own, or, as an admin, the seat you pick, **My seats**, or **All seats**. When no seat can send, for example before the first **Go live** or after a plan ended, the card shows no numbers and says why.
 
-## Read a queue card
+## Read the numbers
 
-Each card shows:
-
-| Part | What it means |
+| Row | What it counts |
 | --- | --- |
-| **Number** | How many contacts the next run will work in this step: the contacts that are ready, capped by the daily limit |
-| **Footer** | **N more queued (capped)** when more contacts are ready than the limit allows, **All ready will run**, or **No contacts ready** |
-| **Names** | Up to five contacts at the front of the queue, with their company |
-| **Tooltip** | Hover the card to see what it counts and its daily limit |
+| **Connection requests** | LinkedIn invites that wait to go out, plus the new people the run takes on and invites itself. |
+| **First messages** | Emails and LinkedIn messages that are approved, not sent yet, and not held back. A LinkedIn message also needs its invite to have gone out. On a seat without approval, the drafts the run writes and sends itself count too. |
+| **Follow-ups** | Emails and LinkedIn messages whose next follow-up is due, with the follow-up cap not reached, no reply, and no closed thread. |
 
-**Example:** If 35 contacts are ready for outreach but the daily limit is 20, the card shows 20 and **15 more queued (capped)**. Those 15 stay in the queue for a later run.
+Each number is capped by the daily limits. With [**Admin view**](/getting-started/dashboard#admin-view) on, admins also see who waits behind it, and **Email follow-ups** and **LinkedIn follow-ups** as two rows.
+
+**Example:** If 35 first messages are ready but the daily limits add up to 20, the card shows 20, and in **Admin view** also **15 waiting**. Those 15 stay in the queue for a later run.
+
+To see the people behind the numbers, open **Messages → Next to send** for first messages, or the stage tabs on **Prospects**. [**Activity**](/operate/activity-and-troubleshooting#see-how-your-agent-works) shows each step of one seat's run, for example **Next run takes on up to 12 people** under **New people**.
 
 <Note>
   The queue is a forecast, not a guarantee that every action will succeed. Account state, source data, reply checks, or platform responses can still cause individual items to be safely skipped during the run. Limits count per day: if a run already went out today, a second run on the same day only uses what is left of each limit.
 </Note>
 
-## The five queue cards
+## What the forecast takes into account
 
-| Card | A contact is ready when… |
-| --- | --- |
-| **New Prospects** | The contact has an owner, meets the minimum ICP score, has a first name, a last name, a job title, and an email address, a LinkedIn profile, or a company website, has not entered the pipeline yet, and its company has no deal stage. With LinkedIn on, the card also counts prospects waiting for their LinkedIn invite. |
-| **Message** | Research is complete and the prospect still needs a first message on a channel its seat can send. |
-| **Outreach** | An email or LinkedIn message is approved, not sent yet, and not held back. A LinkedIn message also needs its invite to have gone out. |
-| **Follow-up Email** | An email was sent, the next follow-up is due, the follow-up cap is not reached, and there is no reply or closed thread. |
-| **Follow-up LinkedIn** | A LinkedIn message was sent, the follow-up is due, the cap is not reached, and neither channel has recorded a reply. |
+Emails go out over the working day, by the next run at the latest; LinkedIn messages go in the next run. See [When emails go out](/configure/schedule-and-limits#when-emails-go-out).
 
-On **Outreach** and **Follow-up Email**, emails go out over the working day, by the next run at the latest; LinkedIn messages go in the next run. See [When emails go out](/configure/schedule-and-limits#when-emails-go-out).
+Only seats that can send on a channel count. A seat that is switched off or on a vacation pause is left out, and so is its share of the limit. For email, a seat with no working mailbox is left out too; for LinkedIn, a seat with no working LinkedIn login.
 
-**Outreach** and both follow-up cards count only seats that can send on that channel. A seat that is switched off or on a vacation pause is left out, and so is its share of the limit. For email, a seat with no working mailbox is left out too; for LinkedIn, a seat with no working LinkedIn login.
+A run takes on fewer new people when contacts are already waiting for an invite or a first email, so the backlog cannot grow faster than your seats can send. With approval on, drafts you approved do not count as waiting, so they do not hold back new people. Once more than a day's worth of drafts wait for your approval, the Sales Agent writes fewer new drafts, and at two days' worth it writes none; see [Review messages](/operate/review-messages#approval-on-or-off). New people for email slow down and stop with them. New people for LinkedIn invites do not: an invite needs no approval, so the run keeps taking on people for them, up to the seat's remaining invite limit minus those already waiting for their invite, while LinkedIn messages wait for you.
 
-**New Prospects** takes on fewer new people when contacts are already waiting for an invite or a first email, so the backlog cannot grow faster than your seats can send. With approval on, drafts you approved do not count as waiting, so they do not hold back new people. Once more than a day's worth of drafts wait for your approval, the Sales Agent writes fewer new drafts, and at two days' worth it writes none; see [Review messages](/operate/review-messages#approval-on-or-off). New people for email slow down and stop with them. New people for LinkedIn invites do not: an invite needs no approval, so **New Prospects** keeps counting people for them, up to the seat's remaining invite limit minus those already waiting for their invite, while LinkedIn messages wait for you. When LinkedIn is off, not connected, or paused on every seat, **New Prospects** counts only new contacts and **Follow-up LinkedIn** stays at 0.
+The numbers do not know two things. A contact held back on a public holiday still counts as ready that day (see [Public holidays](/configure/schedule-and-limits#public-holidays)), and a contact whose company already holds **Max Contacts per Company** people in outreach still counts until a place frees up.
 
-The cards do not know two things. A contact held back on a public holiday still counts as ready that day (see [Public holidays](/configure/schedule-and-limits#public-holidays)), and a contact whose company already holds **Max Contacts per Company** people in outreach still counts until a place frees up.
-
-Research and enrichment steps can occur between visible cards. They do not have a separate user-configurable queue tile.
+Research and enrichment happen between these steps and have no number of their own.
 
 ## Why a contact may not be ready
 
@@ -52,7 +45,7 @@ If a contact is absent from the queue, one of these conditions is holding it bac
 
 - Its ICP score falls below the pipeline threshold
 - It has no first name, last name, or job title, or no email address, LinkedIn profile, or company website
-- It has no active owner or no usable outreach channel
+- It has no active seat or no usable outreach channel
 - Its company already has a stage, such as **Meeting** or **Not interesting**, so colleagues are not taken on
 - It is parked because it may no longer work at the company
 - Research or enrichment data is still missing

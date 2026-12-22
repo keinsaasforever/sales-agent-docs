@@ -16,6 +16,7 @@ Das Menü links enthält **Start**, **Aufgaben**, **Unternehmen**, **Prospects**
 - Klappe das Menü mit **⌘B** (**Strg+B**) auf Symbole zusammen. Das Dashboard merkt sich deine Wahl.
 - Auf dem Smartphone öffnest du das Menü über den Button oben rechts. Es füllt den Bildschirm; du schließt es mit dem **X**.
 - **Support**, **Abmelden**, der Wechsel zwischen hellem und dunklem Design und das Sprachmenü liegen ganz unten. Siehe [Sprache](#sprache).
+- Admins finden dort auch den Schalter **Admin-Ansicht**. Er zeigt [mehr Details auf Start](#admin-ansicht).
 
 ### Einstellungen
 
@@ -23,50 +24,59 @@ Das Menü links enthält **Start**, **Aufgaben**, **Unternehmen**, **Prospects**
 
 **Zurück zum Dashboard** oben im Menü oder das **X** oben rechts bringt dich zurück zur Seite, von der du gekommen bist. Auf dem Smartphone enthält die Leiste oben eine Auswahl der Einstellungsseiten, die Suche, **Support** und das **X**.
 
-Ein Link zu **Zielgruppe**, **Signalkriterien** oder **Zeitplan** auf einer anderen Seite, zum Beispiel auf **Start** oder in einem Schritt von **Zur Pipeline hinzufügen**, öffnet diese Einstellungen in einem Panel über der Seite, auf der du bist. Schließe das Panel, um dort weiterzumachen; was du dort gewählt hast, ist noch da. Bei ungespeicherten Änderungen fragt das Panel vorher nach. Auf diesen drei Seiten bleibt der Speichern-Button unten stehen, solange du ungespeicherte Änderungen hast, mit **Änderungen verwerfen** daneben.
+Ein Link zu **Zielgruppe**, **Signalkriterien**, **Prompts** oder **Zeitplan** auf einer anderen Seite, zum Beispiel auf **Start** oder in einem Schritt von **Zur Pipeline hinzufügen**, öffnet diese Einstellungen in einem Panel über der Seite, auf der du bist. Schließe das Panel, um dort weiterzumachen; was du dort gewählt hast, ist noch da. Bei ungespeicherten Änderungen fragt das Panel vorher nach. Auf diesen Seiten bleibt der Speichern-Button unten stehen, solange du ungespeicherte Änderungen hast, mit **Änderungen verwerfen** daneben.
 
 ## Start
 
-**Start** beginnt mit einer Zusammenfassung dessen, was dein Agent erledigt hat und was du tun musst.
+**Start** zeigt, was dein Outreach gebracht hat, was dich braucht und was dein Agent als Nächstes tut.
 
 <Steps>
   <Step title="Warnungen">
-    Eine Leiste steht am oberen Rand jeder Seite und zeigt jeweils einen Hinweis, den dringendsten zuerst: **Agent pausiert — Zahlung fehlgeschlagen.**, dann **Keine Credits mehr**, dann **LinkedIn ist pausiert**, **Outlook ist getrennt** und **E-Mail-Versand pausiert** (je einer pro Seat oder Postfach), dann **Credits werden knapp** oder **Anreicherung ist pausiert**. Wo keinsaas deinen Workspace per Vertrag abrechnet, sehen Admins außerdem **Euer Vertrag läuft am [Datum] aus** ab 14 Tagen vor dem Ende, nach **Keine Credits mehr**, und **Euer Vertrag ist am [Datum] ausgelaufen** mit **Das Outreach ist pausiert.**, sobald das Datum vorbei ist, vor **Keine Credits mehr**; siehe [Dein Outreach-Plan](/de/safety/credits#wenn-du-per-vertrag-zahlst). Die Leiste hat die Farbe des Hinweises, den sie zeigt: orange, gelb bei **Credits werden knapp** und **Anreicherung ist pausiert** und rot bei **Keine Credits mehr**. Bremst etwas außerhalb unserer Kontrolle deinen Agenten, sagt die Leiste das in einem Satz, mit **Weiterlesen** für die Details, und der Hinweis verschwindet von selbst. Bei mehreren Hinweisen steht dort zum Beispiel **1 von 3**; mit den Pfeilen blätterst du durch. Jeder Hinweis hat einen Button zur Lösung, etwa **LinkedIn erneut verbinden**, **Outlook erneut verbinden**, **Optionen ansehen**, **Zahlung aktualisieren** oder **Plan ansehen**. Bei Credits erhalten Admins **Jetzt aufladen**, Mitglieder lesen **Bitte deinen Admin, Credits aufzuladen**. Die Leiste bleibt bei einer kurzen Zeile; unter **Einstellungen → Konto** und in den Aufgabenkarten steht der volle Text.
+    Eine Leiste steht am oberen Rand jeder Seite und zeigt jeweils einen Hinweis, den dringendsten zuerst: **Agent pausiert — Zahlung fehlgeschlagen.**, dann **Keine Credits mehr**, dann **LinkedIn ist pausiert**, **Outlook ist getrennt** und **E-Mail-Versand pausiert** (je einer pro Seat oder Postfach), dann **Credits werden knapp** oder **Anreicherung ist pausiert**. Wo keinsaas deinen Workspace per Vertrag abrechnet, sehen Admins außerdem **Euer Vertrag läuft am [Datum] aus** ab 14 Tagen vor dem Ende, nach **Keine Credits mehr**, und **Euer Vertrag ist am [Datum] ausgelaufen** mit **Das Outreach ist pausiert.**, sobald das Datum vorbei ist, vor **Keine Credits mehr**; siehe [Dein Outreach-Plan](/de/safety/credits#wenn-du-per-vertrag-zahlst). Die Leiste hat die Farbe des Hinweises, den sie zeigt: orange, gelb bei **Credits werden knapp** und **Anreicherung ist pausiert** und rot bei **Keine Credits mehr**. Bremst etwas außerhalb unserer Kontrolle deinen Agenten, sagt die Leiste das in einem Satz, mit **Weiterlesen** für die Details, und der Hinweis verschwindet von selbst. Bei mehreren Hinweisen steht dort zum Beispiel **1 von 3**; mit den Pfeilen blätterst du durch. Jeder Hinweis hat einen Button zur Lösung, etwa **LinkedIn erneut verbinden**, **Outlook erneut verbinden**, **Optionen ansehen**, **Zahlung aktualisieren** oder **Plan ansehen**. Bei Credits erhalten Admins **Jetzt aufladen**, Mitglieder lesen **Bitte deinen Admin, Credits aufzuladen**. Die Leiste bleibt bei einer kurzen Zeile; unter **Einstellungen → Konto** und **Aufgaben** steht der volle Text.
   </Step>
-  <Step title="Aktivitätskarten">
-    Sieben Karten zählen **Gefundene Signale**, **Gefundene Kontakte**, **Angefragt**, **Angenommen**, **Angeschrieben**, **Nachgefasst** und **Geantwortet** für **Letzte 24 Stunden**, **Letzte 7 Tage** oder **Letzte 30 Tage**. Personen zählen einmal, auch wenn sie über beide Kanäle erreicht wurden.
+  <Step title="Ergebnisse">
+    Vier Zahlen fassen dein Outreach zusammen: **Leute erreicht**, also wer die erste E-Mail oder LinkedIn-Nachricht bekommen hat, **Antworten**, **Positive Antworten** und **Termine**, die Unternehmen mit einem ersten Termin. Eine Person zählt einmal, auch wenn sie über beide Kanäle erreicht wurde, und der Termin eines Unternehmens zählt einmal. Eine Zeile unter der Zahl setzt sie ins Verhältnis, etwa **7,3 % der Erreichten**.
 
-    Jede Karte zeigt die Veränderung gegenüber einem früheren Zeitraum: den vorherigen 7 oder 30 Tagen, bei **Letzte 24 Stunden** denselben 24 Stunden eine Woche zuvor, weil Outreach an Werktagen läuft. Fahre mit der Maus über den Prozentwert, um den früheren Wert zu sehen. Liegt der frühere Wert unter 5, erscheint kein Prozentwert.
-  </Step>
-  <Step title="Jobs und Nächster Durchlauf">
-    Eine Zeile pro Job zeigt, was läuft: zuerst **Pipeline**, dann deine automatische Suche (**Personen bei meinen Unternehmen** oder, für neue Unternehmen, ein Titel wie **Neue Unternehmen aus deiner Zielgruppe** mit **Bis zu N neue Personen pro Tag**), **Sales-Navigator-Import**, **Beobachte deine Unternehmen**, **Interesse an eurem Unternehmen** und **Neue Unternehmen aus Signalen**, jeweils sobald sie eingerichtet oder eingeschaltet sind. Ein Punkt blinkt grün, solange der Job läuft, bleibt grün, solange er eingeschaltet ist, und ist grau, wenn er ausgeschaltet ist. Eine Zeile zeigt den Zeitplan in Worten und einen Countdown bis zum nächsten Lauf, etwa **in 2 h 15 min**, oder **Aus**. Der Sales-Navigator-Import und **Interesse an eurem Unternehmen** haben keine eigene Uhrzeit: Ihre Zeile lautet **Startet mit deiner täglichen Pipeline**. Läuft ein Job gerade, steht dort **Läuft**.
+    Den Zeitraum wählst du neben dem Titel: **Letzte 24 Stunden**, **Letzte 7 Tage**, **Letzte 30 Tage**, alles seit dem 7. Oktober 2026 oder **Eigener Zeitraum…** mit einem Kalender. Jede Zahl zeigt ihre Veränderung gegenüber dem Zeitraum davor, bei **Letzte 24 Stunden** gegenüber denselben 24 Stunden eine Woche zuvor, weil Outreach an Werktagen läuft. Fahre mit der Maus über den Prozentwert, um den früheren Wert zu sehen. Liegt der frühere Wert unter 5, erscheint kein Prozentwert.
 
-    Wähle eine Zeile, um ihre Einstellungen zu öffnen. **Pipeline** öffnet **Einstellungen → Zeitplan**, und jede andere Zeile öffnet ihre Karte unter [**Meine Jobs**](/de/configure/add-prospects#jobs-von-selbst-laufen-lassen); **Sales-Navigator-Import** tut das für Admins. Schalter und Buttons in einer Zeile behalten ihre eigene Aktion. **Sieh dir an, wie alles läuft** unter den Zeilen öffnet [Aktivität](/de/operate/activity-and-troubleshooting).
+    In einem Workspace, der nur sucht, zählt **Ergebnisse** stattdessen **Gefundene Unternehmen**, **Gefundene Kontakte** und, wo Signale an sind, **Gefundene Signale**.
+  </Step>
+  <Step title="Braucht dich">
+    Deine ersten drei offenen Aufgaben, jede mit einem Button: Fragen von keinsaas, freizugebende Nachrichten, Gespräche, die dich brauchen (**Zu den Gesprächen** öffnet sie unter **Nachrichten → Geantwortet**), Prospects, deren [Wiedervorlage](/de/operate/replies-and-handoff#wiedervorlage-setzen) erreicht ist, und Prospects und Unternehmen, die du anrufen kannst. **Alle … Aufgaben →** öffnet [**Aufgaben**](#aufgaben) mit dem Rest. Eine Aufgabe bleibt, bis die Arbeit dahinter erledigt ist, nicht bis du sie gelesen hast.
 
-    - **Pipeline**: Der Schalter **Zeitplan ein- oder ausschalten** schaltet den Zeitplan deines Seats ein oder aus. **Jetzt starten** (Play-Symbol) startet die Pipeline für deine eigenen Seats, **Stoppen** erscheint, solange sie läuft, und der Pfeil öffnet **Erweitert**. Siehe [Pipeline ausführen](/de/operate/run-the-pipeline).
-    - Die automatische Suche und **Sales-Navigator-Import**: Admins schalten sie hier ein oder aus, Mitglieder sehen den Schalter, können ihn aber nicht ändern. Siehe [Prospects hinzufügen](/de/configure/add-prospects#jobs-von-selbst-laufen-lassen).
-    - **Beobachte deine Unternehmen**, **Interesse an eurem Unternehmen** und **Neue Unternehmen aus Signalen** haben hier keinen Schalter. Admins schalten sie unter **Meine Jobs** ein oder aus; siehe [Signalsuchen unter Meine Jobs](/de/configure/icp-and-scoring#signalsuchen-unter-meine-jobs).
+    Während deiner ersten Einrichtung steht die Liste **Erste Schritte** ganz oben, eine pro Seat, mit **Live gehen**, sobald der Seat bereit ist; siehe [Quickstart](/de/getting-started/quickstart).
+  </Step>
+  <Step title="Agent">
+    Wann dein Agent als Nächstes läuft und was dieser Durchlauf sendet: **Kontaktanfragen**, **Erstnachrichten** und **Follow-ups**. Was die Zahlen zählen, steht unter [Nächster Durchlauf](/de/operate/next-run-queue). Der Status lautet **Läuft nach Plan**, **Läuft**, **Pausiert** oder **Aus**. Ein Klick auf den oberen Teil der Karte öffnet **Einstellungen → Zeitplan**.
 
-    Eine Zeile sagt, warum ein Job nicht läuft, zum Beispiel **Läuft nicht in einem Demo-Konto**, **Startet, sobald das Outreach aktiv ist.**, **Pausiert bis** mit einem Datum während einer [Urlaubspause](/de/configure/schedule-and-limits#urlaubspause-einlegen) oder **Kein aktiver Seat**. Bis der Seat live geht, zeigt die Zeile **Pipeline** **Das Outreach startet, sobald dieser Seat live geht.** Die Karten unter **Nächster Durchlauf** zeigen die bereitstehende Arbeit je Schritt; siehe [Nächster Durchlauf](/de/operate/next-run-queue).
+    **Jetzt ausführen** startet die Pipeline für deine eigenen Seats, und solange sie läuft, steht dort **Stoppen**; siehe [Pipeline ausführen](/de/operate/run-the-pipeline). Kann nichts laufen, sagt die Karte, warum, zum Beispiel **Pausiert bis** mit einem Datum während einer [Urlaubspause](/de/configure/schedule-and-limits#urlaubspause-einlegen), **Startet, sobald das Outreach aktiv ist.** oder ohne Zeitplan **Nur, wenn du auf „Jetzt ausführen“ klickst**.
+
+    **Neue Leute finden** zeigt, wie viele deiner automatischen Jobs an sind, und öffnet [**Meine Jobs**](/de/configure/add-prospects#jobs-von-selbst-laufen-lassen), wo Admins sie ein- oder ausschalten. In einem Workspace, der nur sucht, zeigt die Karte stattdessen **Nächste Suche**.
   </Step>
-  <Step title="Einstellungen auf einen Blick">
-    **Credits**, **Zeitplan**, **Tageslimits** und **Freigabe** zeigen die aktuelle Einstellung. Wähle eine Karte, um die passende Einstellung zu öffnen; die Karte **Credits** öffnet **Einstellungen → Abrechnung** nur für Admins.
+  <Step title="Zuletzt">
+    Die letzten fünf Ereignisse: Antworten, angenommene Anfragen, Termine, Durchläufe mit dem, was sie gesendet haben, und Suchen mit den gefundenen Personen. Ein Klick auf einen Namen öffnet die Person. Ein Durchlauf, der nichts gesendet hat, fehlt hier. **Alle Aktivitäten →** öffnet [**Aktivität**](/de/operate/activity-and-troubleshooting).
   </Step>
-  <Step title="Pipeline-Übersicht und Letzte Aktivität">
-    **Pipeline-Übersicht** zählt Prospects nach Phase; ein Klick auf eine Phase öffnet diese Liste. **Letzte Aktivität** listet die letzten fünf Runs.
-  </Step>
-  <Step title="Zu erledigen">
-    Eine Zeile pro Arbeitsliste: freizugebende Nachrichten, Gespräche, die dich brauchen (**Zu den Gesprächen** öffnet sie unter **Nachrichten → Geantwortet**), anzurufende Prospects und Prospects, deren [Wiedervorlage](/de/operate/replies-and-handoff#wiedervorlage-setzen) erreicht ist, mit **Liste öffnen**. Auch Fragen von keinsaas und Vorschläge zum LinkedIn-Warm-up erscheinen hier. Brauchen deine gespeicherten Sales-Navigator-Suchen oder **Interesse an eurem Unternehmen** ein LinkedIn-Konto mit Sales Navigator, das kein Seat hat, sehen Admins **Sales Navigator verbinden** mit **LinkedIn verbinden**. Die Erinnerung verschwindet, sobald ein Seat eines verbindet. Während deiner ersten Einrichtung steht hier auch die Liste **Erste Schritte**, eine pro Seat, mit **Live gehen**, sobald der Seat bereit ist; siehe [Quickstart](/de/getting-started/quickstart). Eine Zeile bleibt, bis die Arbeit dahinter erledigt ist, nicht bis du sie gelesen hast. **Alle anzeigen** öffnet **Aufgaben**.
+  <Step title="Pipeline">
+    Wie viele Prospects in welcher Phase sind. Die Zeilen sind die Tabs von **Prospects**: Ein Klick öffnet den Tab für dieselben Seats. Prospects, deren Outreach ohne Antwort endete, zählen hier nicht mit; du findest sie unter **Prospects**.
   </Step>
 </Steps>
 
-**Start** zeigt deine eigenen Seats. Ein Admin mit mehreren Seats kann **Start** auf einen Seat, **Meine Seats** oder **Alle Seats** umstellen. Die Karten unter **Nächster Durchlauf** und die Einstellungskarten umfassen immer alle Seats, die du sehen kannst.
+**Start** zeigt deine eigenen Seats. Ein Admin mit mehreren Seats kann **Start** auf einen Seat, **Meine Seats** oder **Alle Seats** umstellen, und jeder Block folgt der Auswahl. **Gefundene Unternehmen**, **Gefundene Kontakte** und **Gefundene Signale** zählen immer das ganze Konto, weil eine Person erst mit dem Eintritt in die Pipeline einen Seat hat.
+
+### Admin-Ansicht
+
+Admins können unten im Menü die **Admin-Ansicht** einschalten und sehen dann mehr Details auf **Start**. Sie ändert, wie viel du siehst, nie, wessen Seats: Das bestimmt die Seat-Auswahl. Der Browser merkt sich deine Wahl. Mitglieder haben den Schalter nicht.
+
+- **Ergebnisse** bekommt eine Zeile mit **Gefundene Signale**, **Gefundene Kontakte**, **Angefragt**, **Angenommen** und **Nachgefasst** für denselben Zeitraum.
+- **Braucht dich** erklärt jede Aufgabe und zeigt auch die Pflegeaufgaben: Unternehmen, die du prüfen sollst, wenige verbleibende Unternehmen für die Suche und E-Mail-Adressen, die auf deine Prüfung warten.
+- **Agent** zeigt, wer hinter jeder Zahl wartet, beide Arten von Follow-ups getrennt, jeden automatischen Job mit seinem nächsten Start oder dem Grund, warum er nicht läuft, und **Tageslimit**, **Freigabe** und **Zeitplan** der Seats. Ein Klick auf eine der drei Einstellungen öffnet sie.
+- **Zuletzt** bekommt unter jedem Eintrag eine Zeile, zum Beispiel mit dem Seat, dem Kanal und der Zahl der Follow-ups vor einer Antwort.
 
 ## Aufgaben
 
 **Aufgaben** ist die vollständige Übersicht darüber, was du tun musst und was daraus wurde:
 
-- **Offen**: alle offenen Aufgaben sowie die Fragen, die keinsaas dir gestellt hat.
+- **Offen**: alle offenen Aufgaben sowie die Fragen, die keinsaas dir gestellt hat. Auch Vorschläge zum LinkedIn-Warm-up stehen hier. Brauchen deine gespeicherten Sales-Navigator-Suchen oder **Interesse an eurem Unternehmen** ein LinkedIn-Konto mit Sales Navigator, das kein Seat hat, sehen Admins **Sales Navigator verbinden** mit **LinkedIn verbinden**. Die Erinnerung verschwindet, sobald ein Seat eines verbindet.
 - **In Bearbeitung**: beantwortete Fragen, die keinsaas gerade in deinen Agenten einarbeitet.
 - **Abgeschlossen**: Fragen, die keinsaas abgeschlossen hat, mit einer Notiz, was umgesetzt wurde. Eine Antwort öffnet die Frage erneut.
 - **Letzte Durchläufe**: Suchen, Importe und Anreicherungen der letzten sieben Tage.

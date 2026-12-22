@@ -70,14 +70,14 @@ Die Limits gelten pro Seat und Kalendertag. Die Karte **Tageslimits** gruppiert 
 | E-Mail | **Neue Personen pro Tag** | Gesendete erste E-Mails. |
 | E-Mail | **Follow-ups pro Tag** | E-Mail-Follow-ups, wenn eine E-Mail unbeantwortet bleibt. Der Wert kann nicht 0 sein, weil derselbe Schritt Antworten und Bounces erkennt. Für keine E-Mail-Follow-ups setze stattdessen **E-Mail-Follow-ups** auf 0. |
 
-Ist der Kanal **Nur E-Mail**, sind die LinkedIn-Limits ausgeblendet, und bei **Nur LinkedIn** sind die **E-Mail**-Limits und die E-Mail-Zeilen unter **Auf einen Blick** ausgeblendet. Pro Tag gelangen höchstens so viele neue Personen in die Pipeline, wie der höhere der beiden **Neue Personen pro Tag**-Werte erlaubt, denn LinkedIn und E-Mail erreichen dieselben Personen. Personen, die noch auf ihre erste Nachricht warten, zählen mit; ein Lauf füllt die Pipeline also auf, statt sie wachsen zu lassen. Die **Nächster Durchlauf**-Anzahl ist der kleinere Wert aus geeigneten Kontakten und relevantem Tageslimit. Weitere Kontakte bleiben in der Queue.
+Ist der Kanal **Nur E-Mail**, sind die LinkedIn-Limits ausgeblendet, und bei **Nur LinkedIn** sind die **E-Mail**-Limits und die E-Mail-Zeilen unter **Auf einen Blick** ausgeblendet. Pro Tag gelangen höchstens so viele neue Personen in die Pipeline, wie der höhere der beiden **Neue Personen pro Tag**-Werte erlaubt, denn LinkedIn und E-Mail erreichen dieselben Personen. Personen, die noch auf ihre erste Nachricht warten, zählen mit; ein Lauf füllt die Pipeline also auf, statt sie wachsen zu lassen. Die Zahlen auf der Karte **Agent** auf **Start** sind jeweils der kleinere Wert aus dem, was bereitsteht, und dem relevanten Tageslimit. Weitere Kontakte bleiben in der Queue.
 
 Bei **Zuerst LinkedIn** lassen mehr neue Personen per E-Mail als per Kontaktanfrage die zusätzlichen nur eine Woche warten; danach bekommen sie eine E-Mail ohne Kontaktanfrage. LinkedIn-Nachrichten und LinkedIn-Follow-ups teilen sich das Nachrichtenkontingent von LinkedIn. Follow-ups beginnen einige Werktage nach der ersten Nachricht, daher sendet ein neuer Seat in seiner ersten Woche weniger als diese Zahlen. Ein Lauf endet, wenn die Mengen erreicht sind, nicht zu einer festen Uhrzeit.
 
 Beginne niedrig und erhöhe die Limits über die ersten Wochen:
 
 - **LinkedIn** wärmt sich ab der ersten Einladung des Seats auf: etwa 3 pro Tag (15 pro Woche) in Woche 1, 10 pro Tag (50 pro Woche) ab Woche 2 und bis zu 20 pro Tag ab Woche 4. Nach dem Warm-up bleiben Free- und Premium-Konten bei 50 pro Woche (etwa 10 pro Tag), und Sales Navigator geht auf etwa 100 pro Woche. Läuft ein Seat an mehr als fünf Tagen pro Woche, verteilt sich die Wochenzahl dünner. Nach 30 Tagen ohne Einladung beginnt das Warm-up von vorn. Trage den **Social Selling Index (SSI)** des Seats aus Sales Navigator ein, um besser einzuschätzen, wie hoch er gehen kann.
-- **E-Mail** richtet sich nach dem gewählten Postfachstatus: **Neues Postfach** (etwa 3 pro Tag, 15 pro Woche), **Etwas Versandhistorie** (etwa 10 pro Tag, 50 pro Woche) oder **Postfach aufgewärmt** (kein Warm-up-Limit). Die Limits gelten pro Seat: Zwei Seats, die sich ein Postfach teilen, senden doppelt so viel daraus.
+- **E-Mail** richtet sich nach dem gewählten Postfachstatus: **Neues Postfach** (etwa 5 pro Tag, 25 pro Woche), **Etwas Versandhistorie** (etwa 10 pro Tag, 50 pro Woche) oder **Postfach aufgewärmt** (kein Warm-up-Limit). Die Limits gelten pro Seat: Zwei Seats, die sich ein Postfach teilen, senden doppelt so viel daraus.
 
 Daneben hat die Gruppe **E-Mail** einen **Domain-Check**: einen Link zu MxToolbox, wo du deine Domain nachschlägst, **Find Problems** wählst und den Bericht an die Person schickst, die eure Domain verwaltet. Derselbe Hinweis steht im Einrichtungsassistenten, damit auch anderswo eingerichtete Seats ihn sehen.
 
@@ -105,17 +105,19 @@ Die Karte **Gesendet pro Tag** zeigt, wie viel die geplanten Läufe an jedem Woc
 
 Der Sales Agent hält die Ansprache einer Person an ihrem gesetzlichen Feiertag zurück: eine erste E-Mail, eine Kontaktanfrage, eine LinkedIn-Nachricht und beide Arten von Follow-up. Es gibt nichts einzuschalten.
 
-- Es gelten die Feiertage des Landes der Person. Das Land stammt aus ihrem Standort oder, wenn der Standort keines nennt, aus dem **Land** des Kontakts. Nennt der Standort eine Region, etwa Bayern, zählen auch deren Feiertage; sonst zählen die bundesweiten. Ist kein Land bekannt, geht die Ansprache wie gewohnt raus.
+- Es gelten die Feiertage des Landes der Person. Das Land stammt aus ihrem Standort oder, wenn der Standort keines nennt, aus dem **Land** des Kontakts. Nennt der Standort eine Region, etwa Bayern, zählen auch deren Feiertage; sonst zählen die bundesweiten. Ist kein Land bekannt, werden nur die beiden folgenden Tage zurückgehalten.
+- Am 24. und 31. Dezember geht an niemanden etwas raus, egal in welchem Land.
 - Ein zurückgehaltener Kontakt wird nicht übersprungen oder vergessen. Er bleibt in der Reihe und geht mit dem nächsten Durchlauf an einem Tag raus, der für diese Person kein Feiertag ist. Er verbraucht das Tageslimit nicht: Der nächste Kontakt in der Reihe nimmt den Platz. Ein Seat, der in mehrere Länder schreibt, kann an einem Tag, an dem der Feiertag eines Landes viele Kontakte zurückhält, trotzdem weniger als sein Limit senden.
 - Antworten werden an einem Feiertag weiter gelesen, und alte Kontaktanfragen werden weiter zurückgezogen.
-- Maßgeblich ist das Datum in Berlin, egal in welchem Land die Person sitzt. Die Vorschau unter **Nächster Durchlauf** kennt keine Feiertage und kann einen Kontakt, der an diesem Tag zurückgehalten wird, trotzdem mitzählen.
+- Maßgeblich ist das Datum in Berlin, egal in welchem Land die Person sitzt. Die [Vorschau auf den nächsten Durchlauf](/de/operate/next-run-queue) kennt keine Feiertage und kann einen Kontakt, der an diesem Tag zurückgehalten wird, trotzdem mitzählen.
+- Für Terminvorschläge gelten dieselben Tage: Die freien Zeiten, die ein Prospect angeboten bekommt, lassen die Feiertage an seinem Ort und am Ort deines Seats aus.
 
 ## Urlaubspause einlegen
 
 Um einen Seat anzuhalten, während seine Person weg ist, trage in der Karte **Urlaubspause** **Von** und **Bis** ein und speichere. Beide Tage zählen mit, in der Zeitzone des Seats. Jeder Seat hat seine eigene Pause.
 
 - In dieser Zeit geht vom Seat nichts raus: keine ersten Nachrichten, keine Kontaktanfragen, keine Follow-ups. Antworten kommen weiter an.
-- **Jetzt starten** startet einen pausierten Seat nicht, und die Zeile **Pipeline** auf **Start** zeigt **Pausiert bis** mit dem letzten Tag.
+- **Jetzt starten** startet einen pausierten Seat nicht, und die Karte **Agent** auf **Start** zeigt **Pausiert bis** mit dem letzten Tag.
 - **Such-Jobs auch pausieren** ist standardmäßig an und pausiert auch die Such-Jobs des Seats. Deine automatische Suche pausiert nur, solange jeder aktive Seat seine Suchen pausiert.
 - Die Karte zeigt vor der Pause **Pausiert vom … bis …**, währenddessen **Pausiert bis …** und danach **Beendet am …**. Der Seat läuft danach von selbst weiter. **Pause entfernen** löscht beide Daten.
 
@@ -158,9 +160,8 @@ Eine Antwort auf einem Kanal stoppt automatisierte Follow-ups auf beiden Kanäle
 
 Wähle **Zeitplan speichern**. Ein Speichern gilt für alle Seats und die gemeinsamen Einstellungen, die du geändert hast. Solange du ungespeicherte Änderungen hast, bleibt die Speicherleiste am unteren Bildschirmrand, mit **Änderungen verwerfen** daneben, was alle zurücksetzt. Kehre dann zu **Start** zurück und prüfe:
 
-- **Zeitplan** zeigt für die vorgesehenen Seats **Aktiv**
-- **Tageslimits** zeigt die erwarteten neuen Personen pro Tag für LinkedIn und E-Mail
-- **Freigabe** zeigt den vorgesehenen Versandmodus
-- **Nächster Durchlauf** spiegelt die erwarteten Obergrenzen wider
+- Die Karte **Agent** zeigt **Läuft nach Plan** und den nächsten Lauf zur erwarteten Zeit
+- Ihre Zahlen passen zu den Limits, die du gesetzt hast
+- In der **Admin-Ansicht** zeigen **Tageslimit**, **Freigabe** und **Zeitplan**, was du eingestellt hast
 
 Wenn der Zeitplan deaktiviert ist, bleibt **Jetzt starten** für manuelle Läufe verfügbar.

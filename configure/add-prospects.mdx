@@ -23,7 +23,7 @@ Open **Add to Pipeline** to supply the Sales Agent with contacts. You can add Sa
 
 Four tiles sit above the cards, so you see the situation before you pick a way in:
 
-- **Companies to search**: the companies with an owner seat that were never searched, hold nobody the pipeline could take yet (a person with a name, a job title, and a way to reach them), and whose **Company Fit** is at or above your **Pipeline ICP threshold** or not scored yet. The tile turns amber, then red, as they run low.
+- **Companies to search**: the companies with a seat that were never searched, hold nobody the pipeline could take yet (a person with a name, a job title, and a way to reach them), and whose **Company Fit** is at or above your **Pipeline ICP threshold** or not scored yet. The tile turns amber, then red, as they run low.
 - **Waiting for outreach**: people found but not contacted yet.
 - **Found in 30 days**: the people your searches found in the last 30 days.
 - **Credits**: your balance.
@@ -95,8 +95,8 @@ The fields you can map:
 
 | File lists | Fields |
 | --- | --- |
-| **People** | **First name**, **Last name**, **Full name**, **Job title**, **Headline**, **About**, **Person location**, **Country**, **Language**, **Email**, **LinkedIn profile**, **LinkedIn member id**, **Sales Navigator link**, **Company name**, **Website**, **Company LinkedIn page**, **Headquarters**, **Company postal code**, **Industry**, **Employees**, **Owner** |
-| **Companies** | **Company name**, **Website**, **Company LinkedIn page**, **Headquarters**, **Company postal code**, **Country**, **Industry**, **Employees**, **Description**, **Owner** |
+| **People** | **First name**, **Last name**, **Full name**, **Job title**, **Headline**, **About**, **Person location**, **Country**, **Language**, **Email**, **LinkedIn profile**, **LinkedIn member id**, **Sales Navigator link**, **Company name**, **Website**, **Company LinkedIn page**, **Headquarters**, **Company postal code**, **Industry**, **Employees**, **Seat** |
+| **Companies** | **Company name**, **Website**, **Company LinkedIn page**, **Headquarters**, **Company postal code**, **Country**, **Industry**, **Employees**, **Description**, **Seat** |
 
 **About** is the person's LinkedIn About text; a Sales Navigator export's `summary` column fills it.
 
@@ -112,9 +112,9 @@ Every row needs a LinkedIn profile URL, or a person's name together with the com
 
 Every row needs a company name or a website. The import adds the companies and charges no credits. It does not look for people. When the import finishes, select **Search people** to open [**Search our database**](#search-at-your-companies) with the new companies ticked; the ones you already searched or that already have contacts are left unticked. Or leave it: when an admin has switched on the automatic search, it reaches them too, by **Company Fit**. A company without a website is added, but nobody is searched there yet, because people are found through a company's website. A company that is already in the dashboard is matched, and only its empty fields are filled.
 
-### Owner and result
+### Seat and result
 
-Every row must also have an owner. Provide an `owner` column with each seat's owner key, or select a seat during the import step. The seat you assign also becomes the owner of the related company record and determines which connected accounts handle outreach.
+Every row also needs a seat. Add a `seat` column (`owner` works too) with the seat's name or its owner key, or pick a seat during the import step. Rows without a value, or with one that matches none of your seats, use the seat you picked, and so does a name that two seats share. The seat applies to the company too and determines which connected accounts handle outreach.
 
 For people, the result shows how many contacts were inserted, how many were **Already there**, and how many were skipped, for example because the company is on your blacklist. For companies, it shows how many were added, were already there, are on your blocked list, or have no website. Contacts outside your targeting filters are added without a seat, so no outreach starts for them.
 
@@ -150,7 +150,7 @@ The search has five steps. A step opens once you confirm the one before it, and 
 - **Public lists**: published lists that match your Targeting, such as an association's members, a fair's exhibitors, a register, or a directory. The Sales Agent uses them when it finds one for your Targeting. Only new companies that fit are added and charged, at 0.1 credits per company added; one already on your list or not a fit costs nothing. If the lists cannot be read, nothing is charged.
 - **Company databases**: 0.1–0.25 credits per company found, once. A company already on your list or not a fit can still be charged; only new companies that fit are added.
 
-The search looks for Tier 1 titles first and Tier 2 titles only where no Tier 1 contact was found, and applies your locations, filters, and the **Max Contacts per Company** cap. Every company needs an owner seat; companies without one are skipped, and the step says so. Contacts outside your filters are kept without a seat.
+The search looks for Tier 1 titles first and Tier 2 titles only where no Tier 1 contact was found, and applies your locations, filters, and the **Max Contacts per Company** cap. Every company needs a seat; companies without one are skipped, and the step says so. Contacts outside your filters are kept without a seat.
 
 <Warning>
   Search results can consume credits even when a returned candidate later fails granular ideal customer profile (ICP) filters or is removed as a duplicate. Review a small sample before running a large search.
@@ -165,7 +165,7 @@ The search looks for Tier 1 titles first and Tier 2 titles only where no Tier 1 
 - **Sales Navigator import**: for admins; see [Import from Sales Navigator every day](#import-from-sales-navigator-every-day).
 - **Done once**: the searches you started by hand in the last 30 days, running ones first. **Every run in Activity** opens the full history.
 
-Only admins switch, edit, or delete a job. Members see the cards read-only. The job rows on **Home** open the matching card; see [Dashboard tour](/getting-started/dashboard).
+Only admins switch, edit, or delete a job. Members see the cards read-only. The **Agent** card on **Home** shows how many jobs are on, and lists them in [Admin view](/getting-started/dashboard#admin-view).
 
 ## Search on a schedule
 
@@ -183,7 +183,7 @@ On **My jobs**, the automatic search is the first card. The tag shows **On** or 
 
 It searches your next-best companies by **Company Fit** once every weekday. **Companies a day** (step 3) sets how many, at most 500, and step 5 reads, for example, **Searches 25 companies a day, about N credits a run, charged only for what we find.** Where signals are switched on for you, companies with a fresh signal go first; signals on your companies come from [**Watch your companies**](/configure/icp-and-scoring#watch-your-companies).
 
-Only companies with an owner seat and nobody the pipeline could take yet are searched, the ones the **Companies to search** tile counts, and only those whose **Company Fit** is at or above your **Pipeline ICP threshold** or not scored yet. With **Search companies that already have people** switched on under **Settings → Targeting**, a company that holds fewer people than your **Max Contacts per Company** is searched once too, up to that number.
+Only companies with a seat and nobody the pipeline could take yet are searched, the ones the **Companies to search** tile counts, and only those whose **Company Fit** is at or above your **Pipeline ICP threshold** or not scored yet. With **Search companies that already have people** switched on under **Settings → Targeting**, a company that holds fewer people than your **Max Contacts per Company** is searched once too, up to that number.
 
 The day's companies are split evenly over the seats that run on a schedule: one company per seat in turn, each seat's best **Company Fit** first. A seat that runs out of companies hands its turns to the others. The companies of an inactive seat are left out. So are those of a seat whose schedule is off, unless that seat works by phone: it has **Phone lookups per seat** switched on and the automatic search looks up phone numbers (step 4). A seat that only runs with **Run Now** gets no automatic search, and a single-seat account whose schedule is off searches nothing, unless its seat works by phone in this way. While none of your seats is live yet, for example before your first **Go live**, the search works for all your seats instead, and **Pause when** is what stops it.
 
@@ -233,13 +233,13 @@ Adding a contact does not guarantee immediate appearance in every queue. Before 
 1. **Company blacklist** — the company must not be blocked.
 2. **Targeting filters** — the contact must not fall outside your excluded titles, seniority levels, **People in**, **Headquarters in**, or company sizes.
 3. **Company match** — the contact's data must not point to another employer.
-4. **Owner and seat assignment** — the contact must be assigned to a seat. Contacts of a paused seat wait until the seat is switched back on.
+4. **Seat** — the contact must be assigned to a seat. Contacts of a paused seat wait until the seat is switched back on.
 5. **Pipeline ICP threshold** — the contact's score must meet or exceed the configured minimum.
 6. **Complete data and a way to reach them** — the contact needs a first name, a last name, and a job title, and an email address, a LinkedIn profile, or a company website, which the email lookup needs. Otherwise **Not in pipeline** reads **Missing job title or name** or **No email, LinkedIn or company website**. On a seat set to **LinkedIn only**, the contact also needs a LinkedIn profile URL; without one it reads **No LinkedIn URL, and this seat is set to LinkedIn only**.
 7. **Current status** — the contact must not already be active, stopped, or archived.
-8. **Room at the company** — a company holds at most **Max Contacts per Company** people in outreach at once, counted across all seats. A person who gets an outcome, or is archived, frees a place. A contact held back by this cap still reads **Queued**, and the **Next run** forecast still counts it, until a place frees up.
+8. **Room at the company** — a company holds at most **Max Contacts per Company** people in outreach at once, counted across all seats. A person who gets an outcome, or is archived, frees a place. A contact held back by this cap still reads **Queued**, and the [next run forecast](/operate/next-run-queue) still counts it, until a place frees up.
 9. **Daily limit headroom** — new people enter only within the seat's **New people per day** limits.
 
 Each night, **Contacts completed** fills in what it can for contacts held back by a missing job title, name, or way to reach them, at the companies of seats that run on a schedule. It reads the company's legal notice for job titles and the managers it names, and looks up company websites, LinkedIn profiles, and company LinkedIn pages. It shows in **Activity** with what it completed. A contact titled or added from the legal notice costs 0.25 credits, a job title from a LinkedIn profile 0.1 credits; see [Credits](/safety/credits#what-uses-credits).
 
-On **Prospects**, the **Contacts** tab shows waiting contacts as **Queued** and the rest as **Not in pipeline**; hover the badge to see why. The **Home → Next run** cards show every contact that is ready for the upcoming run. Learn how to [read the queue](/operate/next-run-queue).
+On **Prospects**, the **Contacts** tab shows waiting contacts as **Queued** and the rest as **Not in pipeline**; hover the badge to see why. The **Agent** card on **Home** shows how many people the upcoming run writes to. Learn how to [read the queue](/operate/next-run-queue).

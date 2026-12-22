@@ -4,46 +4,39 @@ description: "Verstehe, was für den nächsten Pipeline-Lauf bereitsteht und wie
 icon: "list-checks"
 ---
 
-Die Karten unter **Nächster Durchlauf** auf **Start** sagen voraus, welche Arbeit der nächste vollständige Pipeline-Lauf ausführen kann. Sie verwenden dieselben Eignungsregeln und Tageslimits wie die Pipeline.
+Die Karte **Agent** auf **Start** zeigt, wann dein Agent als Nächstes läuft und was dieser Durchlauf sendet. Die Zahlen folgen denselben Eignungsregeln und Tageslimits wie die Pipeline.
 
-Als Mitglied zeigen die Karten deine eigenen Seats. Als Admin zeigen sie alle aktiven Seats deines Kontos.
+Sie gelten für die Seats, die **Start** zeigt: deine eigenen oder, als Admin, den gewählten Seat, **Meine Seats** oder **Alle Seats**. Kann kein Seat senden, etwa vor dem ersten **Live gehen** oder nach dem Ende eines Plans, zeigt die Karte keine Zahlen und sagt, warum.
 
-## Queue-Karte lesen
+## Zahlen lesen
 
-Jede Karte zeigt:
-
-| Teil | Bedeutung |
+| Zeile | Was sie zählt |
 | --- | --- |
-| **Zahl** | Wie viele Kontakte der nächste Lauf in diesem Schritt bearbeitet: die bereiten Kontakte, begrenzt durch das Tageslimit |
-| **Fußzeile** | **N weitere in der Warteschlange (begrenzt)**, wenn mehr Kontakte bereit sind, als das Limit zulässt, **Alle bereitstehenden Kontakte werden verarbeitet** oder **Keine Kontakte bereit** |
-| **Namen** | Bis zu fünf Kontakte am Anfang der Queue, mit ihrem Unternehmen |
-| **Tooltip** | Fahre über die Karte, um zu sehen, was sie zählt und wie hoch ihr Tageslimit ist |
+| **Kontaktanfragen** | LinkedIn-Einladungen, die noch rausgehen müssen, plus die neuen Personen, die der Durchlauf aufnimmt und selbst einlädt. |
+| **Erstnachrichten** | E-Mails und LinkedIn-Nachrichten, die freigegeben, noch nicht gesendet und nicht zurückgehalten sind. Eine LinkedIn-Nachricht braucht außerdem eine bereits versendete Einladung. Bei einem Seat ohne Freigabe zählen auch die Entwürfe mit, die der Durchlauf selbst schreibt und sendet. |
+| **Follow-ups** | E-Mails und LinkedIn-Nachrichten, deren nächstes Follow-up fällig ist, solange das Maximum nicht erreicht ist und weder eine Antwort noch ein beendeter Thread vorliegt. |
 
-**Beispiel:** Sind 35 Kontakte für Outreach bereit und das Tageslimit liegt bei 20, zeigt die Karte 20 und **15 weitere in der Warteschlange (begrenzt)**. Diese 15 bleiben für einen späteren Lauf in der Queue.
+Jede Zahl ist durch die Tageslimits begrenzt. In der [**Admin-Ansicht**](/de/getting-started/dashboard#admin-ansicht) sehen Admins zusätzlich, wer dahinter wartet, und **E-Mail-Follow-ups** und **LinkedIn-Follow-ups** als zwei Zeilen.
+
+**Beispiel:** Sind 35 Erstnachrichten bereit und die Tageslimits ergeben zusammen 20, zeigt die Karte 20, in der **Admin-Ansicht** außerdem **15 warten**. Diese 15 bleiben für einen späteren Lauf in der Queue.
+
+Die Personen hinter den Zahlen findest du unter **Nachrichten → Als Nächstes im Versand** (Erstnachrichten) und in den Phasen-Tabs unter **Prospects**. [**Aktivität**](/de/operate/activity-and-troubleshooting#sehen-wie-dein-agent-arbeitet) zeigt jeden Schritt für einen Seat, zum Beispiel **Der nächste Durchlauf nimmt bis zu 12 Personen auf** unter **Neue Personen**.
 
 <Note>
   Die Queue ist eine Prognose und keine Garantie, dass jede Aktion gelingt. Kontozustand, Quelldaten, Antwortprüfungen oder Reaktionen externer Plattformen können noch dazu führen, dass ein Eintrag während des Laufs sicher übersprungen wird. Limits gelten pro Tag: Ist heute schon ein Lauf gelaufen, nutzt ein zweiter Lauf am selben Tag nur, was von jedem Limit übrig ist.
 </Note>
 
-## Die fünf Queue-Karten
+## Was die Prognose berücksichtigt
 
-| Karte | Bereit, wenn |
-| --- | --- |
-| **Neue Prospects** | Der Kontakt hat einen Owner, erreicht den Mindest-ICP-Score, hat Vorname, Nachname, Jobtitel und eine E-Mail-Adresse, ein LinkedIn-Profil oder eine Unternehmenswebsite, ist noch nicht in der Pipeline und sein Unternehmen hat keine Deal-Phase. Ist LinkedIn aktiv, zählt die Karte auch Prospects, die auf ihre LinkedIn-Einladung warten. |
-| **Nachricht** | Die Recherche ist abgeschlossen und der Prospect braucht noch eine Erstnachricht auf einem Kanal, den sein Seat senden kann. |
-| **Outreach** | Eine E-Mail oder LinkedIn-Nachricht ist freigegeben, noch nicht gesendet und wird nicht zurückgehalten. Eine LinkedIn-Nachricht braucht außerdem eine bereits versendete Einladung. |
-| **Follow-up-E-Mail** | Eine E-Mail wurde gesendet, das nächste Follow-up ist fällig, das Maximum ist nicht erreicht und es liegt weder eine Antwort noch ein beendeter Thread vor. |
-| **LinkedIn-Follow-up** | Eine LinkedIn-Nachricht wurde gesendet, das Follow-up ist fällig, das Maximum ist nicht erreicht und keiner der Kanäle hat eine Antwort. |
+E-Mails gehen über den Arbeitstag verteilt raus, spätestens bis zum nächsten Durchlauf; LinkedIn-Nachrichten werden im nächsten Durchlauf gesendet. Siehe [Wann E-Mails rausgehen](/de/configure/schedule-and-limits#wann-e-mails-rausgehen).
 
-Bei **Outreach** und **Follow-up-E-Mail** gehen E-Mails über den Arbeitstag verteilt raus, spätestens bis zum nächsten Durchlauf; LinkedIn-Nachrichten werden im nächsten Durchlauf gesendet. Siehe [Wann E-Mails rausgehen](/de/configure/schedule-and-limits#wann-e-mails-rausgehen).
+Es zählen nur Seats, die auf dem jeweiligen Kanal senden können. Ein Seat, der ausgeschaltet ist oder in einer Urlaubspause steckt, fällt heraus, ebenso sein Anteil am Limit. Bei E-Mail fällt auch ein Seat ohne funktionierendes Postfach heraus, bei LinkedIn ein Seat ohne funktionierende LinkedIn-Anmeldung.
 
-**Outreach** und beide Follow-up-Karten zählen nur Seats, die auf diesem Kanal senden können. Ein Seat, der ausgeschaltet ist oder in einer Urlaubspause steckt, fällt heraus, ebenso sein Anteil am Limit. Bei E-Mail fällt auch ein Seat ohne funktionierendes Postfach heraus, bei LinkedIn ein Seat ohne funktionierende LinkedIn-Anmeldung.
+Ein Durchlauf nimmt weniger neue Personen auf, wenn bereits Kontakte auf eine Einladung oder eine erste E-Mail warten. So wächst der Rückstau nicht schneller, als deine Seats senden können. Bei aktiver Freigabe zählen freigegebene Entwürfe nicht als wartend und bremsen daher keine neuen Personen. Warten Nachrichten für mehr als einen Tag auf deine Freigabe, schreibt der Sales Agent weniger neue Entwürfe, und bei zwei Tagen schreibt er keine mehr; siehe [Nachrichten prüfen](/de/operate/review-messages#freigabe-an-oder-aus). Neue Personen für E-Mail werden damit ebenfalls weniger und hören auf. Neue Personen für LinkedIn-Einladungen nicht: Eine Einladung braucht keine Freigabe, deshalb nimmt der Durchlauf weiter Personen dafür auf, bis zum verbleibenden Einladungslimit des Seats abzüglich derer, die schon auf ihre Einladung warten, auch wenn LinkedIn-Nachrichten auf dich warten.
 
-**Neue Prospects** nimmt weniger neue Personen auf, wenn bereits Kontakte auf eine Einladung oder eine erste E-Mail warten. So wächst der Rückstau nicht schneller, als deine Seats senden können. Bei aktiver Freigabe zählen freigegebene Entwürfe nicht als wartend und bremsen daher keine neuen Personen. Warten Nachrichten für mehr als einen Tag auf deine Freigabe, schreibt der Sales Agent weniger neue Entwürfe, und bei zwei Tagen schreibt er keine mehr; siehe [Nachrichten prüfen](/de/operate/review-messages#freigabe-an-oder-aus). Neue Personen für E-Mail werden damit ebenfalls weniger und hören auf. Neue Personen für LinkedIn-Einladungen nicht: Eine Einladung braucht keine Freigabe, deshalb zählt **Neue Prospects** weiter Personen dafür, bis zum verbleibenden Einladungslimit des Seats abzüglich derer, die schon auf ihre Einladung warten, auch wenn LinkedIn-Nachrichten auf dich warten. Ist LinkedIn auf allen Seats aus, nicht verbunden oder pausiert, zählt **Neue Prospects** nur neue Kontakte und **LinkedIn-Follow-up** bleibt bei 0.
+Zwei Dinge kennen die Zahlen nicht. Ein Kontakt, der an einem Feiertag zurückgehalten wird, zählt an diesem Tag trotzdem als bereit (siehe [Feiertage](/de/configure/schedule-and-limits#feiertage)), und ein Kontakt, dessen Unternehmen bereits **Max. Kontakte pro Unternehmen** Personen im Outreach hat, zählt weiter, bis ein Platz frei wird.
 
-Zwei Dinge kennen die Karten nicht. Ein Kontakt, der an einem Feiertag zurückgehalten wird, zählt an diesem Tag trotzdem als bereit (siehe [Feiertage](/de/configure/schedule-and-limits#feiertage)), und ein Kontakt, dessen Unternehmen bereits **Max. Kontakte pro Unternehmen** Personen im Outreach hat, zählt weiter, bis ein Platz frei wird.
-
-Recherche und Anreicherung können zwischen den sichtbaren Karten stattfinden. Sie haben keine eigene konfigurierbare Queue-Kachel.
+Recherche und Anreicherung laufen zwischen diesen Schritten und haben keine eigene Zahl.
 
 ## Warum ein Kontakt nicht bereit sein kann
 
@@ -51,7 +44,7 @@ Ein Kontakt kann zurückgehalten werden, weil:
 
 - sein ICP-Score unter dem Pipeline-Schwellenwert liegt
 - Vorname, Nachname oder Jobtitel fehlen oder es weder eine E-Mail-Adresse noch ein LinkedIn-Profil noch eine Unternehmenswebsite gibt
-- kein aktiver Owner oder nutzbarer Kanal vorhanden ist
+- er keinen aktiven Seat oder keinen nutzbaren Kanal hat
 - sein Unternehmen bereits eine Phase hat, etwa **Termin** oder **Nicht interessant**, und Kollegen deshalb nicht aufgenommen werden
 - er geparkt ist, weil er möglicherweise nicht mehr im Unternehmen arbeitet
 - Recherche oder Anreicherung noch fehlt

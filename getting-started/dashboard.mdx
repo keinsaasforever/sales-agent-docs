@@ -16,6 +16,7 @@ The menu on the left holds **Home**, **Tasks**, **Companies**, **Prospects**, **
 - Collapse the menu to icons with **⌘B** (**Ctrl+B**). The dashboard remembers your choice.
 - On a phone, open the menu with the button in the top-right corner. It fills the screen; close it with the **X**.
 - **Support**, **Sign out**, the light or dark theme switch, and the language menu sit at the bottom. See [Language](#language).
+- Admins also find the **Admin view** switch there. It shows [more detail on Home](#admin-view).
 
 ### Settings
 
@@ -23,50 +24,59 @@ The menu on the left holds **Home**, **Tasks**, **Companies**, **Prospects**, **
 
 **Back to dashboard** at the top of the menu, or the **X** at the top right, takes you back to the page you came from. On a phone, the bar at the top holds a picker of the settings pages, search, **Support**, and the **X**.
 
-A link to **Targeting**, **Signal criteria**, or **Schedule** from another page, for example from **Home** or a step in **Add to Pipeline**, opens those settings in a panel over the page you are on. Close the panel to go on where you were; what you picked there is still in place. With unsaved edits, the panel asks first. On these three pages, the save button stays at the bottom while you have unsaved edits, with **Discard changes** next to it.
+A link to **Targeting**, **Signal criteria**, **Prompts**, or **Schedule** from another page, for example from **Home** or a step in **Add to Pipeline**, opens those settings in a panel over the page you are on. Close the panel to go on where you were; what you picked there is still in place. With unsaved edits, the panel asks first. On these pages, the save button stays at the bottom while you have unsaved edits, with **Discard changes** next to it.
 
 ## Home
 
-Home opens with a summary of what your agent did and what needs you.
+Home shows what your outreach brought in, what needs you, and what your agent does next.
 
 <Steps>
   <Step title="Warnings">
-    One bar sits at the top of every page and shows one notice at a time, the most urgent first: **Agent paused — payment failed.**, then **Out of credits**, then **LinkedIn is paused**, **Outlook is disconnected**, and **Email sending paused** (one for each seat or mailbox), then **Credits running low** or **Enrichment is paused**. Where keinsaas bills your workspace by contract, admins also see **Your contract ends on [date]** from 14 days before the end, after **Out of credits**, and **Your contract ended on [date]**, with **Outreach is paused.**, ahead of **Out of credits** once it has passed; see [Your outreach plan](/safety/credits#if-you-pay-by-contract). The bar takes the color of the notice it shows: orange, yellow for **Credits running low** and **Enrichment is paused**, and red for **Out of credits**. When something outside our control holds up your agent, the bar says so in one sentence, with **Read more** for the details, and the notice goes away by itself. With more than one notice, a pager reads **1 of 3**; use the arrows to step through them. Each notice has one button to the fix, such as **Reconnect LinkedIn**, **Reconnect Outlook**, **See options**, **Update payment**, or **See your plan**. For credits, admins get **Top up now** and members read **Ask your admin to top up**. The bar keeps to one short line; **Settings → Account** and the to-do cards hold the full text.
+    One bar sits at the top of every page and shows one notice at a time, the most urgent first: **Agent paused — payment failed.**, then **Out of credits**, then **LinkedIn is paused**, **Outlook is disconnected**, and **Email sending paused** (one for each seat or mailbox), then **Credits running low** or **Enrichment is paused**. Where keinsaas bills your workspace by contract, admins also see **Your contract ends on [date]** from 14 days before the end, after **Out of credits**, and **Your contract ended on [date]**, with **Outreach is paused.**, ahead of **Out of credits** once it has passed; see [Your outreach plan](/safety/credits#if-you-pay-by-contract). The bar takes the color of the notice it shows: orange, yellow for **Credits running low** and **Enrichment is paused**, and red for **Out of credits**. When something outside our control holds up your agent, the bar says so in one sentence, with **Read more** for the details, and the notice goes away by itself. With more than one notice, a pager reads **1 of 3**; use the arrows to step through them. Each notice has one button to the fix, such as **Reconnect LinkedIn**, **Reconnect Outlook**, **See options**, **Update payment**, or **See your plan**. For credits, admins get **Top up now** and members read **Ask your admin to top up**. The bar keeps to one short line; **Settings → Account** and **Tasks** hold the full text.
   </Step>
-  <Step title="Activity cards">
-    Seven cards count **Signals found**, **Contacts found**, **Invited**, **Accepted**, **Messaged**, **Followed up**, and **Replied** for **Last 24 hours**, **Last 7 days**, or **Last 30 days**. People count once, even when they were reached on both channels.
+  <Step title="Results">
+    Four numbers sum up your outreach: **People reached**, who got their first email or LinkedIn message, **Replies**, **Positive replies**, and **Meetings**, the companies with a first meeting. A person counts once, even when they were reached on both channels, and a company's meeting counts once. Under a number, a line such as **7.3% of reached** puts it in relation.
 
-    Each card shows the change against an earlier span: the previous 7 or 30 days, or for **Last 24 hours** the same 24 hours one week earlier, because outreach runs on working days. Hover over the percentage to see the earlier count. No percentage appears when the earlier count is below 5.
-  </Step>
-  <Step title="Jobs and Next run">
-    One row per job shows what runs: **Pipeline** first, then your automatic search (**People at my companies**, or for new companies a title such as **New companies from your Targeting** with its **Up to N new people a day**), **Sales Navigator import**, **Watch your companies**, **Interest in your business**, and **New companies from signals**, each once it is set up or switched on. A dot blinks green while the job runs, stays green while it is on, and is grey when it is off. A row shows the schedule in words and a countdown to the next run, such as **in 2 h 15 min**, or **Off**. The Sales Navigator import and **Interest in your business** have no time of their own: their rows read **Starts with your daily pipeline**. While a job runs, it reads **Running**.
+    Pick the period next to the title: **Last 24 hours**, **Last 7 days**, **Last 30 days**, everything since 7 October 2026, or **Custom range…** with a calendar. Each number shows its change against the span before, or for **Last 24 hours** against the same 24 hours one week earlier, because outreach runs on working days. Hover over the percentage to see the earlier count. No percentage appears when the earlier count is below 5.
 
-    Select a row to open its settings. **Pipeline** opens **Settings → Schedule**, and every other row opens its card on [**My jobs**](/configure/add-prospects#run-jobs-on-their-own); **Sales Navigator import** does so for admins. Switches and buttons on a row keep their own action. **See how it all runs**, under the rows, opens [Activity](/operate/activity-and-troubleshooting).
+    In a workspace that only searches, **Results** counts **Companies found**, **Contacts found**, and, where signals are on, **Signals found**.
+  </Step>
+  <Step title="Needs you">
+    Your first three open tasks, each with one button: questions from keinsaas, messages to approve, conversations that need you (**Open conversations** opens them under **Messages → Replied**), prospects whose [date to get back](/operate/replies-and-handoff#get-back-to-a-prospect-later) has come, and prospects and companies to call. **All … tasks →** opens [**Tasks**](#tasks) with the rest. A task stays until the work behind it is done, not until you read it.
 
-    - **Pipeline**: the switch **Schedule on or off** turns your seat's schedule on or off. **Run Now** (play icon) starts the pipeline for your own seats, **Stop** appears while it runs, and the arrow opens **Advanced**. See [Run the pipeline](/operate/run-the-pipeline).
-    - The automatic search and **Sales Navigator import**: admins switch them on or off here, and members see the switch but cannot change it. See [Add prospects](/configure/add-prospects#run-jobs-on-their-own).
-    - **Watch your companies**, **Interest in your business**, and **New companies from signals** have no switch here. Admins switch them on or off on **My jobs**; see [Run signal searches from My jobs](/configure/icp-and-scoring#run-signal-searches-from-my-jobs).
+    During your first setup, the **Getting started** list sits on top, one per seat, with **Go live** once the seat is ready; see [Quickstart](/getting-started/quickstart).
+  </Step>
+  <Step title="Agent">
+    When your agent runs next and what that run sends: **Connection requests**, **First messages**, and **Follow-ups**. See [Next run queue](/operate/next-run-queue) for what the numbers count. The status reads **On schedule**, **Running**, **Paused**, or **Off**. Select the top of the card to open **Settings → Schedule**.
 
-    A row says why a job does not run, for example **Doesn't run on a demo account**, **Starts once outreach is active.**, **Paused until** a date during a [vacation pause](/configure/schedule-and-limits#pause-for-a-vacation), or **No active seat**. Until the seat goes live, the **Pipeline** row reads **Outreach starts once this seat goes live.** The **Next run** cards below forecast the work ready for each step; see [Next run queue](/operate/next-run-queue).
+    **Run now** starts the pipeline for your own seats, and **Stop** takes its place while it runs; see [Run the pipeline](/operate/run-the-pipeline). When nothing can run, the card says why, for example **Paused until** a date during a [vacation pause](/configure/schedule-and-limits#pause-for-a-vacation), **Starts once outreach is active.**, or **Only when you click Run now** without a schedule.
+
+    **Finding new people** shows how many of your automatic jobs are on and opens [**My jobs**](/configure/add-prospects#run-jobs-on-their-own), where admins switch them on or off. In a workspace that only searches, the card shows **Next search** instead.
   </Step>
-  <Step title="Settings at a glance">
-    **Credits**, **Schedule**, **Daily Limits**, and **Approval** show the current setting. Select a card to open the matching setting; the **Credits** card opens **Settings → Billing** for admins only.
+  <Step title="Latest">
+    The last five things that happened: replies, accepted invites, meetings, runs with what they sent, and searches with the people they found. Select a name to open that person. A run that sent nothing is left out. **All activity →** opens [**Activity**](/operate/activity-and-troubleshooting).
   </Step>
-  <Step title="Pipeline Summary and Recent Activity">
-    **Pipeline Summary** counts prospects by stage; select a stage to open that list. **Recent Activity** lists the last five runs.
-  </Step>
-  <Step title="To do">
-    One row per worklist: messages to approve, conversations that need you (**Open conversations** opens them under **Messages → Replied**), prospects to call, and prospects whose [date to get back](/operate/replies-and-handoff#get-back-to-a-prospect-later) has come, with **Open list**. Questions from keinsaas and LinkedIn warm-up suggestions appear here too. When your saved Sales Navigator searches, or **Interest in your business**, need a LinkedIn login with Sales Navigator that no seat has, admins see **Connect Sales Navigator** with **Connect LinkedIn**. The reminder goes once a seat connects one. During your first setup, the **Getting started** list sits here as well, one per seat, with **Go live** once the seat is ready; see [Quickstart](/getting-started/quickstart). A row stays until the work behind it is done, not until you read it. **See all** opens **Tasks**.
+  <Step title="Pipeline">
+    How many prospects are in each stage. The rows are the tabs of **Prospects**: select one to open that tab for the same seats. Prospects whose outreach ended without a reply are not counted here; find them under **Prospects**.
   </Step>
 </Steps>
 
-Home shows your own seats. An admin with several seats can switch Home to one seat, **My seats**, or **All seats**. The **Next run** cards and the settings cards always cover every seat you can see.
+Home shows your own seats. An admin with several seats can switch Home to one seat, **My seats**, or **All seats**, and every block follows the pick. **Companies found**, **Contacts found**, and **Signals found** always count the whole account, because a person has no seat until they enter the pipeline.
+
+### Admin view
+
+Admins can switch on **Admin view** at the bottom of the menu for more detail on Home. It changes how much you see, never whose seats: the seat picker decides that. The browser remembers your choice. Members do not have the switch.
+
+- **Results** adds a line with **Signals found**, **Contacts found**, **Invited**, **Accepted**, and **Followed up** for the same period.
+- **Needs you** explains each task and adds the upkeep tasks: companies to review, few companies left to search, and email addresses waiting for your check.
+- **Agent** shows who waits behind each number, both kinds of follow-up apart, every automatic job with its next start or the reason it does not run, and the seats' **Daily limit**, **Approval**, and **Schedule**. Select one of the three to change it.
+- **Latest** adds a line under each entry, such as the seat, the channel, and how many follow-ups came before a reply.
 
 ## Tasks
 
 **Tasks** is the full record of what needs you and what became of it:
 
-- **Open**: every open to-do, plus the questions keinsaas asked you.
+- **Open**: every open to-do, plus the questions keinsaas asked you. LinkedIn warm-up suggestions appear here too. When your saved Sales Navigator searches, or **Interest in your business**, need a LinkedIn login with Sales Navigator that no seat has, admins see **Connect Sales Navigator** with **Connect LinkedIn**. The reminder goes once a seat connects one.
 - **In progress**: questions you answered that keinsaas is working into your agent.
 - **Closed**: questions keinsaas closed, with a note on what it did. A reply reopens a question.
 - **Recent runs**: searches, imports, and enrichments from the last seven days.
