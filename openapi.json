@@ -239,7 +239,7 @@
           "Contacts"
         ],
         "summary": "Add people",
-        "description": "Adds up to 100 people to the workspace, as a CSV upload of people does. Each needs linkedin_profile_url, or a name with company_domain. A person already in the workspace is matched and updated with what the row says; nothing is blanked, and their seat stays. A new person outside the workspace's targeting is parked: kept without a seat and not contacted. The others join their seat's pipeline like every other contact: their email and phone are looked up, at the usual credits, once they become prospects, and a person sent without a LinkedIn profile URL gets it completed afterwards. Their company is matched or added too. Companies on the blacklist are skipped.",
+        "description": "Adds up to 100 people to the workspace, as a CSV upload of people does. Each needs linkedin_profile_url, or a name with company_domain. A person already in the workspace is matched and updated with what the row says; nothing is blanked, and their seat stays. A new person outside the workspace's targeting is parked: kept without a seat and not contacted. The others join their seat's pipeline like every other contact: their email and phone are looked up, at the usual credits, once they become prospects, and we look for the LinkedIn profile URL of a person sent without one. Their company is matched or added too. Companies on the blacklist are skipped.",
         "security": [
           {
             "apiKey": [
